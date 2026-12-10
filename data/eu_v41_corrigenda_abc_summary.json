@@ -1,0 +1,139 @@
+{
+  "bugs_checked_total": 10,
+  "bugs_still_active_in_latest_law": 4,
+  "bugs_already_corrected_by_corrigendum": 6,
+  "bug_verdicts": [
+    {
+      "id": "TRI_32014L0024_ART60_FR",
+      "celex": "32014L0024",
+      "act": "Directive 2014/24/UE (Marchés publics)",
+      "art": "Article 60, § 3",
+      "lang": "FR",
+      "status": "STILL_ACTIVE_IN_CONSOLIDATED",
+      "latest_consolidated": "02014L0024-20260101",
+      "fixing_corrigenda": [],
+      "desc": "Renvoi erroné « article 55, paragraphes 1 et 2 » (FR) au lieu de « Article 57 / Artikel 57 » (EN & DE)"
+    },
+    {
+      "id": "TRI_32024R1348_ART9_DE",
+      "celex": "32024R1348",
+      "act": "Règlement (UE) 2024/1348 (Pacte Asile APR)",
+      "art": "Article 9, § 1",
+      "lang": "DE",
+      "status": "CORRECTED_BY_CORRIGENDUM",
+      "latest_consolidated": "02024R1348-20260227",
+      "fixing_corrigenda": [
+        "32024R1348R(01)"
+      ],
+      "desc": "Double erreur DE : « [Artikel 9 Absätze 1 und 2 » (faux numéro + crochet `[` oublié) au lieu de « Article 17 » (FR & EN)"
+    },
+    {
+      "id": "TRI_32024R1348_ART23_DE",
+      "celex": "32024R1348",
+      "act": "Règlement (UE) 2024/1348 (Pacte Asile APR)",
+      "art": "Article 23, § 7",
+      "lang": "DE",
+      "status": "CORRECTED_BY_CORRIGENDUM",
+      "latest_consolidated": "02024R1348-20260227",
+      "fixing_corrigenda": [
+        "32024R1348R(01)"
+      ],
+      "desc": "Renvoi erroné « Artikel 35 » (DE) au lieu de « article 33 / Article 33 » (FR & EN)"
+    },
+    {
+      "id": "TRI_32016R0679_ART28_DE",
+      "celex": "32016R0679",
+      "act": "Règlement (UE) 2016/679 (RGPD)",
+      "art": "Article 28, § 7",
+      "lang": "DE",
+      "status": "CORRECTED_BY_CORRIGENDUM",
+      "latest_consolidated": "02016R0679-20160504",
+      "fixing_corrigenda": [
+        "32016R0679R(01)"
+      ],
+      "desc": "Renvoi erroné « Artikel 87 Absatz 2 » (DE) au lieu de « article 93, paragraphe 2 / Article 93(2) » (FR & EN)"
+    },
+    {
+      "id": "TRI_32016R0679_ART33_DE",
+      "celex": "32016R0679",
+      "act": "Règlement (UE) 2016/679 (RGPD)",
+      "art": "Article 33, § 1",
+      "lang": "DE",
+      "status": "CORRECTED_BY_CORRIGENDUM",
+      "latest_consolidated": "02016R0679-20160504",
+      "fixing_corrigenda": [
+        "32016R0679R(01)"
+      ],
+      "desc": "Renvoi erroné « gemäß Artikel 51 zuständigen Aufsichtsbehörde » (DE) au lieu de « article 55 / Article 55 » (FR & EN)"
+    },
+    {
+      "id": "TYPO_32024R1348_ART28_FR",
+      "celex": "32024R1348",
+      "act": "Règlement (UE) 2024/1348 (Pacte Asile APR)",
+      "art": "Article 28, § 1",
+      "lang": "FR",
+      "status": "CORRECTED_BY_CORRIGENDUM",
+      "latest_consolidated": "02024R1348-20260227",
+      "fixing_corrigenda": [
+        "32024R1348R(01)"
+      ],
+      "desc": "Faute grammaticale FR : « peuvent communique une heure »"
+    },
+    {
+      "id": "TYPO_32025R0040_ART58_EN",
+      "celex": "32025R0040",
+      "act": "Règlement (UE) 2025/40 (Emballages PPWR)",
+      "art": "Article 58, § 8 & § 9",
+      "lang": "EN",
+      "status": "STILL_ACTIVE_NO_CONSOLIDATED",
+      "latest_consolidated": "02025R0040-20250122",
+      "fixing_corrigenda": [],
+      "desc": "Coquille typographique EN : « 3months » (deux occurrences)"
+    },
+    {
+      "id": "TYPO_32023R2854_ART1_FR",
+      "celex": "32023R2854",
+      "act": "Règlement (UE) 2023/2854 (Data Act)",
+      "art": "Article 1, § 1, d)",
+      "lang": "FR",
+      "status": "STILL_ACTIVE_NO_CONSOLIDATED",
+      "latest_consolidated": "02023R2854-20231222",
+      "fixing_corrigenda": [],
+      "desc": "Doublon lexical FR : « changement de de service »"
+    },
+    {
+      "id": "TYPO_32023R1114_ART55_FR",
+      "celex": "32023R1114",
+      "act": "Règlement (UE) 2023/1114 (MiCA)",
+      "art": "Article 55, al. 3",
+      "lang": "FR",
+      "status": "STILL_ACTIVE_IN_CONSOLIDATED",
+      "latest_consolidated": "02023R1114-20240109",
+      "fixing_corrigenda": [],
+      "desc": "Doublon lexical FR : « ou de de la date d’admission »"
+    },
+    {
+      "id": "TYPO_32018L2001_ART2_FR",
+      "celex": "32018L2001",
+      "act": "Directive (UE) 2018/2001 (RED II / III)",
+      "art": "Article 2, point 15",
+      "lang": "FR",
+      "status": "CORRECTED_IN_CONSOLIDATED",
+      "latest_consolidated": "02018L2001-20240716",
+      "fixing_corrigenda": [],
+      "desc": "Doublon lexical FR : « de de la chaleur »"
+    }
+  ],
+  "repealers_checked_for_correspondence_clause": 50,
+  "repealers_with_correspondence_clause": 41,
+  "ue_to_ue_abc_counts": {
+    "C_CORRESPONDENCE": 24,
+    "C_SELF_REPEAL": 3
+  },
+  "fr_to_ue_abc_counts": {
+    "A_OR_UNCHECKED_REPEALER": 169,
+    "C_REDIRECTED_UE_OBSOLETE_FR": 203,
+    "A_NO_CORRESPONDENCE": 53,
+    "A_ORPHAN_EXPIRED": 10
+  }
+}

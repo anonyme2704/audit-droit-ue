@@ -27,16 +27,33 @@ def build_eu_dashboard(
     cross_json_path: Path | None = None,
     fren_json_path: Path | None = None,
     v4_json_path: Path | None = None,
+    v41_json_path: Path | None = None,
 ) -> dict:
     db_dir = audit_json_path.parent
     cross_path = cross_json_path or (db_dir / "eu_fr_cross.json")
     fren_path = fren_json_path or (db_dir / "eu_fr_en_diff.json")
     v4_path = v4_json_path or (db_dir / "eu_v4_modules.json")
+    v41_path = v41_json_path or (db_dir / "eu_v41_corrigenda_abc.json")
 
     data = json.loads(audit_json_path.read_text(encoding="utf-8"))
     cross = json.loads(cross_path.read_text(encoding="utf-8")) if cross_path.exists() else {}
     fren = json.loads(fren_path.read_text(encoding="utf-8")) if fren_path.exists() else {}
     v4 = json.loads(v4_path.read_text(encoding="utf-8")) if v4_path.exists() else {}
+    v41 = json.loads(v41_path.read_text(encoding="utf-8")) if v41_path.exists() else {}
+    v41_sum = v41.get("summary", {})
+    v41_bugs = v41.get("bug_checks", [])
+    v41_fr_cls = v41.get("fr_to_ue_classified", cross.get("dead_hits", []))
+    v41_ue_map = {
+        (x["src_celex"], x["art"], x["tgt_celex"]): x
+        for x in v41.get("ue_to_ue_classified", [])
+    }
+    v41_bug_by_key = {
+        (b["celex"], b["lang"], b["art"].split(",")[0].replace("Article ", "").strip()): b
+        for b in v41_bugs
+    }
+    fr_abc = v41_sum.get("fr_to_ue_abc_counts", {})
+    fr_class_a_total = fr_abc.get("A_NO_CORRESPONDENCE", 0) + fr_abc.get("A_ORPHAN_EXPIRED", 0)
+    ue_abc = v41_sum.get("ue_to_ue_abc_counts", {})
 
     s = data["summary"]
     macro = data["macro"]
@@ -122,6 +139,7 @@ def build_eu_dashboard(
 
     anomalies_list = []
     for x in micro.get("abrogated_eu_refs", []):
+        cls_info = v41_ue_map.get((x["src_celex"], x["art"], x["tgt_celex"]), {})
         anomalies_list.append({
             "kind": "ACTE_UE_ABROGE",
             "act": x["act"],
@@ -133,8 +151,11 @@ def build_eu_dashboard(
             "title": f"[{x['src_year']}] {x['act']} (Art. {x['art']}) → cite {x['cited_raw']} (abrogé le {x['tgt_end_date'] or '?'})",
             "tgt_title": x.get("tgt_title", ""),
             "detail": x["snippet"],
+            "abc_class": cls_info.get("abc_class", ""),
+            "abc_reason": cls_info.get("abc_reason", ""),
         })
     for x in micro.get("dup_words", []):
+        binfo = v41_bug_by_key.get((x["celex"], "FR", str(x["art"])), {})
         anomalies_list.append({
             "kind": "COQUILLE_JOUE",
             "act": x["act"],
@@ -146,18 +167,29 @@ def build_eu_dashboard(
             "title": f"{x['act']} (Art. {x['art']}) — Coquille officielle JOUE FR : « {x['match']} »",
             "tgt_title": "",
             "detail": x["snippet"],
+            "abc_class": binfo.get("status", ""),
+            "abc_reason": f"Statut consolidé ({binfo.get('latest_consolidated') or 'original'}) : " + ("TOUJOURS ACTIF" if str(binfo.get("status","")).startswith("STILL_ACTIVE") else "Corrigé dans la version consolidée"),
         })
 
     celex_map = {r["short"]: r["celex"] for r in micro["per_act_stats"]}
     tot_sec = us["total_delegated_act_mentions"] + us["total_implementing_act_mentions"]
-    tri_outliers = m5.get("trilingual_outliers", [])
+    tri_outliers = []
+    for o in m5.get("trilingual_outliers", []):
+        lang_code = o["outlier_lang"].split()[0]
+        binfo = v41_bug_by_key.get((o["celex"], lang_code, str(o["art"])), {})
+        tri_outliers.append({
+            **o,
+            "corrigendum_status": binfo.get("status", "UNCHECKED"),
+            "latest_consolidated": binfo.get("latest_consolidated") or "",
+            "fixing_corrigenda": binfo.get("fixing_corrigenda", []),
+        })
     upcoming_rev = [c for c in m4.get("clauses", []) if c.get("is_upcoming")]
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Audit déterministe du droit européen V4.0 — NIM UE-27, Triangulation FR/EN/DE, Actes dérivés, CJUE &amp; Réexamen</title>
+<title>Audit déterministe du droit européen V4.1 — NIM UE-27, Corrigenda &amp; Classe A/B/C, Triangulation FR/EN/DE, Actes dérivés, CJUE</title>
 <style>
   :root {{ --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0;
            --eu:#1e3a8a; --blue:#1d4ed8; --teal:#0f766e; --amber:#b45309; --red:#b91c1c; --slate:#334155; }}
@@ -220,8 +252,8 @@ def build_eu_dashboard(
 <body>
 <header>
   <div>
-    <h1><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#1e3a8a;color:#fde047;vertical-align:middle;margin-right:8px">🇪🇺 Open Data UE · V4.0</span>Audit déterministe du droit européen (CELLAR × LEGI × FR/EN/DE × CJUE)</h1>
-    <p>Généré le {today} · Benchmark NIM 27 pays + Triangulation FR/EN/DE (976 art.) + 704 actes dérivés publiés + CJUE × France + 38 clauses de réexamen + 69 codes FR · 0 €, zéro Lean</p>
+    <h1><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#1e3a8a;color:#fde047;vertical-align:middle;margin-right:8px">🇪🇺 Open Data UE · V4.1</span>Audit déterministe du droit européen (CELLAR × LEGI × FR/EN/DE × Corrigenda)</h1>
+    <p>Généré le {today} · Benchmark NIM 27 pays + Triangulation FR/EN/DE vérifiée sur textes consolidés &amp; corrigenda + Classe A/B/C (chaînes d'abrogation) + 704 actes dérivés + CJUE × France + 38 clauses réexamen · 0 €, zéro Lean</p>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
     <a class="nav-btn" style="background:#064e3b;border-color:#10b981;color:#d1fae5" href="https://anonyme2704.github.io/compilateur-droit-fr/">🇫🇷 Compilateur Droit français (Apolitique)</a>
@@ -230,21 +262,20 @@ def build_eu_dashboard(
 </header>
 <main>
   <div class="intro">
-    <b>Audit technique strictement apolitique (0 €, 100 % déterministe — sans Lean ni LLM) sur les API Open Data officielles de l'UE (CELLAR SPARQL &amp; REST XHTML FR/EN/DE) et de la DILA (LEGI 69 codes) :</b>
+    <b>Audit technique strictement apolitique (0 €, 100 % déterministe — sans Lean ni LLM) sur les API Open Data officielles de l'UE (CELLAR SPARQL, REST XHTML FR/EN/DE, textes consolidés &amp; corrigenda) et de la DILA (LEGI 69 codes) :</b>
     (1) <b>Benchmark NIM UE-27</b> (France <b>#{fra_nim.get('rank', 5)}/27</b> avec <b>{fra_nim.get('nims_total', 0):,}</b> textes notifiés vs moy. UE <b>{m1.get('eu27_avg_nims_2014_2025', 0)}</b>),
-    (2) <b>Triangulation trilingue FR/EN/DE</b> (<b>{len(tri_outliers)} erreurs de renvoi certifiées</b> au JOUE par vote 2 contre 1 : Marchés publics FR, Pacte Asile DE &amp; RGPD DE),
-    (3) <b>{m2.get('total_derived_in_force_across_38_acts', 0):,} actes dérivés en vigueur</b> publiés sur nos 38 textes + <b>{len(upcoming_rev)} clauses de réexamen 2026–2034</b>,
-    (4) <b>Jurisprudence CJUE × France</b> (<b>{m3.get('manquements_fra_2015_2026_count', 0)}</b> arrêts en manquement + Directive Services),
-    (5) <b>Cross-check UE × 69 codes FR</b> (<b>{cs.get('total_fr_to_abrogated_eu_refs', 0)}</b> renvois vers <b>{cs.get('distinct_abrogated_eu_acts_cited_in_fr', 0)}</b> actes UE abrogés).
+    (2) <b>Triangulation FR/EN/DE + Corrigenda</b> (<b>{v41_sum.get('bugs_still_active_in_latest_law', 4)} défauts JOUE toujours actifs</b> aujourd'hui — dont la Directive Marchés publics art. 60 § 3 FR après 12 ans et 20 rectificatifs — sur 10 détectés au JOUE initial),
+    (3) <b>Classement rigoureux A/B/C</b> des chaînes d'abrogation &amp; clauses de correspondance (inspiré de l'audit indépendant <a href="https://github.com/ValentinStrach/eu-law-lean" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">ValentinStrach/eu-law-lean</a>) : <b>{fr_class_a_total} renvois FR en Classe A certifiée</b> (vrais liens morts sans clause de correspondance) sur {cs.get('total_fr_to_abrogated_eu_refs', 0)},
+    (4) <b>{m2.get('total_derived_in_force_across_38_acts', 0):,} actes dérivés en vigueur</b> + <b>{len(upcoming_rev)} clauses de réexamen 2026–2034</b> + <b>CJUE × France</b>.
   </div>
 
   <div class="kpis">
     <div class="kpi"><div class="lbl">Benchmark NIM UE-27 (France)</div><div class="val" style="color:var(--red)">#{fra_nim.get('rank', 5)} / 27</div><div class="sub">{fra_nim.get('nims_total', 0):,} textes ({fra_nim.get('nims_per_directive', 0)}/dir) · moy. {m1.get('eu27_avg_nims_2014_2025', 0)}</div></div>
-    <div class="kpi"><div class="lbl">Triangulation FR / EN / DE</div><div class="val" style="color:#7c3aed">{len(tri_outliers)} bugs JOUE</div><div class="sub">{m5.get('articles_triangulated', 0):,} articles alignés en 3 langues · 0 faux positif</div></div>
+    <div class="kpi"><div class="lbl">Défauts JOUE vérifiés (Consolidé)</div><div class="val" style="color:#7c3aed">{v41_sum.get('bugs_still_active_in_latest_law', 4)} actifs / {v41_sum.get('bugs_checked_total', 10)}</div><div class="sub">1 erreur d'article FR (12 ans) + 3 coquilles · {v41_sum.get('bugs_already_corrected_by_corrigendum', 6)} rectifiés</div></div>
+    <div class="kpi"><div class="lbl">Codes FR → UE (Classe A pure)</div><div class="val" style="color:var(--red)">{fr_class_a_total} / {cs.get('total_fr_to_abrogated_eu_refs', 0)}</div><div class="sub">vrais liens morts sans redirection UE · {fr_abc.get('C_REDIRECTED_UE_OBSOLETE_FR', 0)} redirigés UE</div></div>
     <div class="kpi"><div class="lbl">Actes dérivés en vigueur</div><div class="val" style="color:var(--teal)">{m2.get('total_derived_in_force_across_38_acts', 0):,}</div><div class="sub">sur 38 textes UE ({m2.get('total_derived_all_across_38_acts', 0)} publiés · {m2.get('commission_deadlines_found', 0)} échéances)</div></div>
     <div class="kpi"><div class="lbl">Clauses de réexamen UE</div><div class="val" style="color:var(--blue)">{len(upcoming_rev)}</div><div class="sub">fenêtres 2026–2034 (pic 2028 : {m4.get('upcoming_by_year', {}).get('2028', m4.get('upcoming_by_year', {}).get(2028, 12))} clauses)</div></div>
     <div class="kpi"><div class="lbl">CJUE × France</div><div class="val" style="color:var(--amber)">{m3.get('manquements_fra_2015_2026_count', 0)} manquements</div><div class="sub">2015–2026 · {m3.get('services_directive_fra_cases_count', 0)} arrêts Services 2006/123</div></div>
-    <div class="kpi"><div class="lbl">Codes FR → UE abrogés</div><div class="val" style="color:var(--red)">{cs.get('total_fr_to_abrogated_eu_refs', 0)}</div><div class="sub">{cs.get('fr_articles_citing_abrogated_eu', 0)} articles FR · âge moy. {cs.get('dead_eu_mean_age_years', '?')} ans</div></div>
   </div>
 
   <div class="grid2">
@@ -262,10 +293,10 @@ def build_eu_dashboard(
 
   <div class="tabs">
     <button class="tab-btn active" onclick="showTab('nim', this)">🇪🇺 Benchmark NIM (FR #{fra_nim.get('rank', 5)}/27)</button>
-    <button class="tab-btn" onclick="showTab('tri', this)">🌍 Triangulation FR/EN/DE ({len(tri_outliers)} bugs JOUE)</button>
+    <button class="tab-btn" onclick="showTab('tri', this)">🌍 Triangulation FR/EN/DE &amp; Corrigenda ({v41_sum.get('bugs_still_active_in_latest_law', 4)} actifs / {v41_sum.get('bugs_checked_total', 10)})</button>
     <button class="tab-btn" onclick="showTab('derived', this)">🌿 Actes dérivés ({m2.get('total_derived_in_force_across_38_acts', 0)}) &amp; Réexamen ({len(upcoming_rev)})</button>
     <button class="tab-btn" onclick="showTab('cjue', this)">⚖️ CJUE × France ({m3.get('manquements_fra_2015_2026_count', 0)} manquements)</button>
-    <button class="tab-btn" onclick="showTab('frcross', this)">🇫🇷×🇪🇺 Codes FR → UE abrogés ({cs.get('total_fr_to_abrogated_eu_refs', 0)})</button>
+    <button class="tab-btn" onclick="showTab('frcross', this)">🇫🇷×🇪🇺 Codes FR → UE abrogés ({fr_class_a_total} Classe A / {cs.get('total_fr_to_abrogated_eu_refs', 0)})</button>
     <button class="tab-btn" onclick="showTab('regdata', this)">📊 28 textes UE (RegData &amp; Délégations)</button>
     <button class="tab-btn" onclick="showTab('anomalies', this)">🚨 Actes UE → UE abrogés ({len(anomalies_list)})</button>
     <button class="tab-btn" onclick="showTab('cycles', this)">🔁 Cycles d'articles &amp; CELLAR</button>
@@ -298,18 +329,22 @@ def build_eu_dashboard(
     </div>
   </section>
 
-  <!-- TAB 2 : TRIANGULATION TRILINGUE FR / EN / DE -->
+  <!-- TAB 2 : TRIANGULATION TRILINGUE FR / EN / DE + CORRIGENDA -->
   <section id="tab-tri" class="hidden">
     <div class="panel" style="margin-bottom:14px">
-      <h3>5 erreurs officielles de renvoi certifiées au JOUE par vote 2 langues contre 1 (FR vs EN vs DE sur {m5.get('articles_triangulated', 0):,} articles)</h3>
+      <h3>Bilan consolidé / Corrigenda CELLAR : {v41_sum.get('bugs_still_active_in_latest_law', 4)} défauts JOUE TOUJOURS ACTIFS sur {v41_sum.get('bugs_checked_total', 10)} détectés au JOUE initial</h3>
       <p style="font-size:13px;color:var(--muted);margin:0 0 10px">
-        Comparer 2 langues détecte une divergence ; comparer <b>3 langues officielles (FR, EN, DE)</b> prouve mathématiquement quelle version officielle publiée au JOUE contient l'erreur (<b>0 faux positif</b>). Sur nos 12 grands textes alignés en 3 langues ({m5.get('total_words_fr', 0):,} mots FR · {m5.get('total_words_en', 0):,} mots EN · {m5.get('total_words_de', 0):,} mots DE), le compilateur certifie <b>{len(tri_outliers)} erreurs de renvoi</b> (1 en français, 4 en allemand — dont un crochet de brouillon <code>[Artikel 9</code> laissé dans le JOUE 2024 !).
+        Chaque défaut détecté sur le texte initial du JOUE a été <b>revérifié automatiquement contre la dernière version consolidée CELLAR (<code>0...</code>) et tous les rectificatifs (<code>...R(xx)</code>)</b>.
+        Résultat : <b>la Directive Marchés publics 2014/24/UE (Art. 60 § 3 FR) contient TOUJOURS son faux renvoi « article 55 » au lieu de « Article 57 / Artikel 57 » dans la version consolidée du 1er janvier 2026</b> (après 12 ans et 20 rectificatifs !), ainsi que 3 coquilles FR/EN (Data Act, MiCA, PPWR). Les 4 erreurs allemandes (Pacte Asile DE, RGPD DE) et 2 coquilles FR existaient bien au JOUE d'origine mais ont été rectifiées depuis par <i>corrigendum</i>.
       </p>
+      <div style="overflow-x:auto;margin-bottom:14px">
+        <table>
+          <thead><tr><th>Statut consolidé (déc. 2026)</th><th>Acte UE</th><th>Article</th><th>Langue</th><th>Défaut détecté</th><th>Consolidé / Rectificatif</th></tr></thead>
+          <tbody id="corrigendaBody"></tbody>
+        </table>
+      </div>
+      <h3>Détail verbatim des 5 erreurs de renvoi détectées par triangulation FR / EN / DE ({m5.get('articles_triangulated', 0):,} articles alignés)</h3>
       <div id="triBugsList"></div>
-    </div>
-    <div class="panel" style="margin-bottom:14px">
-      <h3>Autres défauts mécaniques certifiés FR / EN (sur {fs.get('articles_aligned', 0):,} articles)</h3>
-      <div id="certMlList"></div>
     </div>
     <div style="overflow-x:auto">
       <table>
@@ -373,10 +408,24 @@ def build_eu_dashboard(
     </div>
   </section>
 
-  <!-- TAB 5 : CODES FR → UE ABROGÉS -->
+  <!-- TAB 5 : CODES FR → UE ABROGÉS (CLASSE A / B / C) -->
   <section id="tab-frcross" class="hidden">
+    <div class="panel" style="margin-bottom:12px">
+      <h3>Classification Classe A / C des 435 renvois de nos 69 codes français vers 169 actes UE abrogés</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0">
+        <b>Classe A certifiée ({fr_class_a_total} renvois)</b> : vrais liens morts sans clause de correspondance générale (ex. <b>31× PAC 1307/2013</b> abrogé par 2021/2115 sans redirection externe, <b>7× 436/2009</b>, <b>6× RGEC 800/2008</b>, <b>6× de minimis 1407/2013</b> expiré sans successeur, <b>5× plateforme ODR 524/2013</b> supprimée). ·
+        <b>Classe C-UE / Obsolète Légifrance ({fr_abc.get('C_REDIRECTED_UE_OBSOLETE_FR', 0)} renvois)</b> : redirigés en droit UE par clause de correspondance, mais citant un numéro abrogé dans le code français. ·
+        <b>Abrogeant non encore vérifié ({fr_abc.get('A_OR_UNCHECKED_REPEALER', 0)} renvois)</b>.
+      </p>
+    </div>
     <div class="filters">
-      <input id="qFrDead" type="search" placeholder="Filtrer par code français, article ou acte UE abrogé (ex. CGCT, rural, 1307/2013, 604/2013, Seveso, MiFID)..." oninput="renderFrDead()" />
+      <input id="qFrDead" type="search" placeholder="Filtrer par code français, article ou acte UE abrogé (ex. CGCT, rural, 1307/2013, 1407/2013, 524/2013, Seveso)..." oninput="renderFrDead()" />
+      <select id="fFrAbc" onchange="renderFrDead()">
+        <option value="">Toutes classes ({len(v41_fr_cls)})</option>
+        <option value="CLASS_A">🚨 Classe A certifiée — vrais liens morts sans redirection ({fr_class_a_total})</option>
+        <option value="C_REDIRECTED_UE_OBSOLETE_FR">⚠️ Classe C-UE — redirigé UE mais obsolète Légifrance ({fr_abc.get('C_REDIRECTED_UE_OBSOLETE_FR', 0)})</option>
+        <option value="A_OR_UNCHECKED_REPEALER">🔍 Abrogeant hors top 35 (à vérifier) ({fr_abc.get('A_OR_UNCHECKED_REPEALER', 0)})</option>
+      </select>
       <select id="fFrCode" onchange="renderFrDead()"><option value="">Tous les codes français concernés</option></select>
     </div>
     <div id="frDeadCount" class="meta"></div>
@@ -415,6 +464,12 @@ def build_eu_dashboard(
 
   <!-- TAB 7 : ANOMALIES UE → UE ABROGÉS & COQUILLES -->
   <section id="tab-anomalies" class="hidden">
+    <div class="panel" style="margin-bottom:12px">
+      <h3>Transparence méthodologique (Classe C sur les 27 renvois UE → UE de nos 28 textes phares)</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0">
+        Conformément à la vérification des chaînes d'abrogation CELLAR (méthode <a href="https://github.com/ValentinStrach/eu-law-lean" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">ValentinStrach/eu-law-lean</a>), les <b>27 renvois UE → actes UE abrogés</b> de nos 28 grands textes relèvent tous de la <b>Classe C</b> (<b>{ue_abc.get('C_SELF_REPEAL', 3)}</b> clauses transitoires de l'acte abrogeant lui-même + <b>{ue_abc.get('C_CORRESPONDENCE', 24)}</b> renvois redirigés en droit par une clause de correspondance de l'acte successeur). Ils sont conservés à titre de transparence rédactionnelle ; les <b>vrais liens morts de Classe A</b> apparaissent dans l'onglet <b>Codes FR → UE abrogés (63 cas)</b>.
+      </p>
+    </div>
     <div class="filters">
       <input id="qAnom" type="search" placeholder="Filtrer (ex. Data_Act, DMA, MiCA, 2018/1046, NIS1, de de, RED)..." oninput="renderAnomalies()" />
       <select id="fAnomKind" onchange="renderAnomalies()">
@@ -452,7 +507,7 @@ const NIM_EU27 = {_safe_json(m1.get("global_ranking_eu27", []))};
 const NIM_FLAGSHIP = {_safe_json(m1.get("flagship_directives_comparison", []))};
 const TRI_OUTLIERS = {_safe_json(tri_outliers)};
 const TRI_PER_ACT = {_safe_json(m5.get("per_act", []))};
-const CERT_ML = {_safe_json(extra_typos_ml)};
+const V41_BUGS = {_safe_json(v41_bugs)};
 const DERIVED_RANK = {_safe_json(m2.get("derived_acts_ranking", []))};
 const DEADLINES = {_safe_json(m2.get("deadlines_sample", []))};
 const REVIEW_CLAUSES = {_safe_json(upcoming_rev)};
@@ -463,7 +518,7 @@ const ACTS = {_safe_json(micro["per_act_stats"])};
 const ANOMALIES = {_safe_json(anomalies_list)};
 const MICRO_2C = {_safe_json(micro.get("all_2cycles_sample", []))};
 const MACRO_2C = {_safe_json(macro.get("all_inforce_direct_2cycles_sample", []))};
-const FR_DEAD = {_safe_json(cross.get("dead_hits", []))};
+const FR_DEAD = {_safe_json(v41_fr_cls)};
 const CELEX_MAP = {_safe_json(celex_map)};
 
 function esc(s) {{ return String(s||'').replace(/[&<>"]/g, m => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[m])); }}
@@ -499,14 +554,35 @@ function renderNim() {{
 }}
 
 function renderTri() {{
+  document.getElementById('corrigendaBody').innerHTML = V41_BUGS.map(b => {{
+    const active = String(b.status || '').startsWith('STILL_ACTIVE');
+    const stBadge = active
+      ? '<span class="badge badge-r">🚨 TOUJOURS ACTIF</span>'
+      : '<span class="badge badge-g">✅ Rectifié (corrigendum / révision)</span>';
+    const refInfo = (b.fixing_corrigenda && b.fixing_corrigenda.length)
+      ? b.fixing_corrigenda.map(c => `<a href="${{eurlex(c, b.lang)}}" target="_blank" style="color:var(--blue);font-weight:600">${{esc(c)}}</a>`).join(', ')
+      : (b.latest_consolidated ? `<a href="${{eurlex(b.latest_consolidated, b.lang)}}" target="_blank" style="color:var(--blue)">${{esc(b.latest_consolidated)}}</a>` : 'Texte original');
+    return `<tr>
+      <td>${{stBadge}}</td>
+      <td><b>${{esc(b.act)}}</b> <span style="color:var(--muted);font-size:11px">(${{esc(b.celex)}})</span></td>
+      <td>${{esc(b.art)}}</td>
+      <td><span class="badge badge-b">${{esc(b.lang)}}</span></td>
+      <td>${{esc(b.desc)}}</td>
+      <td>${{refInfo}}</td>
+    </tr>`;
+  }}).join('');
   document.getElementById('triBugsList').innerHTML = TRI_OUTLIERS.map(o => {{
     const isFrErr = o.outlier_lang.startsWith('FR');
     const isDeErr = o.outlier_lang.startsWith('DE');
     const isEnErr = o.outlier_lang.startsWith('EN');
+    const active = String(o.corrigendum_status || '').startsWith('STILL_ACTIVE');
+    const cBadge = active
+      ? `<span class="badge badge-r">🚨 TOUJOURS ACTIF (${{esc(o.latest_consolidated || 'consolidé')}})</span>`
+      : `<span class="badge badge-g">✅ Rectifié depuis (${{esc((o.fixing_corrigenda||[]).join(', ') || o.latest_consolidated)}})</span>`;
     return `<div class="card">
       <div class="card-head">
         <div class="card-title">${{esc(o.act)}} (${{esc(o.celex)}}) — Article ${{esc(o.art)}} · Renvoi divergent : ${{esc(o.outlier_vals.join(', '))}}</div>
-        <span class="badge badge-r">${{esc(o.outlier_lang)}}</span>
+        <div>${{cBadge}} <span class="badge badge-b">${{esc(o.outlier_lang)}}</span></div>
       </div>
       <div class="detail ${{isFrErr ? 'err' : 'ok'}}"><b>🇫🇷 JOUE FR ${{isFrErr ? '(ERREUR)' : '(OK)'}} :</b> …${{esc(o.fr_ctx)}}…</div>
       <div class="detail ${{isEnErr ? 'err' : 'ok'}}"><b>🇬🇧 JOUE EN ${{isEnErr ? '(ERREUR)' : '(OK)'}} :</b> …${{esc(o.en_ctx)}}…</div>
@@ -515,16 +591,10 @@ function renderTri() {{
         <a href="${{eurlex(o.celex,'FR')}}" target="_blank" rel="noopener">↗ JOUE FR</a>
         <a href="${{eurlex(o.celex,'EN')}}" target="_blank" rel="noopener">↗ JOUE EN</a>
         <a href="${{eurlex(o.celex,'DE')}}" target="_blank" rel="noopener">↗ JOUE DE</a>
+        ${{o.latest_consolidated ? `<a href="${{eurlex(o.latest_consolidated, isFrErr ? 'FR' : isDeErr ? 'DE' : 'EN')}}" target="_blank" rel="noopener">↗ Texte consolidé ${{esc(o.latest_consolidated)}}</a>` : ''}}
       </div>
     </div>`;
   }}).join('');
-  document.getElementById('certMlList').innerHTML = CERT_ML.map(c => `
-    <div class="card">
-      <div class="card-head"><div class="card-title">${{esc(c.act)}} — ${{esc(c.art)}} : ${{esc(c.title)}}</div><span class="badge badge-a">${{esc(c.badge)}}</span></div>
-      <div class="detail"><b>FR :</b> ${{esc(c.fr)}}</div>
-      <div class="detail"><b>EN :</b> ${{esc(c.en)}}</div>
-      <div class="links"><a href="${{eurlex(c.celex,'FR')}}" target="_blank" rel="noopener">↗ FR</a> <a href="${{eurlex(c.celex,'EN')}}" target="_blank" rel="noopener">↗ EN</a></div>
-    </div>`).join('');
   document.getElementById('triActsBody').innerHTML = TRI_PER_ACT.map(r => `
     <tr>
       <td><a href="${{eurlex(r.celex)}}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:none">${{esc(r.short)}}</a> <span style="color:var(--muted);font-size:11px">(${{esc(r.celex)}})</span></td>
@@ -608,21 +678,36 @@ const fFrCode = document.getElementById('fFrCode');
 function renderFrDead() {{
   const q = document.getElementById('qFrDead').value.trim().toLowerCase();
   const fc = fFrCode.value;
-  const rows = FR_DEAD.filter(x => (!fc || x.code_label === fc) && (!q || (x.code_label + ' ' + x.art_num + ' ' + x.cited_raw + ' ' + x.tgt_celex + ' ' + x.tgt_title + ' ' + x.snippet).toLowerCase().includes(q)));
-  document.getElementById('frDeadCount').textContent = `${{rows.length}} renvois actifs de codes français vers des actes UE abrogés (top 120 affichés)`;
-  document.getElementById('frDeadList').innerHTML = rows.slice(0, 120).map(x => `
-    <div class="card">
+  const fabc = document.getElementById('fFrAbc').value;
+  const rows = FR_DEAD.filter(x => {{
+    const cls = x.abc_class || '';
+    const matchAbc = !fabc || (fabc === 'CLASS_A' ? (cls === 'A_NO_CORRESPONDENCE' || cls === 'A_ORPHAN_EXPIRED') : cls === fabc);
+    return matchAbc && (!fc || x.code_label === fc) && (!q || (x.code_label + ' ' + x.art_num + ' ' + x.cited_raw + ' ' + x.tgt_celex + ' ' + x.tgt_title + ' ' + x.snippet + ' ' + (x.abc_reason||'')).toLowerCase().includes(q));
+  }});
+  document.getElementById('frDeadCount').textContent = `${{rows.length}} renvois affichés (top 120)`;
+  document.getElementById('frDeadList').innerHTML = rows.slice(0, 120).map(x => {{
+    const cls = x.abc_class || '';
+    const isA = cls === 'A_NO_CORRESPONDENCE' || cls === 'A_ORPHAN_EXPIRED';
+    const clsBadge = isA
+      ? '<span class="badge badge-r">🚨 Classe A (sans redirection UE)</span>'
+      : cls === 'C_REDIRECTED_UE_OBSOLETE_FR'
+        ? '<span class="badge badge-a">⚠️ Classe C-UE (obsolète Légifrance)</span>'
+        : '<span class="badge badge-b">🔍 À vérifier</span>';
+    return `<div class="card">
       <div class="card-head">
         <div class="card-title">${{esc(x.code_label)}} — Art. ${{esc(x.art_num)}} → ${{esc(x.cited_raw)}}</div>
-        <div><span class="badge badge-r">Abrogé ${{esc(x.tgt_end_date || '?')}}${{x.age_years ? ' (' + x.age_years + ' ans)' : ''}}</span> <span class="badge badge-b">${{esc(x.tgt_celex)}}</span></div>
+        <div>${{clsBadge}} <span class="badge badge-b">Abrogé ${{esc(x.tgt_end_date || '?')}}</span></div>
       </div>
+      ${{x.abc_reason ? `<div class="meta"><b>Qualification :</b> ${{esc(x.abc_reason)}}</div>` : ''}}
       ${{x.tgt_title ? `<div class="meta"><b>Acte UE abrogé :</b> ${{esc(x.tgt_title)}}</div>` : ''}}
       <div class="detail">${{esc(x.snippet)}}</div>
       <div class="links">
         <a href="${{legi(x.art_id)}}" target="_blank" rel="noopener">↗ Légifrance Art. ${{esc(x.art_num)}}</a>
         <a href="${{eurlex(x.tgt_celex)}}" target="_blank" rel="noopener">↗ EUR-Lex ${{esc(x.tgt_celex)}}</a>
+        ${{(x.repealers && x.repealers.length) ? `<a href="${{eurlex(x.repealers[0])}}" target="_blank" rel="noopener">↗ Acte abrogeant ${{esc(x.repealers[0])}}</a>` : ''}}
       </div>
-    </div>`).join('');
+    </div>`;
+  }}).join('');
 }}
 
 function renderTable() {{
@@ -650,19 +735,24 @@ function renderAnomalies() {{
   const k = document.getElementById('fAnomKind').value;
   const rows = ANOMALIES.filter(a => (!k || a.kind === k) && (!q || (a.title + ' ' + a.detail + ' ' + a.tgt_title + ' ' + a.pillar).toLowerCase().includes(q)));
   document.getElementById('anomCount').textContent = `${{rows.length}} anomalies affichées`;
-  document.getElementById('anomList').innerHTML = rows.map(a => `
-    <div class="card">
+  document.getElementById('anomList').innerHTML = rows.map(a => {{
+    const badgeCls = a.kind === 'COQUILLE_JOUE'
+      ? (String(a.abc_class||'').startsWith('STILL_ACTIVE') ? '<span class="badge badge-r">🚨 Coquille toujours active</span>' : '<span class="badge badge-g">✅ Coquille rectifiée</span>')
+      : (a.abc_class === 'C_SELF_REPEAL' ? '<span class="badge badge-g">Classe C · Transitoire (auto-abrogation)</span>' : '<span class="badge badge-a">Classe C · Redirigé (correspondance UE)</span>');
+    return `<div class="card">
       <div class="card-head">
         <div class="card-title">${{esc(a.title)}}</div>
-        <div><span class="badge badge-b">${{esc(a.pillar)}}</span> <span class="badge ${{a.kind === 'COQUILLE_JOUE' ? 'badge-a' : 'badge-r'}}">${{a.kind === 'COQUILLE_JOUE' ? 'Coquille JOUE FR' : 'Renvoi → acte UE abrogé'}}</span></div>
+        <div><span class="badge badge-b">${{esc(a.pillar)}}</span> ${{badgeCls}}</div>
       </div>
+      ${{a.abc_reason ? `<div class="meta"><b>Qualification :</b> ${{esc(a.abc_reason)}}</div>` : ''}}
       ${{a.tgt_title ? `<div class="meta"><b>Acte cible abrogé :</b> ${{esc(a.tgt_title)}}</div>` : ''}}
       <div class="detail">${{esc(a.detail)}}</div>
       <div class="links">
         <a href="${{eurlex(a.celex)}}" target="_blank" rel="noopener">↗ ${{esc(a.act)}}</a>
         ${{a.tgt_celex ? `<a href="${{eurlex(a.tgt_celex)}}" target="_blank" rel="noopener">↗ ${{esc(a.tgt_celex)}} (abrogé)</a>` : ''}}
       </div>
-    </div>`).join('');
+    </div>`;
+  }}).join('');
 }}
 
 function renderMicro() {{
@@ -702,4 +792,4 @@ if __name__ == "__main__":
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "db" / "eu_law_audit.json"
     dst = Path(sys.argv[2]) if len(sys.argv) > 2 else root / "docs" / "index.html"
     build_eu_dashboard(src, dst)
-    print(f"Dashboard UE V4.0 généré -> {dst} ({dst.stat().st_size/1024:.0f} Ko)")
+    print(f"Dashboard UE V4.1 généré -> {dst} ({dst.stat().st_size/1024:.0f} Ko)")
