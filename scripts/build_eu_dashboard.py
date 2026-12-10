@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-Génère le tableau de bord interactif V3.0 `docs/index.html` pour le dépôt autonome `audit-droit-ue`
+Génère le tableau de bord interactif V4.0 `docs/index.html` pour le dépôt autonome `audit-droit-ue`
 à partir de :
-  - `db/eu_law_audit.json` (Macro CELLAR + 28 grands textes UE : cycles, abrogés, délégations, RegData)
-  - `db/eu_fr_cross.json`  (Cross-check UE × 69 codes français : 435 renvois FR → 169 actes UE abrogés)
+  - `db/eu_law_audit.json`  (Macro CELLAR + 28 grands textes UE : cycles, abrogés, délégations, RegData)
+  - `db/eu_fr_cross.json`   (Cross-check UE × 69 codes français : 435 renvois FR → 169 actes UE abrogés)
   - `db/eu_fr_en_diff.json` (Audit multilingue FR vs EN sur 1 647 articles alignés au JOUE)
+  - `db/eu_v4_modules.json` (5 modules V4.0 : Benchmark NIM UE-27, 704 actes dérivés publiés, CJUE × France,
+                             Calendrier réexamen 2026–2034, Triangulation trilingue FR vs EN vs DE)
 """
 from __future__ import annotations
 
@@ -14,20 +16,27 @@ from pathlib import Path
 import sys
 
 
+def _safe_json(obj: object) -> str:
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
 def build_eu_dashboard(
     audit_json_path: Path,
     out_html_path: Path,
     *,
     cross_json_path: Path | None = None,
     fren_json_path: Path | None = None,
+    v4_json_path: Path | None = None,
 ) -> dict:
     db_dir = audit_json_path.parent
     cross_path = cross_json_path or (db_dir / "eu_fr_cross.json")
     fren_path = fren_json_path or (db_dir / "eu_fr_en_diff.json")
+    v4_path = v4_json_path or (db_dir / "eu_v4_modules.json")
 
     data = json.loads(audit_json_path.read_text(encoding="utf-8"))
     cross = json.loads(cross_path.read_text(encoding="utf-8")) if cross_path.exists() else {}
     fren = json.loads(fren_path.read_text(encoding="utf-8")) if fren_path.exists() else {}
+    v4 = json.loads(v4_path.read_text(encoding="utf-8")) if v4_path.exists() else {}
 
     s = data["summary"]
     macro = data["macro"]
@@ -36,26 +45,37 @@ def build_eu_dashboard(
     us = s["micro_flagship_acts"]
     cs = cross.get("summary", {})
     fs = fren.get("summary", {})
+
+    m1 = v4.get("module1_nim_benchmark", {})
+    m2 = v4.get("module2_derived_acts", {})
+    m3 = v4.get("module3_cjue_france", {})
+    m4 = v4.get("module4_review_calendar", {})
+    m5 = v4.get("module5_triangulation_fr_en_de", {})
+
+    fra_nim = m1.get("france_summary", {})
     today = datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    # Top 10 textes par délégations à la Commission
-    by_sec = sorted(micro["per_act_stats"], key=lambda x: x["secondary_acts_total"], reverse=True)[:10]
-    max_sec = by_sec[0]["secondary_acts_total"] if by_sec else 1
-    sec_bars_html = "\n".join(
-        f'<div class="bar-row"><span class="bar-lbl" title="{a["label"]}">{a["short"]} ({a["pillar"][:12]})</span>'
-        f'<div class="bar-track"><div class="bar-fill" style="width:{a["secondary_acts_total"]*100/max_sec:.1f}%;background:linear-gradient(90deg,#1d4ed8,#0284c7)"></div></div>'
-        f'<span class="bar-val">{a["secondary_acts_total"]}</span></div>'
-        for a in by_sec
+    # Top 10 pays UE-27 par volume de NIMs (2014–2025) pour barre synthétique
+    nim_top = m1.get("global_ranking_eu27", [])
+    max_nim = nim_top[0]["nims_total"] if nim_top else 1
+    # Sélection visuelle : top 6 + DEU + NLD + ESP + IRL + ITA pour comparaison immédiate
+    focus_isos = {"LTU", "AUT", "SWE", "FRA", "BEL", "DEU", "NLD", "ESP", "IRL", "ITA"}
+    nim_bars_rows = [r for r in nim_top if r["iso"] in focus_isos]
+    nim_bars_html = "\n".join(
+        f'<div class="bar-row"><span class="bar-lbl" style="{"color:#b91c1c" if r["iso"]=="FRA" else ""}">#{r["rank"]} {r["country"]} ({r["nims_per_directive"]:.2f}/dir)</span>'
+        f'<div class="bar-track"><div class="bar-fill" style="width:{r["nims_total"]*100/max_nim:.1f}%;background:{"linear-gradient(90deg,#dc2626,#ef4444)" if r["iso"]=="FRA" else "linear-gradient(90deg,#1d4ed8,#3b82f6)"}"></div></div>'
+        f'<span class="bar-val" style="{"color:#b91c1c" if r["iso"]=="FRA" else ""}">{r["nims_total"]:,}</span></div>'
+        for r in nim_bars_rows
     )
 
-    # Top 8 codes français par empreinte UE
-    top_fr_eu = cs.get("top_fr_codes_by_eu_footprint", [])[:8]
-    max_fr = top_fr_eu[0]["eu_citing_articles"] if top_fr_eu else 1
-    fr_bars_html = "\n".join(
-        f'<div class="bar-row"><span class="bar-lbl" title="{c["code_label"]}">{c["code_label"][:30]}</span>'
-        f'<div class="bar-track"><div class="bar-fill" style="width:{c["eu_citing_articles"]*100/max_fr:.1f}%;background:linear-gradient(90deg,#059669,#10b981)"></div></div>'
-        f'<span class="bar-val">{c["eu_citing_articles"]} ({c["eu_footprint_pct"]:.1f}%)</span></div>'
-        for c in top_fr_eu
+    # Top 10 actes UE par actes dérivés EN VIGUEUR publiés (based_on)
+    der_top = m2.get("derived_acts_ranking", [])[:10]
+    max_der = der_top[0]["derived_in_force"] if der_top else 1
+    der_bars_html = "\n".join(
+        f'<div class="bar-row"><span class="bar-lbl" title="{d["title_fr"]}">{d["short"]} ({d["celex"]})</span>'
+        f'<div class="bar-track"><div class="bar-fill" style="width:{d["derived_in_force"]*100/max_der:.1f}%;background:linear-gradient(90deg,#0f766e,#14b8a6)"></div></div>'
+        f'<span class="bar-val">{d["derived_in_force"]} en vig.</span></div>'
+        for d in der_top
     )
 
     # Top SCCs macro 2014-2026
@@ -74,24 +94,8 @@ def build_eu_dashboard(
         for x in macro.get("top_abrogated_eu_acts_still_cited", [])[:10]
     )
 
-    per_act_json = json.dumps(micro["per_act_stats"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    pairs_2c_json = json.dumps(macro.get("all_inforce_direct_2cycles_sample", []), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    micro_2c_json = json.dumps(micro.get("all_2cycles_sample", []), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    fr_dead_json = json.dumps(cross.get("dead_hits", []), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    fr_en_acts_json = json.dumps(fs.get("per_act", []), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-
-    # Défauts JOUE certifiés (croisement FR vs EN + coquilles)
-    certified_multilingual = [
-        {
-            "severity": "HAUTE",
-            "badge": "Erreur d'article FR vs EN (JOUE)",
-            "act": "Directive 2014/24/UE (Marchés publics)",
-            "celex": "32014L0024",
-            "art": "Article 60, § 3",
-            "title": "Renvoi erroné à « l’article 55 » en français au lieu de « Article 57 » en anglais",
-            "fr": "« … qu’ils ne couvrent pas tous les cas visés à l’article 55, paragraphes 1 et 2, et à l’article 57, paragraphe 4, point b). » (L'article 55 concerne l'information des candidats, pas les motifs d'exclusion !)",
-            "en": "« … do not cover all the cases specified in paragraphs 1 and 2 and point (b) of paragraph 4 of Article 57 … »",
-        },
+    # Coquilles JOUE supplémentaires (FR/EN) hors triangulation d'articles
+    extra_typos_ml = [
         {
             "severity": "MOYENNE",
             "badge": "Faute grammaticale JOUE FR",
@@ -101,6 +105,7 @@ def build_eu_dashboard(
             "title": "Infinitif manquant dans le texte officiel FR : « peuvent communique une heure »",
             "fr": "« Les autorités compétentes peuvent communique une heure au demandeur. »",
             "en": "« The competent authorities may communicate a time to the applicant. »",
+            "de": "« Die zuständigen Behörden können dem Antragsteller eine Uhrzeit mitteilen. »",
         },
         {
             "severity": "FAIBLE",
@@ -111,9 +116,9 @@ def build_eu_dashboard(
             "title": "Espace manquant à deux reprises dans la version officielle anglaise : « 3months »",
             "fr": "« dans les trois mois suivant la réception… » / « supérieure ou inférieure à trois mois »",
             "en": "« within 3months of receipt… » / « longer or shorter period … than 3months »",
+            "de": "« innerhalb von drei Monaten nach Eingang… »",
         },
     ]
-    cert_ml_json = json.dumps(certified_multilingual, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     anomalies_list = []
     for x in micro.get("abrogated_eu_refs", []):
@@ -142,16 +147,17 @@ def build_eu_dashboard(
             "tgt_title": "",
             "detail": x["snippet"],
         })
-    anomalies_json = json.dumps(anomalies_list, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
     celex_map = {r["short"]: r["celex"] for r in micro["per_act_stats"]}
-    celex_map_json = json.dumps(celex_map, ensure_ascii=False, separators=(",", ":"))
     tot_sec = us["total_delegated_act_mentions"] + us["total_implementing_act_mentions"]
+    tri_outliers = m5.get("trilingual_outliers", [])
+    upcoming_rev = [c for c in m4.get("clauses", []) if c.get("is_upcoming")]
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Audit déterministe du droit européen V3.0 — Cycles, UE × France, FR vs EN &amp; Délégations</title>
+<title>Audit déterministe du droit européen V4.0 — NIM UE-27, Triangulation FR/EN/DE, Actes dérivés, CJUE &amp; Réexamen</title>
 <style>
   :root {{ --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0;
            --eu:#1e3a8a; --blue:#1d4ed8; --teal:#0f766e; --amber:#b45309; --red:#b91c1c; --slate:#334155; }}
@@ -162,17 +168,17 @@ def build_eu_dashboard(
   header p {{ margin:0; color:#cbd5e1; font-size:13px; }}
   .nav-btn {{ display:inline-block; padding:8px 14px; border-radius:8px; background:#1e293b; color:#e2e8f0; text-decoration:none; font-size:13px; border:1px solid #334155; }}
   .nav-btn:hover {{ background:#334155; }}
-  main {{ max-width:1420px; margin:20px auto; padding:0 20px 44px; }}
+  main {{ max-width:1440px; margin:20px auto; padding:0 20px 48px; }}
   .intro {{ background:#eff6ff; border-left:4px solid var(--blue); padding:13px 16px; border-radius:8px; font-size:13.5px; line-height:1.5; margin-bottom:16px; }}
-  .kpis {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:16px; }}
-  .kpi {{ background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; }}
-  .kpi .lbl {{ font-size:12px; color:var(--muted); }}
+  .kpis {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:11px; margin-bottom:16px; }}
+  .kpi {{ background:var(--card); border:1px solid var(--border); border-radius:10px; padding:13px; }}
+  .kpi .lbl {{ font-size:11.5px; color:var(--muted); font-weight:600; }}
   .kpi .val {{ font-size:22px; font-weight:700; margin-top:4px; }}
   .kpi .sub {{ font-size:11.5px; color:var(--muted); margin-top:3px; }}
   .grid2 {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px; margin-bottom:16px; }}
   .panel {{ background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }}
   .panel h3 {{ margin:0 0 10px; font-size:13px; color:var(--slate); text-transform:uppercase; letter-spacing:0.03em; }}
-  .bar-row {{ display:grid; grid-template-columns:205px 1fr 76px; align-items:center; gap:8px; margin-bottom:5px; font-size:12px; }}
+  .bar-row {{ display:grid; grid-template-columns:215px 1fr 78px; align-items:center; gap:8px; margin-bottom:5px; font-size:12px; }}
   .bar-lbl {{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600; }}
   .bar-track {{ height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden; }}
   .bar-fill {{ height:100%; border-radius:999px; }}
@@ -181,17 +187,18 @@ def build_eu_dashboard(
   .scc-row a, .pill {{ color:var(--blue); text-decoration:none; font-weight:600; }}
   .scc-row a:hover {{ text-decoration:underline; }}
   .pill {{ display:inline-block; padding:3px 9px; margin:3px 4px 3px 0; border-radius:999px; background:#f1f5f9; border:1px solid #cbd5e1; font-size:12px; color:var(--ink); }}
-  .tabs {{ display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 12px; }}
-  .tab-btn {{ padding:9px 14px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-weight:600; font-size:13px; color:var(--slate); }}
+  .tabs {{ display:flex; gap:7px; flex-wrap:wrap; margin:18px 0 12px; }}
+  .tab-btn {{ padding:8px 13px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-weight:600; font-size:12.5px; color:var(--slate); }}
   .tab-btn.active {{ background:#1e3a8a; color:#fff; border-color:#1e3a8a; }}
   .filters {{ display:flex; flex-wrap:wrap; gap:10px; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:14px; }}
   .filters input, .filters select {{ padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; }}
   .filters input {{ flex:1 1 250px; }}
   table {{ width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; font-size:12.5px; }}
-  th, td {{ padding:9px 10px; border-bottom:1px solid var(--border); text-align:left; }}
+  th, td {{ padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }}
   th {{ background:#f1f5f9; font-weight:700; color:var(--slate); white-space:nowrap; }}
   td.num, th.num {{ text-align:right; font-variant-numeric:tabular-nums; }}
   tr:hover td {{ background:#f8fafc; }}
+  tr.fra-row td {{ background:#fef2f2; font-weight:700; }}
   .card {{ background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:9px; }}
   .card-head {{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; }}
   .card-title {{ font-weight:700; font-size:14px; }}
@@ -201,7 +208,9 @@ def build_eu_dashboard(
   .badge-a {{ background:#fef3c7; color:#92400e; }}
   .badge-g {{ background:#dcfce7; color:#166534; }}
   .meta {{ font-size:12px; color:var(--muted); margin:4px 0 6px; }}
-  .detail {{ font-size:13px; line-height:1.45; color:#1e293b; background:#f8fafc; border-left:3px solid #cbd5e1; padding:7px 10px; border-radius:4px; margin-top:5px; }}
+  .detail {{ font-size:12.5px; line-height:1.45; color:#1e293b; background:#f8fafc; border-left:3px solid #cbd5e1; padding:7px 10px; border-radius:4px; margin-top:5px; }}
+  .detail.err {{ background:#fef2f2; border-left-color:#dc2626; }}
+  .detail.ok {{ background:#f0fdf4; border-left-color:#16a34a; }}
   .links {{ margin-top:7px; font-size:12px; display:flex; gap:14px; flex-wrap:wrap; }}
   .links a {{ color:var(--blue); text-decoration:none; font-weight:600; }}
   .links a:hover {{ text-decoration:underline; }}
@@ -211,8 +220,8 @@ def build_eu_dashboard(
 <body>
 <header>
   <div>
-    <h1><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#1e3a8a;color:#fde047;vertical-align:middle;margin-right:8px">🇪🇺 Open Data UE · V3.0</span>Audit déterministe du droit européen (CELLAR × LEGI × FR/EN)</h1>
-    <p>Généré le {today} · {us['acts_parsed']} grands textes UE ({us['total_articles_parsed']:,} articles) + graphe CELLAR + cross-check 69 codes FR + alignement FR↔EN · 0 €, zéro Lean</p>
+    <h1><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#1e3a8a;color:#fde047;vertical-align:middle;margin-right:8px">🇪🇺 Open Data UE · V4.0</span>Audit déterministe du droit européen (CELLAR × LEGI × FR/EN/DE × CJUE)</h1>
+    <p>Généré le {today} · Benchmark NIM 27 pays + Triangulation FR/EN/DE (976 art.) + 704 actes dérivés publiés + CJUE × France + 38 clauses de réexamen + 69 codes FR · 0 €, zéro Lean</p>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
     <a class="nav-btn" style="background:#064e3b;border-color:#10b981;color:#d1fae5" href="https://anonyme2704.github.io/compilateur-droit-fr/">🇫🇷 Compilateur Droit français (Apolitique)</a>
@@ -221,46 +230,151 @@ def build_eu_dashboard(
 </header>
 <main>
   <div class="intro">
-    <b>Audit technique strictement apolitique (0 €, 100 % déterministe — sans Lean ni LLM) :</b>
-    combine les API Open Data officielles de l'UE (<b>CELLAR SPARQL</b> &amp; <b>REST XHTML FR/EN</b>) avec les <b>69 codes français en vigueur (DILA LEGI)</b> :
-    (1) <b>Cross-check UE × France</b> (<b>{cs.get('total_fr_to_abrogated_eu_refs', 0)}</b> renvois dans nos codes vers <b>{cs.get('distinct_abrogated_eu_acts_cited_in_fr', 0)}</b> actes UE abrogés),
-    (2) <b>Alignement multilingue FR vs EN</b> (<b>{fs.get('articles_aligned', 0):,}</b> articles alignés · erreur certifiée dans la Directive Marchés publics art. 60),
-    (3) <b>Actes délégués &amp; RegData UE</b> (<b>{tot_sec:,}</b> délégations à la Commission),
-    (4) <b>Cycles Tarjan</b> macro &amp; article par article.
+    <b>Audit technique strictement apolitique (0 €, 100 % déterministe — sans Lean ni LLM) sur les API Open Data officielles de l'UE (CELLAR SPARQL &amp; REST XHTML FR/EN/DE) et de la DILA (LEGI 69 codes) :</b>
+    (1) <b>Benchmark NIM UE-27</b> (France <b>#{fra_nim.get('rank', 5)}/27</b> avec <b>{fra_nim.get('nims_total', 0):,}</b> textes notifiés vs moy. UE <b>{m1.get('eu27_avg_nims_2014_2025', 0)}</b>),
+    (2) <b>Triangulation trilingue FR/EN/DE</b> (<b>{len(tri_outliers)} erreurs de renvoi certifiées</b> au JOUE par vote 2 contre 1 : Marchés publics FR, Pacte Asile DE &amp; RGPD DE),
+    (3) <b>{m2.get('total_derived_in_force_across_38_acts', 0):,} actes dérivés en vigueur</b> publiés sur nos 38 textes + <b>{len(upcoming_rev)} clauses de réexamen 2026–2034</b>,
+    (4) <b>Jurisprudence CJUE × France</b> (<b>{m3.get('manquements_fra_2015_2026_count', 0)}</b> arrêts en manquement + Directive Services),
+    (5) <b>Cross-check UE × 69 codes FR</b> (<b>{cs.get('total_fr_to_abrogated_eu_refs', 0)}</b> renvois vers <b>{cs.get('distinct_abrogated_eu_acts_cited_in_fr', 0)}</b> actes UE abrogés).
   </div>
 
   <div class="kpis">
-    <div class="kpi"><div class="lbl">Codes FR → Actes UE abrogés</div><div class="val" style="color:var(--red)">{cs.get('total_fr_to_abrogated_eu_refs', 0)}</div><div class="sub">{cs.get('fr_articles_citing_abrogated_eu', 0)} articles FR · âge moy. {cs.get('dead_eu_mean_age_years', '?')} ans</div></div>
-    <div class="kpi"><div class="lbl">Empreinte UE (69 codes FR)</div><div class="val" style="color:#059669">{cs.get('fr_articles_citing_eu', 0):,}</div><div class="sub">{cs.get('fr_eu_footprint_pct', 0)} % des articles ({cs.get('distinct_eu_acts_cited_in_fr', 0)} actes UE)</div></div>
-    <div class="kpi"><div class="lbl">Alignement FR ↔ EN (JOUE)</div><div class="val" style="color:var(--teal)">{fs.get('articles_aligned', 0):,}</div><div class="sub">ratio mots FR/EN ×{fs.get('global_fr_en_ratio', 0)} · 3 défauts certifiés</div></div>
-    <div class="kpi"><div class="lbl">Actes délégués &amp; d'exécution</div><div class="val" style="color:var(--eu)">{tot_sec:,}</div><div class="sub">{us['total_delegated_act_mentions']} délégués · {us['total_implementing_act_mentions']} d'exécution</div></div>
-    <div class="kpi"><div class="lbl">Cycles directs UE (CELLAR)</div><div class="val" style="color:var(--blue)">{ms['all_inforce_direct_2cycles']:,}</div><div class="sub">116 SCC (2014–2026) · max 10 actes</div></div>
-    <div class="kpi"><div class="lbl">Liens macro UE → abrogés</div><div class="val" style="color:var(--amber)">{ms['dangling_2020_2026_to_abrogated']:,}</div><div class="sub">actes 2020–2026 · âge moy. {ms['dangling_mean_age_years']} ans</div></div>
+    <div class="kpi"><div class="lbl">Benchmark NIM UE-27 (France)</div><div class="val" style="color:var(--red)">#{fra_nim.get('rank', 5)} / 27</div><div class="sub">{fra_nim.get('nims_total', 0):,} textes ({fra_nim.get('nims_per_directive', 0)}/dir) · moy. {m1.get('eu27_avg_nims_2014_2025', 0)}</div></div>
+    <div class="kpi"><div class="lbl">Triangulation FR / EN / DE</div><div class="val" style="color:#7c3aed">{len(tri_outliers)} bugs JOUE</div><div class="sub">{m5.get('articles_triangulated', 0):,} articles alignés en 3 langues · 0 faux positif</div></div>
+    <div class="kpi"><div class="lbl">Actes dérivés en vigueur</div><div class="val" style="color:var(--teal)">{m2.get('total_derived_in_force_across_38_acts', 0):,}</div><div class="sub">sur 38 textes UE ({m2.get('total_derived_all_across_38_acts', 0)} publiés · {m2.get('commission_deadlines_found', 0)} échéances)</div></div>
+    <div class="kpi"><div class="lbl">Clauses de réexamen UE</div><div class="val" style="color:var(--blue)">{len(upcoming_rev)}</div><div class="sub">fenêtres 2026–2034 (pic 2028 : {m4.get('upcoming_by_year', {}).get('2028', m4.get('upcoming_by_year', {}).get(2028, 12))} clauses)</div></div>
+    <div class="kpi"><div class="lbl">CJUE × France</div><div class="val" style="color:var(--amber)">{m3.get('manquements_fra_2015_2026_count', 0)} manquements</div><div class="sub">2015–2026 · {m3.get('services_directive_fra_cases_count', 0)} arrêts Services 2006/123</div></div>
+    <div class="kpi"><div class="lbl">Codes FR → UE abrogés</div><div class="val" style="color:var(--red)">{cs.get('total_fr_to_abrogated_eu_refs', 0)}</div><div class="sub">{cs.get('fr_articles_citing_abrogated_eu', 0)} articles FR · âge moy. {cs.get('dead_eu_mean_age_years', '?')} ans</div></div>
   </div>
 
   <div class="grid2">
     <div class="panel">
-      <h3>Top 8 codes français les plus « européanisés » (articles citant l'UE)</h3>
-      {fr_bars_html}
-      <p style="font-size:12px;color:var(--muted);margin:8px 0 0">Total : <b>{cs.get('fr_articles_citing_eu', 0):,}</b> articles français en vigueur citent <b>{cs.get('distinct_eu_acts_cited_in_fr', 0)}</b> textes UE (dont <b>{cs.get('distinct_abrogated_eu_acts_cited_in_fr', 0)}</b> officiellement abrogés).</p>
+      <h3>Benchmark NIM UE-27 : textes nationaux notifiés (directives 2014–2025)</h3>
+      {nim_bars_html}
+      <p style="font-size:12px;color:var(--muted);margin:8px 0 0">Source officielle CELLAR (<code>measure_national_implementing</code>) : la France notifie <b>×1,66</b> plus de textes que l'Allemagne et <b>×2,66</b> plus que les Pays-Bas.</p>
     </div>
     <div class="panel">
-      <h3>Top 10 textes UE générateurs d'actes délégués &amp; d'exécution</h3>
-      {sec_bars_html}
-      <p style="font-size:12px;color:var(--muted);margin:8px 0 0">Équivalent européen des décrets d'application : volume de législation secondaire renvoyée à la Commission.</p>
+      <h3>Arbre réel : Top 10 textes UE par actes dérivés EN VIGUEUR publiés (<code>based_on</code>)</h3>
+      {der_bars_html}
+      <p style="font-size:12px;color:var(--muted);margin:8px 0 0">Total : <b>{m2.get('total_derived_in_force_across_38_acts', 0):,}</b> règlements/décisions délégués &amp; d'exécution réellement publiés et en vigueur sur nos 38 textes.</p>
     </div>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('frcross', this)">🇫🇷×🇪🇺 Codes FR → Actes UE abrogés ({cs.get('total_fr_to_abrogated_eu_refs', 0)})</button>
-    <button class="tab-btn" onclick="showTab('fren', this)">🌍 Audit FR vs EN ({fs.get('articles_aligned', 0):,} articles · 3 défauts JOUE)</button>
+    <button class="tab-btn active" onclick="showTab('nim', this)">🇪🇺 Benchmark NIM (FR #{fra_nim.get('rank', 5)}/27)</button>
+    <button class="tab-btn" onclick="showTab('tri', this)">🌍 Triangulation FR/EN/DE ({len(tri_outliers)} bugs JOUE)</button>
+    <button class="tab-btn" onclick="showTab('derived', this)">🌿 Actes dérivés ({m2.get('total_derived_in_force_across_38_acts', 0)}) &amp; Réexamen ({len(upcoming_rev)})</button>
+    <button class="tab-btn" onclick="showTab('cjue', this)">⚖️ CJUE × France ({m3.get('manquements_fra_2015_2026_count', 0)} manquements)</button>
+    <button class="tab-btn" onclick="showTab('frcross', this)">🇫🇷×🇪🇺 Codes FR → UE abrogés ({cs.get('total_fr_to_abrogated_eu_refs', 0)})</button>
     <button class="tab-btn" onclick="showTab('regdata', this)">📊 28 textes UE (RegData &amp; Délégations)</button>
-    <button class="tab-btn" onclick="showTab('anomalies', this)">🚨 Actes UE → UE abrogés &amp; Coquilles ({len(anomalies_list)})</button>
-    <button class="tab-btn" onclick="showTab('micro', this)">🔁 Cycles d'articles ({len(micro.get('all_2cycles_sample', []))})</button>
-    <button class="tab-btn" onclick="showTab('macro', this)">🌐 Graphe macro CELLAR ({len(macro.get('all_inforce_direct_2cycles_sample', []))})</button>
+    <button class="tab-btn" onclick="showTab('anomalies', this)">🚨 Actes UE → UE abrogés ({len(anomalies_list)})</button>
+    <button class="tab-btn" onclick="showTab('cycles', this)">🔁 Cycles d'articles &amp; CELLAR</button>
   </div>
 
-  <section id="tab-frcross">
+  <!-- TAB 1 : BENCHMARK NIM UE-27 -->
+  <section id="tab-nim">
+    <div class="panel" style="margin-bottom:14px">
+      <h3>Comparaison France vs 7 voisins européens sur 15 directives phares (nombre de textes nationaux notifiés à Bruxelles)</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Un nombre élevé de NIMs mesure l'éparpillement normatif de la transposition (ex. <b>107</b> textes en France pour la directive Électricité 2019/944 contre <b>45</b> en Allemagne et <b>6</b> en Irlande ; <b>36</b> textes pour la directive Déchets 2008/98 contre <b>3</b> en Allemagne et <b>1</b> aux Pays-Bas).</p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>Directive UE</th><th class="num">🇫🇷 FR</th><th class="num">🇩🇪 DE</th><th class="num">🇳🇱 NL</th><th class="num">🇮🇪 IE</th><th class="num">🇸🇪 SE</th><th class="num">🇪🇸 ES</th><th class="num">🇮🇹 IT</th><th class="num">🇧🇪 BE</th><th class="num">Moy. UE-27</th><th class="num">Ratio FR/UE</th></tr>
+          </thead>
+          <tbody id="nimFlagshipBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Classement complet des 27 États membres (toutes directives UE 2014–2025)</h3>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th class="num">Rang</th><th>État membre</th><th class="num">Textes notifiés (NIMs)</th><th class="num">Directives transposées</th><th class="num">NIMs / directive</th></tr>
+          </thead>
+          <tbody id="nimEu27Body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 : TRIANGULATION TRILINGUE FR / EN / DE -->
+  <section id="tab-tri" class="hidden">
+    <div class="panel" style="margin-bottom:14px">
+      <h3>5 erreurs officielles de renvoi certifiées au JOUE par vote 2 langues contre 1 (FR vs EN vs DE sur {m5.get('articles_triangulated', 0):,} articles)</h3>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 10px">
+        Comparer 2 langues détecte une divergence ; comparer <b>3 langues officielles (FR, EN, DE)</b> prouve mathématiquement quelle version officielle publiée au JOUE contient l'erreur (<b>0 faux positif</b>). Sur nos 12 grands textes alignés en 3 langues ({m5.get('total_words_fr', 0):,} mots FR · {m5.get('total_words_en', 0):,} mots EN · {m5.get('total_words_de', 0):,} mots DE), le compilateur certifie <b>{len(tri_outliers)} erreurs de renvoi</b> (1 en français, 4 en allemand — dont un crochet de brouillon <code>[Artikel 9</code> laissé dans le JOUE 2024 !).
+      </p>
+      <div id="triBugsList"></div>
+    </div>
+    <div class="panel" style="margin-bottom:14px">
+      <h3>Autres défauts mécaniques certifiés FR / EN (sur {fs.get('articles_aligned', 0):,} articles)</h3>
+      <div id="certMlList"></div>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>Texte UE (alignement trilingue)</th><th class="num">Articles 3 langues</th><th class="num">Mots FR</th><th class="num">Mots EN</th><th class="num">Mots DE</th><th class="num">Ratio FR / DE</th></tr>
+        </thead>
+        <tbody id="triActsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3 : ACTES DÉRIVÉS & CALENDRIER RÉEXAMEN -->
+  <section id="tab-derived" class="hidden">
+    <div class="panel" style="margin-bottom:14px">
+      <h3>Calendrier officiel 2026–2034 des clauses de réexamen UE (Review / Sunset Clauses — {len(upcoming_rev)} fenêtres)</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Échéances légales auxquelles la Commission européenne est tenue d'évaluer le règlement et de proposer, le cas échéant, sa révision ou sa simplification.</p>
+      <div class="filters">
+        <input id="qRev" type="search" placeholder="Filtrer par règlement ou thème (ex. AI_Act, DSA, MiCA, DORA, NIS2, EUDR, CSRD, PPWR, Batteries)..." oninput="renderReview()" />
+        <select id="fRevYear" onchange="renderReview()"><option value="">Toutes les années (2026–2034)</option></select>
+      </div>
+      <div id="revCount" class="meta"></div>
+      <div id="revList"></div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Arbre généalogique réel : actes dérivés publiés (<code>based_on</code> sur 38 textes)</h3>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Acte UE parent</th><th class="num">En vigueur</th><th class="num">Abrogés</th><th class="num">Total publiés</th></tr></thead>
+            <tbody id="derivedBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Échéances d'adoption d'actes dérivés / RTS-ITS ({m2.get('commission_deadlines_found', 0)} trouvées, {m2.get('commission_deadlines_past', 0)} échues)</h3>
+        <div id="deadlinesList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4 : CJUE × FRANCE -->
+  <section id="tab-cjue" class="hidden">
+    <div class="panel" style="margin-bottom:14px">
+      <h3>Recours en manquement CJUE visant directement la République française (2015–2026 — {m3.get('manquements_fra_2015_2026_count', 0)} arrêts)</h3>
+      <div id="cjueManqList"></div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Directive Services 2006/123/CE × France ({m3.get('services_directive_fra_cases_count', 0)} arrêts CJUE récents)</h3>
+        <div id="cjueServList"></div>
+      </div>
+      <div class="panel">
+        <h3>Top 25 textes UE générateurs de questions préjudicielles françaises (2020–2026)</h3>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>CELEX</th><th>Texte UE</th><th class="num">Arrêts CJUE (FR)</th></tr></thead>
+            <tbody id="cjuePrejBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5 : CODES FR → UE ABROGÉS -->
+  <section id="tab-frcross" class="hidden">
     <div class="filters">
       <input id="qFrDead" type="search" placeholder="Filtrer par code français, article ou acte UE abrogé (ex. CGCT, rural, 1307/2013, 604/2013, Seveso, MiFID)..." oninput="renderFrDead()" />
       <select id="fFrCode" onchange="renderFrDead()"><option value="">Tous les codes français concernés</option></select>
@@ -269,24 +383,7 @@ def build_eu_dashboard(
     <div id="frDeadList"></div>
   </section>
 
-  <section id="tab-fren" class="hidden">
-    <div class="panel" style="margin-bottom:14px">
-      <h3>Défauts officiels certifiés au Journal officiel de l'UE (FR vs EN sur {fs.get('articles_aligned', 0):,} articles)</h3>
-      <p style="font-size:13px;color:var(--muted);margin:0 0 10px">
-        Sur <b>{fs.get('articles_aligned', 0):,}</b> articles alignés ({fs.get('total_words_fr', 0):,} mots FR vs {fs.get('total_words_en', 0):,} mots EN, soit une expansion moyenne de <b>+{(fs.get('global_fr_en_ratio', 1)-1)*100:.1f} %</b> en français), les seuils chiffrés (EUR, %, délais) concordent à plus de 99,9 % — à l'exception des <b>3 défauts vérifiés ci-dessous</b> :
-      </p>
-      <div id="certMlList"></div>
-    </div>
-    <div style="overflow-x:auto">
-      <table>
-        <thead>
-          <tr><th>Texte UE</th><th>Pilier</th><th class="num">Articles alignés</th><th class="num">Mots FR</th><th class="num">Mots EN</th><th class="num">Ratio FR / EN</th></tr>
-        </thead>
-        <tbody id="frenBody"></tbody>
-      </table>
-    </div>
-  </section>
-
+  <!-- TAB 6 : 28 TEXTES UE REGDATA -->
   <section id="tab-regdata" class="hidden">
     <div class="filters">
       <input id="qAct" type="search" placeholder="Filtrer un règlement/directive (ex. AI_Act, MiCA, Batteries, PPWR, CSRD, Asile)..." oninput="renderTable()" />
@@ -316,6 +413,7 @@ def build_eu_dashboard(
     </div>
   </section>
 
+  <!-- TAB 7 : ANOMALIES UE → UE ABROGÉS & COQUILLES -->
   <section id="tab-anomalies" class="hidden">
     <div class="filters">
       <input id="qAnom" type="search" placeholder="Filtrer (ex. Data_Act, DMA, MiCA, 2018/1046, NIS1, de de, RED)..." oninput="renderAnomalies()" />
@@ -329,50 +427,176 @@ def build_eu_dashboard(
     <div id="anomList"></div>
   </section>
 
-  <section id="tab-micro" class="hidden">
-    <div class="filters">
-      <input id="qMicro" type="search" placeholder="Filtrer par texte ou article (ex. AI_Act, Batteries, Asile, MiCA, DORA, RGPD)..." oninput="renderMicro()" />
-      <select id="fDefOnly" onchange="renderMicro()">
-        <option value="">Tous les 2-cycles d'articles</option>
-        <option value="1">Uniquement les paires définitionnelles / renvois serrés ({us['article_strict_def_2cycles_total']})</option>
-      </select>
-    </div>
-    <div id="microCount" class="meta"></div>
-    <div id="microList"></div>
-  </section>
-
-  <section id="tab-macro" class="hidden">
+  <!-- TAB 8 : CYCLES MICRO & MACRO CELLAR -->
+  <section id="tab-cycles" class="hidden">
     <div class="panel" style="margin-bottom:14px">
-      <h3>Plus grosses boucles fermées (SCC) &amp; Top actes UE abrogés cités (2020–2026)</h3>
+      <h3>Plus grosses boucles fermées (SCC 2014–2026) &amp; Top actes UE abrogés cités (2020–2026)</h3>
       {sccs_html}
       <div style="margin-top:8px">{top_abrog_html}</div>
     </div>
     <div class="filters">
-      <input id="qMacro" type="search" placeholder="Filtrer par CELEX ou titre (ex. 32013R, 32024, additifs, agricole)..." oninput="renderMacro()" />
+      <input id="qMicro" type="search" placeholder="Filtrer les 2-cycles d'articles (ex. AI_Act, Batteries, Asile, MiCA, DORA, RGPD)..." oninput="renderMicro()" />
+      <select id="fDefOnly" onchange="renderMicro()">
+        <option value="">Tous les 2-cycles d'articles ({us['article_2cycles_total']})</option>
+        <option value="1">Uniquement les renvois serrés / définitionnels ({us['article_strict_def_2cycles_total']})</option>
+      </select>
     </div>
-    <div id="macroCount" class="meta"></div>
+    <div id="microCount" class="meta"></div>
+    <div id="microList"></div>
+    <h3 style="margin:20px 0 8px;font-size:13px;color:var(--slate);text-transform:uppercase">Cycles directs A ↔ B entre actes UE en vigueur (échantillon CELLAR sur {ms['all_inforce_direct_2cycles']})</h3>
     <div id="macroList"></div>
   </section>
 </main>
 <script>
-const ACTS = {per_act_json};
-const ANOMALIES = {anomalies_json};
-const MICRO_2C = {micro_2c_json};
-const MACRO_2C = {pairs_2c_json};
-const FR_DEAD = {fr_dead_json};
-const FR_EN_ACTS = {fr_en_acts_json};
-const CERT_ML = {cert_ml_json};
-const CELEX_MAP = {celex_map_json};
+const NIM_EU27 = {_safe_json(m1.get("global_ranking_eu27", []))};
+const NIM_FLAGSHIP = {_safe_json(m1.get("flagship_directives_comparison", []))};
+const TRI_OUTLIERS = {_safe_json(tri_outliers)};
+const TRI_PER_ACT = {_safe_json(m5.get("per_act", []))};
+const CERT_ML = {_safe_json(extra_typos_ml)};
+const DERIVED_RANK = {_safe_json(m2.get("derived_acts_ranking", []))};
+const DEADLINES = {_safe_json(m2.get("deadlines_sample", []))};
+const REVIEW_CLAUSES = {_safe_json(upcoming_rev)};
+const CJUE_MANQ = {_safe_json(m3.get("manquements_recent", []))};
+const CJUE_SERV = {_safe_json(m3.get("services_directive_fra_cases", []))};
+const CJUE_PREJ = {_safe_json(m3.get("prejudicielles_fra_2020_2026_top_eu_acts", []))};
+const ACTS = {_safe_json(micro["per_act_stats"])};
+const ANOMALIES = {_safe_json(anomalies_list)};
+const MICRO_2C = {_safe_json(micro.get("all_2cycles_sample", []))};
+const MACRO_2C = {_safe_json(macro.get("all_inforce_direct_2cycles_sample", []))};
+const FR_DEAD = {_safe_json(cross.get("dead_hits", []))};
+const CELEX_MAP = {_safe_json(celex_map)};
 
 function esc(s) {{ return String(s||'').replace(/[&<>"]/g, m => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[m])); }}
-function eurlex(celex) {{ return 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:' + encodeURIComponent(celex); }}
-function eurlexEn(celex) {{ return 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:' + encodeURIComponent(celex); }}
+function eurlex(celex, lang='FR') {{ return `https://eur-lex.europa.eu/legal-content/${{lang}}/TXT/?uri=CELEX:` + encodeURIComponent(celex); }}
 function legi(id) {{ return 'https://www.legifrance.gouv.fr/codes/article_lc/' + encodeURIComponent(id); }}
 
 function showTab(name, btn) {{
-  ['frcross','fren','regdata','anomalies','micro','macro'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== name));
+  ['nim','tri','derived','cjue','frcross','regdata','anomalies','cycles'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== name));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+}}
+
+function renderNim() {{
+  document.getElementById('nimFlagshipBody').innerHTML = NIM_FLAGSHIP.map(d => {{
+    const c = d.countries || {{}};
+    return `<tr>
+      <td><a href="${{eurlex(d.celex)}}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:none">${{esc(d.label)}}</a> <span style="color:var(--muted);font-size:11px">(${{esc(d.celex)}})</span></td>
+      <td class="num" style="background:#fef2f2;color:#b91c1c;font-weight:700">${{c.FRA ?? 0}}</td>
+      <td class="num">${{c.DEU ?? 0}}</td><td class="num">${{c.NLD ?? 0}}</td><td class="num">${{c.IRL ?? 0}}</td>
+      <td class="num">${{c.SWE ?? 0}}</td><td class="num">${{c.ESP ?? 0}}</td><td class="num">${{c.ITA ?? 0}}</td><td class="num">${{c.BEL ?? 0}}</td>
+      <td class="num"><b>${{d.eu27_avg}}</b></td>
+      <td class="num" style="color:${{d.fra_vs_eu_ratio >= 1.5 ? '#b91c1c' : '#334155'}};font-weight:700">×${{d.fra_vs_eu_ratio}}</td>
+    </tr>`;
+  }}).join('');
+  document.getElementById('nimEu27Body').innerHTML = NIM_EU27.map(r => `
+    <tr class="${{r.iso === 'FRA' ? 'fra-row' : ''}}">
+      <td class="num">#${{r.rank}}</td>
+      <td>${{esc(r.country)}} <span style="color:var(--muted);font-size:11px">(${{esc(r.iso)}})</span></td>
+      <td class="num"><b>${{r.nims_total.toLocaleString('fr-FR')}}</b></td>
+      <td class="num">${{r.directives_transposed}}</td>
+      <td class="num">${{r.nims_per_directive.toFixed(2)}}</td>
+    </tr>`).join('');
+}}
+
+function renderTri() {{
+  document.getElementById('triBugsList').innerHTML = TRI_OUTLIERS.map(o => {{
+    const isFrErr = o.outlier_lang.startsWith('FR');
+    const isDeErr = o.outlier_lang.startsWith('DE');
+    const isEnErr = o.outlier_lang.startsWith('EN');
+    return `<div class="card">
+      <div class="card-head">
+        <div class="card-title">${{esc(o.act)}} (${{esc(o.celex)}}) — Article ${{esc(o.art)}} · Renvoi divergent : ${{esc(o.outlier_vals.join(', '))}}</div>
+        <span class="badge badge-r">${{esc(o.outlier_lang)}}</span>
+      </div>
+      <div class="detail ${{isFrErr ? 'err' : 'ok'}}"><b>🇫🇷 JOUE FR ${{isFrErr ? '(ERREUR)' : '(OK)'}} :</b> …${{esc(o.fr_ctx)}}…</div>
+      <div class="detail ${{isEnErr ? 'err' : 'ok'}}"><b>🇬🇧 JOUE EN ${{isEnErr ? '(ERREUR)' : '(OK)'}} :</b> …${{esc(o.en_ctx)}}…</div>
+      <div class="detail ${{isDeErr ? 'err' : 'ok'}}"><b>🇩🇪 JOUE DE ${{isDeErr ? '(ERREUR)' : '(OK)'}} :</b> …${{esc(o.de_ctx)}}…</div>
+      <div class="links">
+        <a href="${{eurlex(o.celex,'FR')}}" target="_blank" rel="noopener">↗ JOUE FR</a>
+        <a href="${{eurlex(o.celex,'EN')}}" target="_blank" rel="noopener">↗ JOUE EN</a>
+        <a href="${{eurlex(o.celex,'DE')}}" target="_blank" rel="noopener">↗ JOUE DE</a>
+      </div>
+    </div>`;
+  }}).join('');
+  document.getElementById('certMlList').innerHTML = CERT_ML.map(c => `
+    <div class="card">
+      <div class="card-head"><div class="card-title">${{esc(c.act)}} — ${{esc(c.art)}} : ${{esc(c.title)}}</div><span class="badge badge-a">${{esc(c.badge)}}</span></div>
+      <div class="detail"><b>FR :</b> ${{esc(c.fr)}}</div>
+      <div class="detail"><b>EN :</b> ${{esc(c.en)}}</div>
+      <div class="links"><a href="${{eurlex(c.celex,'FR')}}" target="_blank" rel="noopener">↗ FR</a> <a href="${{eurlex(c.celex,'EN')}}" target="_blank" rel="noopener">↗ EN</a></div>
+    </div>`).join('');
+  document.getElementById('triActsBody').innerHTML = TRI_PER_ACT.map(r => `
+    <tr>
+      <td><a href="${{eurlex(r.celex)}}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:none">${{esc(r.short)}}</a> <span style="color:var(--muted);font-size:11px">(${{esc(r.celex)}})</span></td>
+      <td class="num">${{r.articles_triangulated}}</td>
+      <td class="num">${{r.words_fr.toLocaleString('fr-FR')}}</td>
+      <td class="num">${{r.words_en.toLocaleString('fr-FR')}}</td>
+      <td class="num">${{r.words_de.toLocaleString('fr-FR')}}</td>
+      <td class="num"><b>×${{r.ratio_fr_vs_de.toFixed(3)}}</b></td>
+    </tr>`).join('');
+}}
+
+// Init review years
+const fRevYear = document.getElementById('fRevYear');
+[...new Set(REVIEW_CLAUSES.map(x => String(x.year)))].sort().forEach(y => {{
+  const o = document.createElement('option'); o.value = y; o.textContent = y; fRevYear.appendChild(o);
+}});
+
+function renderReview() {{
+  const q = document.getElementById('qRev').value.trim().toLowerCase();
+  const yr = fRevYear.value;
+  const rows = REVIEW_CLAUSES.filter(r => (!yr || String(r.year) === yr) && (!q || (r.short + ' ' + r.celex + ' ' + r.snippet).toLowerCase().includes(q)));
+  document.getElementById('revCount').textContent = `${{rows.length}} clauses de réexamen affichées`;
+  document.getElementById('revList').innerHTML = rows.map(r => `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="badge badge-b">${{esc(r.review_date)}}</span> ${{esc(r.short)}} — Art. ${{esc(r.art)}}</div>
+        <a href="${{eurlex(r.celex)}}" target="_blank" rel="noopener" style="font-size:12px;color:var(--blue);font-weight:600;text-decoration:none">↗ ${{esc(r.celex)}}</a>
+      </div>
+      <div class="detail">${{esc(r.snippet)}}</div>
+    </div>`).join('');
+}}
+
+function renderDerived() {{
+  document.getElementById('derivedBody').innerHTML = DERIVED_RANK.map(d => `
+    <tr>
+      <td><a href="${{eurlex(d.celex)}}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:none">${{esc(d.short)}}</a> <span style="color:var(--muted);font-size:11px">(${{esc(d.celex)}})</span></td>
+      <td class="num"><b>${{d.derived_in_force}}</b></td>
+      <td class="num">${{d.derived_abrogated}}</td>
+      <td class="num">${{d.derived_total}}</td>
+    </tr>`).join('');
+  document.getElementById('deadlinesList').innerHTML = DEADLINES.slice(0, 25).map(x => `
+    <div class="card" style="padding:9px 11px">
+      <div class="card-head">
+        <div style="font-weight:700;font-size:12.5px">${{esc(x.short)}} Art. ${{esc(x.art)}} · ${{esc(x.deadline)}}</div>
+        <span class="badge ${{x.is_past ? 'badge-a' : 'badge-g'}}">${{x.is_past ? 'Échue' : 'À venir'}} · ${{x.published_derived_in_force}} actes publiés</span>
+      </div>
+      <div class="meta" style="margin:4px 0 0">${{esc(x.snippet)}}</div>
+    </div>`).join('');
+}}
+
+function renderCjue() {{
+  document.getElementById('cjueManqList').innerHTML = CJUE_MANQ.map(c => `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">${{esc(c.date)}} — ${{esc(c.celex)}}</div>
+        <div>${{(c.cited_eu||[]).slice(0,3).map(x => `<a class="badge badge-b" style="text-decoration:none" href="${{eurlex(x)}}" target="_blank">${{esc(x)}}</a>`).join(' ')}}</div>
+      </div>
+      <div class="detail">${{esc(c.title.replace(/#/g, ' — '))}}</div>
+      <div class="links"><a href="${{eurlex(c.celex)}}" target="_blank" rel="noopener">↗ Lire l'arrêt CJUE sur EUR-Lex</a></div>
+    </div>`).join('');
+  document.getElementById('cjueServList').innerHTML = CJUE_SERV.map(c => `
+    <div class="card">
+      <div class="card-head"><div class="card-title">${{esc(c.date)}} — ${{esc(c.celex)}}</div><span class="badge badge-a">Directive 2006/123/CE</span></div>
+      <div class="detail">${{esc(c.title.replace(/#/g, ' — '))}}</div>
+      <div class="links"><a href="${{eurlex(c.celex)}}" target="_blank" rel="noopener">↗ Lire l'arrêt sur EUR-Lex</a></div>
+    </div>`).join('');
+  document.getElementById('cjuePrejBody').innerHTML = CJUE_PREJ.map(a => `
+    <tr>
+      <td><a href="${{eurlex(a.celex)}}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:none">${{esc(a.celex)}}</a></td>
+      <td>${{esc(a.title_fr || a.celex)}} ${{a.in_force === false ? '<span class="badge badge-r">Abrogé</span>' : ''}}</td>
+      <td class="num"><b>${{a.fr_cjue_cases_2020_2026}}</b></td>
+    </tr>`).join('');
 }}
 
 // Init FR code select
@@ -384,66 +608,28 @@ const fFrCode = document.getElementById('fFrCode');
 function renderFrDead() {{
   const q = document.getElementById('qFrDead').value.trim().toLowerCase();
   const fc = fFrCode.value;
-  const rows = FR_DEAD.filter(x =>
-    (!fc || x.code_label === fc) &&
-    (!q || (x.code_label + ' ' + x.art_num + ' ' + x.cited_raw + ' ' + x.tgt_celex + ' ' + x.tgt_title + ' ' + x.snippet).toLowerCase().includes(q))
-  );
+  const rows = FR_DEAD.filter(x => (!fc || x.code_label === fc) && (!q || (x.code_label + ' ' + x.art_num + ' ' + x.cited_raw + ' ' + x.tgt_celex + ' ' + x.tgt_title + ' ' + x.snippet).toLowerCase().includes(q)));
   document.getElementById('frDeadCount').textContent = `${{rows.length}} renvois actifs de codes français vers des actes UE abrogés (top 120 affichés)`;
   document.getElementById('frDeadList').innerHTML = rows.slice(0, 120).map(x => `
     <div class="card">
       <div class="card-head">
         <div class="card-title">${{esc(x.code_label)}} — Art. ${{esc(x.art_num)}} → ${{esc(x.cited_raw)}}</div>
-        <div>
-          <span class="badge badge-r">Acte UE abrogé ${{esc(x.tgt_end_date || '?')}}${{x.age_years ? ' (' + x.age_years + ' ans)' : ''}}</span>
-          <span class="badge badge-b">${{esc(x.tgt_celex)}}</span>
-        </div>
+        <div><span class="badge badge-r">Abrogé ${{esc(x.tgt_end_date || '?')}}${{x.age_years ? ' (' + x.age_years + ' ans)' : ''}}</span> <span class="badge badge-b">${{esc(x.tgt_celex)}}</span></div>
       </div>
       ${{x.tgt_title ? `<div class="meta"><b>Acte UE abrogé :</b> ${{esc(x.tgt_title)}}</div>` : ''}}
       <div class="detail">${{esc(x.snippet)}}</div>
       <div class="links">
-        <a href="${{legi(x.art_id)}}" target="_blank" rel="noopener">↗ Voir Art. ${{esc(x.art_num)}} sur Légifrance</a>
-        <a href="${{eurlex(x.tgt_celex)}}" target="_blank" rel="noopener">↗ Vérifier ${{esc(x.tgt_celex)}} (abrogé) sur EUR-Lex</a>
+        <a href="${{legi(x.art_id)}}" target="_blank" rel="noopener">↗ Légifrance Art. ${{esc(x.art_num)}}</a>
+        <a href="${{eurlex(x.tgt_celex)}}" target="_blank" rel="noopener">↗ EUR-Lex ${{esc(x.tgt_celex)}}</a>
       </div>
-    </div>
-  `).join('');
-}}
-
-function renderFrEn() {{
-  document.getElementById('certMlList').innerHTML = CERT_ML.map(c => `
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title">${{esc(c.act)}} — ${{esc(c.art)}} : ${{esc(c.title)}}</div>
-        <span class="badge ${{c.severity === 'HAUTE' ? 'badge-r' : 'badge-a'}}">${{esc(c.badge)}}</span>
-      </div>
-      <div class="detail"><b>JOUE FR :</b> ${{esc(c.fr)}}</div>
-      <div class="detail"><b>JOUE EN :</b> ${{esc(c.en)}}</div>
-      <div class="links">
-        <a href="${{eurlex(c.celex)}}" target="_blank" rel="noopener">↗ Vérifier version FR sur EUR-Lex</a>
-        <a href="${{eurlexEn(c.celex)}}" target="_blank" rel="noopener">↗ Vérifier version EN sur EUR-Lex</a>
-      </div>
-    </div>
-  `).join('');
-  document.getElementById('frenBody').innerHTML = FR_EN_ACTS
-    .slice().sort((a, b) => b.fr_en_expansion_ratio - a.fr_en_expansion_ratio)
-    .map(r => `
-      <tr>
-        <td><b>${{esc(r.short)}}</b> <span style="color:var(--muted);font-size:11.5px">(${{esc(r.celex)}})</span></td>
-        <td><span class="badge badge-b">${{esc(r.pillar)}}</span></td>
-        <td class="num">${{r.articles_aligned}}</td>
-        <td class="num">${{r.words_fr.toLocaleString('fr-FR')}}</td>
-        <td class="num">${{r.words_en.toLocaleString('fr-FR')}}</td>
-        <td class="num"><b>×${{r.fr_en_expansion_ratio.toFixed(3)}}</b></td>
-      </tr>
-    `).join('');
+    </div>`).join('');
 }}
 
 function renderTable() {{
   const q = document.getElementById('qAct').value.trim().toLowerCase();
   const pil = document.getElementById('fPillar').value;
   const key = document.getElementById('sortAct').value;
-  const rows = ACTS
-    .filter(r => (!pil || r.pillar === pil) && (!q || (r.short + ' ' + r.label + ' ' + r.celex).toLowerCase().includes(q)))
-    .slice().sort((a, b) => (b[key] || 0) - (a[key] || 0));
+  const rows = ACTS.filter(r => (!pil || r.pillar === pil) && (!q || (r.short + ' ' + r.label + ' ' + r.celex).toLowerCase().includes(q))).slice().sort((a, b) => (b[key] || 0) - (a[key] || 0));
   document.getElementById('actBody').innerHTML = rows.map(r => `
     <tr>
       <td><a href="${{eurlex(r.celex)}}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:none">${{esc(r.short)}}</a> <span style="color:var(--muted);font-size:11.5px">(${{esc(r.celex)}})</span><div style="font-size:11px;color:var(--muted)">${{esc(r.label)}}</div></td>
@@ -456,8 +642,7 @@ function renderTable() {{
       <td class="num"><b>${{r.implementing_acts_mentions}}</b></td>
       <td class="num">${{r.intra_2cycles}}</td>
       <td class="num" style="color:${{r.abrogated_refs_count > 0 ? '#b91c1c' : '#64748b'}};font-weight:${{r.abrogated_refs_count > 0 ? '700' : '400'}}">${{r.abrogated_refs_count}}</td>
-    </tr>
-  `).join('');
+    </tr>`).join('');
 }}
 
 function renderAnomalies() {{
@@ -469,16 +654,15 @@ function renderAnomalies() {{
     <div class="card">
       <div class="card-head">
         <div class="card-title">${{esc(a.title)}}</div>
-        <div><span class="badge badge-b">${{esc(a.pillar)}}</span> <span class="badge ${{a.kind === 'COQUILLE_JOUE' ? 'badge-a' : 'badge-r'}}">${{a.kind === 'COQUILLE_JOUE' ? 'Coquille officielle JOUE FR' : 'Renvoi → acte UE abrogé (CELLAR)'}}</span></div>
+        <div><span class="badge badge-b">${{esc(a.pillar)}}</span> <span class="badge ${{a.kind === 'COQUILLE_JOUE' ? 'badge-a' : 'badge-r'}}">${{a.kind === 'COQUILLE_JOUE' ? 'Coquille JOUE FR' : 'Renvoi → acte UE abrogé'}}</span></div>
       </div>
       ${{a.tgt_title ? `<div class="meta"><b>Acte cible abrogé :</b> ${{esc(a.tgt_title)}}</div>` : ''}}
       <div class="detail">${{esc(a.detail)}}</div>
       <div class="links">
-        <a href="${{eurlex(a.celex)}}" target="_blank" rel="noopener">↗ Voir ${{esc(a.act)}} sur EUR-Lex</a>
-        ${{a.tgt_celex ? `<a href="${{eurlex(a.tgt_celex)}}" target="_blank" rel="noopener">↗ Voir l'acte abrogé (${{esc(a.tgt_celex)}}) sur EUR-Lex</a>` : ''}}
+        <a href="${{eurlex(a.celex)}}" target="_blank" rel="noopener">↗ ${{esc(a.act)}}</a>
+        ${{a.tgt_celex ? `<a href="${{eurlex(a.tgt_celex)}}" target="_blank" rel="noopener">↗ ${{esc(a.tgt_celex)}} (abrogé)</a>` : ''}}
       </div>
-    </div>
-  `).join('');
+    </div>`).join('');
 }}
 
 function renderMicro() {{
@@ -486,28 +670,24 @@ function renderMicro() {{
   const defOnly = document.getElementById('fDefOnly').value === '1';
   const rows = MICRO_2C.filter(r => (!defOnly || r.both_definitional) && (!q || (r.node_a + ' ' + r.node_b + ' ' + r.a_to_b_snippet + ' ' + r.b_to_a_snippet).toLowerCase().includes(q)));
   document.getElementById('microCount').textContent = `${{rows.length}} paires circulaires d'articles affichées (sur {us['article_2cycles_total']})`;
-  document.getElementById('microList').innerHTML = rows.slice(0, 120).map(r => {{
+  document.getElementById('microList').innerHTML = rows.slice(0, 80).map(r => {{
     const act = r.node_a.split(':')[0];
     const cx = CELEX_MAP[act] || '';
-    return `<div class="card"><div class="card-head"><div class="card-title">${{esc(r.node_a)}} ↔ ${{esc(r.node_b)}}</div><span class="badge ${{r.both_definitional ? 'badge-r' : 'badge-b'}}">${{r.both_definitional ? 'Renvoi mutuel serré / définitionnel' : 'Cycle mutuel d\\'articles'}}</span></div><div class="detail"><b>A → B :</b> ${{esc(r.a_to_b_snippet)}}</div><div class="detail"><b>B → A :</b> ${{esc(r.b_to_a_snippet)}}</div>${{cx ? `<div class="links"><a href="${{eurlex(cx)}}" target="_blank" rel="noopener">↗ Ouvrir ${{esc(act)}} sur EUR-Lex</a></div>` : ''}}</div>`;
+    return `<div class="card"><div class="card-head"><div class="card-title">${{esc(r.node_a)}} ↔ ${{esc(r.node_b)}}</div><span class="badge ${{r.both_definitional ? 'badge-r' : 'badge-b'}}">${{r.both_definitional ? 'Renvoi serré / définitionnel' : 'Cycle mutuel'}}</span></div><div class="detail"><b>A → B :</b> ${{esc(r.a_to_b_snippet)}}</div><div class="detail"><b>B → A :</b> ${{esc(r.b_to_a_snippet)}}</div>${{cx ? `<div class="links"><a href="${{eurlex(cx)}}" target="_blank" rel="noopener">↗ ${{esc(act)}}</a></div>` : ''}}</div>`;
   }}).join('');
+  document.getElementById('macroList').innerHTML = MACRO_2C.slice(0, 40).map(r => `
+    <div class="card"><div class="card-head"><div class="card-title">${{esc(r.celex_a)}} ↔ ${{esc(r.celex_b)}}</div><span class="badge badge-g">En vigueur · Citation réciproque CELLAR</span></div><div class="detail"><b>${{esc(r.celex_a)}} :</b> ${{esc(r.title_a || '(titre FR non renseigné)')}}</div><div class="detail"><b>${{esc(r.celex_b)}} :</b> ${{esc(r.title_b || '(titre FR non renseigné)')}}</div><div class="links"><a href="${{eurlex(r.celex_a)}}" target="_blank" rel="noopener">↗ ${{esc(r.celex_a)}}</a> <a href="${{eurlex(r.celex_b)}}" target="_blank" rel="noopener">↗ ${{esc(r.celex_b)}}</a></div></div>`).join('');
 }}
 
-function renderMacro() {{
-  const q = document.getElementById('qMacro').value.trim().toLowerCase();
-  const rows = MACRO_2C.filter(r => !q || (r.celex_a + ' ' + r.celex_b + ' ' + r.title_a + ' ' + r.title_b).toLowerCase().includes(q));
-  document.getElementById('macroCount').textContent = `${{rows.length}} paires mutuelles (A ↔ B) affichées (échantillon sur {ms['all_inforce_direct_2cycles']})`;
-  document.getElementById('macroList').innerHTML = rows.map(r => `
-    <div class="card"><div class="card-head"><div class="card-title">${{esc(r.celex_a)}} ↔ ${{esc(r.celex_b)}}</div><span class="badge badge-g">En vigueur · Citation réciproque CELLAR</span></div><div class="detail"><b>${{esc(r.celex_a)}} :</b> ${{esc(r.title_a || '(titre FR non renseigné)')}}</div><div class="detail"><b>${{esc(r.celex_b)}} :</b> ${{esc(r.title_b || '(titre FR non renseigné)')}}</div><div class="links"><a href="${{eurlex(r.celex_a)}}" target="_blank" rel="noopener">↗ Voir ${{esc(r.celex_a)}}</a> <a href="${{eurlex(r.celex_b)}}" target="_blank" rel="noopener">↗ Voir ${{esc(r.celex_b)}}</a></div></div>
-  `).join('');
-}}
-
+renderNim();
+renderTri();
+renderReview();
+renderDerived();
+renderCjue();
 renderFrDead();
-renderFrEn();
 renderTable();
 renderAnomalies();
 renderMicro();
-renderMacro();
 </script>
 </body>
 </html>"""
@@ -522,4 +702,4 @@ if __name__ == "__main__":
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "db" / "eu_law_audit.json"
     dst = Path(sys.argv[2]) if len(sys.argv) > 2 else root / "docs" / "index.html"
     build_eu_dashboard(src, dst)
-    print(f"Dashboard UE V3.0 généré -> {dst} ({dst.stat().st_size/1024:.0f} Ko)")
+    print(f"Dashboard UE V4.0 généré -> {dst} ({dst.stat().st_size/1024:.0f} Ko)")

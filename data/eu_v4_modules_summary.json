@@ -1,0 +1,2159 @@
+{
+  "generated_at": "2026-12-10 19:02:01",
+  "elapsed_s": 3.32,
+  "module1_nim_benchmark": {
+    "eu27_countries": 27,
+    "eu27_avg_nims_2014_2025": 1817.4,
+    "france_summary": {
+      "iso": "FRA",
+      "country": "France",
+      "nims_total": 2803,
+      "directives_transposed": 477,
+      "nims_per_directive": 5.88,
+      "rank": 5
+    },
+    "global_ranking_eu27": [
+      {
+        "iso": "LTU",
+        "country": "Lituanie",
+        "nims_total": 3626,
+        "directives_transposed": 493,
+        "nims_per_directive": 7.35,
+        "rank": 1
+      },
+      {
+        "iso": "AUT",
+        "country": "Autriche",
+        "nims_total": 3408,
+        "directives_transposed": 476,
+        "nims_per_directive": 7.16,
+        "rank": 2
+      },
+      {
+        "iso": "HRV",
+        "country": "Croatie",
+        "nims_total": 3178,
+        "directives_transposed": 475,
+        "nims_per_directive": 6.69,
+        "rank": 3
+      },
+      {
+        "iso": "SWE",
+        "country": "Suède",
+        "nims_total": 3019,
+        "directives_transposed": 450,
+        "nims_per_directive": 6.71,
+        "rank": 4
+      },
+      {
+        "iso": "FRA",
+        "country": "France",
+        "nims_total": 2803,
+        "directives_transposed": 477,
+        "nims_per_directive": 5.88,
+        "rank": 5
+      },
+      {
+        "iso": "FIN",
+        "country": "Finlande",
+        "nims_total": 2577,
+        "directives_transposed": 479,
+        "nims_per_directive": 5.38,
+        "rank": 6
+      },
+      {
+        "iso": "HUN",
+        "country": "Hongrie",
+        "nims_total": 2496,
+        "directives_transposed": 475,
+        "nims_per_directive": 5.25,
+        "rank": 7
+      },
+      {
+        "iso": "BEL",
+        "country": "Belgique",
+        "nims_total": 2283,
+        "directives_transposed": 485,
+        "nims_per_directive": 4.71,
+        "rank": 8
+      },
+      {
+        "iso": "ROU",
+        "country": "Roumanie",
+        "nims_total": 1941,
+        "directives_transposed": 488,
+        "nims_per_directive": 3.98,
+        "rank": 9
+      },
+      {
+        "iso": "CZE",
+        "country": "Tchéquie",
+        "nims_total": 1938,
+        "directives_transposed": 499,
+        "nims_per_directive": 3.88,
+        "rank": 10
+      },
+      {
+        "iso": "LVA",
+        "country": "Lettonie",
+        "nims_total": 1937,
+        "directives_transposed": 479,
+        "nims_per_directive": 4.04,
+        "rank": 11
+      },
+      {
+        "iso": "POL",
+        "country": "Pologne",
+        "nims_total": 1882,
+        "directives_transposed": 458,
+        "nims_per_directive": 4.11,
+        "rank": 12
+      },
+      {
+        "iso": "PRT",
+        "country": "Portugal",
+        "nims_total": 1876,
+        "directives_transposed": 467,
+        "nims_per_directive": 4.02,
+        "rank": 13
+      },
+      {
+        "iso": "DNK",
+        "country": "Danemark",
+        "nims_total": 1726,
+        "directives_transposed": 430,
+        "nims_per_directive": 4.01,
+        "rank": 14
+      },
+      {
+        "iso": "DEU",
+        "country": "Allemagne",
+        "nims_total": 1684,
+        "directives_transposed": 482,
+        "nims_per_directive": 3.49,
+        "rank": 15
+      },
+      {
+        "iso": "EST",
+        "country": "Estonie",
+        "nims_total": 1674,
+        "directives_transposed": 479,
+        "nims_per_directive": 3.49,
+        "rank": 16
+      },
+      {
+        "iso": "BGR",
+        "country": "Bulgarie",
+        "nims_total": 1497,
+        "directives_transposed": 438,
+        "nims_per_directive": 3.42,
+        "rank": 17
+      },
+      {
+        "iso": "SVK",
+        "country": "Slovaquie",
+        "nims_total": 1353,
+        "directives_transposed": 489,
+        "nims_per_directive": 2.77,
+        "rank": 18
+      },
+      {
+        "iso": "NLD",
+        "country": "Pays-Bas",
+        "nims_total": 1053,
+        "directives_transposed": 467,
+        "nims_per_directive": 2.25,
+        "rank": 19
+      },
+      {
+        "iso": "MLT",
+        "country": "Malte",
+        "nims_total": 1036,
+        "directives_transposed": 463,
+        "nims_per_directive": 2.24,
+        "rank": 20
+      },
+      {
+        "iso": "SVN",
+        "country": "Slovénie",
+        "nims_total": 967,
+        "directives_transposed": 479,
+        "nims_per_directive": 2.02,
+        "rank": 21
+      },
+      {
+        "iso": "GRC",
+        "country": "Grèce",
+        "nims_total": 918,
+        "directives_transposed": 481,
+        "nims_per_directive": 1.91,
+        "rank": 22
+      },
+      {
+        "iso": "ESP",
+        "country": "Espagne",
+        "nims_total": 910,
+        "directives_transposed": 468,
+        "nims_per_directive": 1.94,
+        "rank": 23
+      },
+      {
+        "iso": "LUX",
+        "country": "Luxembourg",
+        "nims_total": 901,
+        "directives_transposed": 462,
+        "nims_per_directive": 1.95,
+        "rank": 24
+      },
+      {
+        "iso": "IRL",
+        "country": "Irlande",
+        "nims_total": 830,
+        "directives_transposed": 442,
+        "nims_per_directive": 1.88,
+        "rank": 25
+      },
+      {
+        "iso": "CYP",
+        "country": "Chypre",
+        "nims_total": 820,
+        "directives_transposed": 454,
+        "nims_per_directive": 1.81,
+        "rank": 26
+      },
+      {
+        "iso": "ITA",
+        "country": "Italie",
+        "nims_total": 738,
+        "directives_transposed": 480,
+        "nims_per_directive": 1.54,
+        "rank": 27
+      }
+    ],
+    "flagship_directives_comparison": [
+      {
+        "celex": "32019L0944",
+        "label": "Marché électricité (2019/944)",
+        "eu27_avg": 39.4,
+        "eu27_max": 147,
+        "eu27_min": 2,
+        "countries": {
+          "FRA": 107,
+          "DEU": 45,
+          "NLD": 52,
+          "IRL": 6,
+          "SWE": 90,
+          "ESP": 39,
+          "ITA": 2,
+          "BEL": 25
+        },
+        "fra_vs_eu_ratio": 2.72
+      },
+      {
+        "celex": "32018L2001",
+        "label": "Énergies renouvelables RED II (2018/2001)",
+        "eu27_avg": 48.9,
+        "eu27_max": 190,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 98,
+          "DEU": 29,
+          "NLD": 48,
+          "IRL": 5,
+          "SWE": 68,
+          "ESP": 44,
+          "ITA": 1,
+          "BEL": 64
+        },
+        "fra_vs_eu_ratio": 2.0
+      },
+      {
+        "celex": "32008L0098",
+        "label": "Directive-cadre Déchets (2008/98/CE)",
+        "eu27_avg": 15.2,
+        "eu27_max": 61,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 36,
+          "DEU": 3,
+          "NLD": 1,
+          "IRL": 11,
+          "SWE": 19,
+          "ESP": 0,
+          "ITA": 1,
+          "BEL": 9
+        },
+        "fra_vs_eu_ratio": 2.37
+      },
+      {
+        "celex": "32014L0024",
+        "label": "Marchés publics (2014/24/UE)",
+        "eu27_avg": 9.8,
+        "eu27_max": 75,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 19,
+          "DEU": 3,
+          "NLD": 3,
+          "IRL": 2,
+          "SWE": 9,
+          "ESP": 5,
+          "ITA": 2,
+          "BEL": 9
+        },
+        "fra_vs_eu_ratio": 1.94
+      },
+      {
+        "celex": "32022L2555",
+        "label": "Cybersécurité NIS2 (2022/2555)",
+        "eu27_avg": 12.2,
+        "eu27_max": 83,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 15,
+          "DEU": 20,
+          "NLD": 3,
+          "IRL": 0,
+          "SWE": 13,
+          "ESP": 0,
+          "ITA": 1,
+          "BEL": 2
+        },
+        "fra_vs_eu_ratio": 1.23
+      },
+      {
+        "celex": "32010L0075",
+        "label": "Émissions industrielles IED (2010/75/UE)",
+        "eu27_avg": 23.1,
+        "eu27_max": 79,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 10,
+          "DEU": 7,
+          "NLD": 5,
+          "IRL": 8,
+          "SWE": 30,
+          "ESP": 3,
+          "ITA": 1,
+          "BEL": 17
+        },
+        "fra_vs_eu_ratio": 0.43
+      },
+      {
+        "celex": "32023L1791",
+        "label": "Efficacité énergétique (2023/1791)",
+        "eu27_avg": 32.3,
+        "eu27_max": 173,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 5,
+          "DEU": 4,
+          "NLD": 8,
+          "IRL": 2,
+          "SWE": 10,
+          "ESP": 39,
+          "ITA": 1,
+          "BEL": 42
+        },
+        "fra_vs_eu_ratio": 0.15
+      },
+      {
+        "celex": "32011L0083",
+        "label": "Droits des consommateurs (2011/83/UE)",
+        "eu27_avg": 6.4,
+        "eu27_max": 30,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 4,
+          "DEU": 2,
+          "NLD": 1,
+          "IRL": 2,
+          "SWE": 17,
+          "ESP": 2,
+          "ITA": 1,
+          "BEL": 7
+        },
+        "fra_vs_eu_ratio": 0.62
+      },
+      {
+        "celex": "32006L0112",
+        "label": "Système commun TVA (2006/112/CE)",
+        "eu27_avg": 8.9,
+        "eu27_max": 70,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 4,
+          "DEU": 0,
+          "NLD": 3,
+          "IRL": 2,
+          "SWE": 6,
+          "ESP": 0,
+          "ITA": 1,
+          "BEL": 3
+        },
+        "fra_vs_eu_ratio": 0.45
+      },
+      {
+        "celex": "32022L2464",
+        "label": "Reporting durabilité CSRD (2022/2464)",
+        "eu27_avg": 7.2,
+        "eu27_max": 24,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 3,
+          "DEU": 0,
+          "NLD": 0,
+          "IRL": 2,
+          "SWE": 24,
+          "ESP": 0,
+          "ITA": 1,
+          "BEL": 3
+        },
+        "fra_vs_eu_ratio": 0.42
+      },
+      {
+        "celex": "32002L0058",
+        "label": "ePrivacy (2002/58/CE)",
+        "eu27_avg": 4.6,
+        "eu27_max": 16,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 3,
+          "DEU": 3,
+          "NLD": 3,
+          "IRL": 1,
+          "SWE": 5,
+          "ESP": 5,
+          "ITA": 1,
+          "BEL": 3
+        },
+        "fra_vs_eu_ratio": 0.65
+      },
+      {
+        "celex": "32001L0023",
+        "label": "Transfert d'entreprises (2001/23/CE)",
+        "eu27_avg": 4.3,
+        "eu27_max": 21,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 1,
+          "DEU": 1,
+          "NLD": 1,
+          "IRL": 1,
+          "SWE": 0,
+          "ESP": 0,
+          "ITA": 0,
+          "BEL": 0
+        },
+        "fra_vs_eu_ratio": 0.23
+      },
+      {
+        "celex": "32024L1760",
+        "label": "Devoir de vigilance CSDDD (2024/1760)",
+        "eu27_avg": 1.5,
+        "eu27_max": 2,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 0,
+          "DEU": 0,
+          "NLD": 0,
+          "IRL": 0,
+          "SWE": 0,
+          "ESP": 0,
+          "ITA": 0,
+          "BEL": 0
+        },
+        "fra_vs_eu_ratio": 0.0
+      },
+      {
+        "celex": "32003L0088",
+        "label": "Temps de travail (2003/88/CE)",
+        "eu27_avg": 13.5,
+        "eu27_max": 70,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 0,
+          "DEU": 1,
+          "NLD": 2,
+          "IRL": 2,
+          "SWE": 2,
+          "ESP": 2,
+          "ITA": 2,
+          "BEL": 5
+        },
+        "fra_vs_eu_ratio": 0.0
+      },
+      {
+        "celex": "31998L0059",
+        "label": "Licenciements collectifs (98/59/CE)",
+        "eu27_avg": 4.0,
+        "eu27_max": 17,
+        "eu27_min": 1,
+        "countries": {
+          "FRA": 0,
+          "DEU": 0,
+          "NLD": 0,
+          "IRL": 0,
+          "SWE": 0,
+          "ESP": 3,
+          "ITA": 2,
+          "BEL": 0
+        },
+        "fra_vs_eu_ratio": 0.0
+      }
+    ]
+  },
+  "module2_derived_acts": {
+    "total_derived_in_force_across_38_acts": 704,
+    "total_derived_all_across_38_acts": 815,
+    "derived_acts_ranking": [
+      {
+        "celex": "32013R0952",
+        "short": "CDU_Douanes",
+        "title_fr": "Règlement (UE) n ° 952/2013 du Parlement européen et du Conseil du 9 octobre 2013 établissant le code des douanes de l'U",
+        "derived_in_force": 283,
+        "derived_abrogated": 30,
+        "derived_total": 313
+      },
+      {
+        "celex": "32006L0112",
+        "short": "Directive_TVA",
+        "title_fr": "Directive 2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de taxe sur la valeur ajoutée",
+        "derived_in_force": 128,
+        "derived_abrogated": 71,
+        "derived_total": 199
+      },
+      {
+        "celex": "32018L2001",
+        "short": "RED_II_III",
+        "title_fr": "Directive (UE) 2018/2001 du Parlement européen et du Conseil du 11 décembre 2018 relative à la promotion de l'utilisatio",
+        "derived_in_force": 52,
+        "derived_abrogated": 4,
+        "derived_total": 56
+      },
+      {
+        "celex": "32014R0910",
+        "short": "eIDAS",
+        "title_fr": "Règlement (UE) n ° 910/2014 du Parlement européen et du Conseil du 23 juillet 2014 sur l’identification électronique et ",
+        "derived_in_force": 41,
+        "derived_abrogated": 2,
+        "derived_total": 43
+      },
+      {
+        "celex": "32010L0075",
+        "short": "Directive_IED",
+        "title_fr": "Directive 2010/75/UE du Parlement européen et du Conseil du 24 novembre 2010 relative aux émissions industrielles (préve",
+        "derived_in_force": 38,
+        "derived_abrogated": 2,
+        "derived_total": 40
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "title_fr": "Règlement (UE) 2023/1114 du Parlement européen et du Conseil du 31 mai 2023 sur les marchés de crypto-actifs, et modifia",
+        "derived_in_force": 37,
+        "derived_abrogated": 0,
+        "derived_total": 37
+      },
+      {
+        "celex": "32023R0956",
+        "short": "CBAM",
+        "title_fr": "Règlement (UE) 2023/956 du Parlement européen et du Conseil du 10 mai 2023 établissant un mécanisme d’ajustement carbone",
+        "derived_in_force": 16,
+        "derived_abrogated": 0,
+        "derived_total": 16
+      },
+      {
+        "celex": "32008L0098",
+        "short": "Directive_Dechets",
+        "title_fr": "Directive 2008/98/CE du Parlement européen et du Conseil du 19 novembre 2008 relative aux déchets et abrogeant certaines",
+        "derived_in_force": 14,
+        "derived_abrogated": 0,
+        "derived_total": 14
+      },
+      {
+        "celex": "32016R0679",
+        "short": "RGPD",
+        "title_fr": "Règlement (UE) 2016/679 du Parlement européen et du Conseil du 27 avril 2016 relatif à la protection des personnes physi",
+        "derived_in_force": 12,
+        "derived_abrogated": 1,
+        "derived_total": 13
+      },
+      {
+        "celex": "32022R2554",
+        "short": "DORA",
+        "title_fr": "Règlement (UE) 2022/2554 du Parlement européen et du Conseil du 14 décembre 2022 sur la résilience opérationnelle numéri",
+        "derived_in_force": 12,
+        "derived_abrogated": 0,
+        "derived_total": 12
+      },
+      {
+        "celex": "32014L0024",
+        "short": "Marches_Pub",
+        "title_fr": "Directive 2014/24/UE du Parlement européen et du Conseil du 26 février 2014 sur la passation des marchés publics et abro",
+        "derived_in_force": 10,
+        "derived_abrogated": 1,
+        "derived_total": 11
+      },
+      {
+        "celex": "32019L0944",
+        "short": "Marche_Electricite",
+        "title_fr": "Directive (UE) 2019/944 du Parlement européen et du Conseil du 5 juin 2019 concernant des règles communes pour le marché",
+        "derived_in_force": 9,
+        "derived_abrogated": 0,
+        "derived_total": 9
+      },
+      {
+        "celex": "32020R0852",
+        "short": "Taxonomie",
+        "title_fr": "Règlement (UE) 2020/852 du Parlement européen et du Conseil du 18 juin 2020 sur l’établissement d’un cadre visant à favo",
+        "derived_in_force": 7,
+        "derived_abrogated": 0,
+        "derived_total": 7
+      },
+      {
+        "celex": "32022R2065",
+        "short": "DSA",
+        "title_fr": "Règlement (UE) 2022/2065 du Parlement européen et du Conseil du 19 octobre 2022 relatif à un marché unique des services ",
+        "derived_in_force": 6,
+        "derived_abrogated": 0,
+        "derived_total": 6
+      },
+      {
+        "celex": "32023R0988",
+        "short": "GPSR",
+        "title_fr": "Règlement (UE) 2023/988 du Parlement européen et du Conseil du 10 mai 2023 relatif à la sécurité générale des produits, ",
+        "derived_in_force": 6,
+        "derived_abrogated": 0,
+        "derived_total": 6
+      },
+      {
+        "celex": "32024R1351",
+        "short": "Asile_AMMR",
+        "title_fr": "Règlement (UE) 2024/1351 du Parlement européen et du Conseil du 14 mai 2024 relatif à la gestion de l’asile et de la mig",
+        "derived_in_force": 6,
+        "derived_abrogated": 0,
+        "derived_total": 6
+      },
+      {
+        "celex": "32023R1115",
+        "short": "EUDR",
+        "title_fr": "Règlement (UE) 2023/1115 du Parlement européen et du Conseil du 31 mai 2023 relatif à la mise à disposition sur le march",
+        "derived_in_force": 4,
+        "derived_abrogated": 0,
+        "derived_total": 4
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "title_fr": "Règlement (UE) 2023/1542 du Parlement européen et du Conseil du 12 juillet 2023 relatif aux batteries et aux déchets de ",
+        "derived_in_force": 3,
+        "derived_abrogated": 0,
+        "derived_total": 3
+      },
+      {
+        "celex": "32024R1689",
+        "short": "AI_Act",
+        "title_fr": "Règlement (UE) 2024/1689 du Parlement européen et du Conseil du 13 juin 2024 établissant des règles harmonisées concerna",
+        "derived_in_force": 3,
+        "derived_abrogated": 0,
+        "derived_total": 3
+      },
+      {
+        "celex": "32024R2847",
+        "short": "CRA",
+        "title_fr": "Règlement (UE) 2024/2847 du Parlement européen et du Conseil du 23 octobre 2024 concernant des exigences de cybersécurit",
+        "derived_in_force": 3,
+        "derived_abrogated": 0,
+        "derived_total": 3
+      },
+      {
+        "celex": "32019R2088",
+        "short": "SFDR",
+        "title_fr": "Règlement (UE) 2019/2088 du Parlement Européen et du Conseil du 27 novembre 2019 sur la publication d’informations en ma",
+        "derived_in_force": 2,
+        "derived_abrogated": 0,
+        "derived_total": 2
+      },
+      {
+        "celex": "32002L0058",
+        "short": "ePrivacy",
+        "title_fr": "Directive 2002/58/CE du Parlement européen et du Conseil du 12 juillet 2002 concernant le traitement des données à carac",
+        "derived_in_force": 2,
+        "derived_abrogated": 0,
+        "derived_total": 2
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "title_fr": "Règlement (UE) 2025/40 du Parlement européen et du Conseil du 19 décembre 2024 relatif aux emballages et aux déchets d’e",
+        "derived_in_force": 2,
+        "derived_abrogated": 0,
+        "derived_total": 2
+      },
+      {
+        "celex": "32022R1925",
+        "short": "DMA",
+        "title_fr": "Règlement (UE) 2022/1925 du Parlement européen et du Conseil du 14 septembre 2022 relatif aux marchés contestables et éq",
+        "derived_in_force": 1,
+        "derived_abrogated": 0,
+        "derived_total": 1
+      },
+      {
+        "celex": "32023R1230",
+        "short": "Machines",
+        "title_fr": "Règlement (UE) 2023/1230 du Parlement européen et du Conseil du 14 juin 2023 sur les machines, abrogeant la directive 20",
+        "derived_in_force": 1,
+        "derived_abrogated": 0,
+        "derived_total": 1
+      },
+      {
+        "celex": "32024R1359",
+        "short": "Asile_Crise",
+        "title_fr": "Règlement (UE) 2024/1359 du Parlement européen et du Conseil du 14 mai 2024 visant à faire face aux situations de crise ",
+        "derived_in_force": 1,
+        "derived_abrogated": 0,
+        "derived_total": 1
+      },
+      {
+        "celex": "32011L0083",
+        "short": "Droits_Conso",
+        "title_fr": "Directive 2011/83/UE du Parlement européen et du Conseil du 25 octobre 2011 relative aux droits des consommateurs, modif",
+        "derived_in_force": 1,
+        "derived_abrogated": 0,
+        "derived_total": 1
+      },
+      {
+        "celex": "32022R0868",
+        "short": "DGA",
+        "title_fr": "Règlement (UE) 2022/868 du Parlement européen et du Conseil du 30 mai 2022 portant sur la gouvernance européenne des don",
+        "derived_in_force": 1,
+        "derived_abrogated": 0,
+        "derived_total": 1
+      },
+      {
+        "celex": "32024R1348",
+        "short": "Asile_APR",
+        "title_fr": "Règlement (UE) 2024/1348 du Parlement européen et du Conseil du 14 mai 2024 instituant une procédure commune en matière ",
+        "derived_in_force": 1,
+        "derived_abrogated": 0,
+        "derived_total": 1
+      },
+      {
+        "celex": "32023L1791",
+        "short": "Efficacite_Energ",
+        "title_fr": "Directive (UE) 2023/1791 du Parlement européen et du Conseil du 13 septembre 2023 relative à l’efficacité énergétique et",
+        "derived_in_force": 1,
+        "derived_abrogated": 0,
+        "derived_total": 1
+      },
+      {
+        "celex": "32022L2555",
+        "short": "NIS2",
+        "title_fr": "Directive (UE) 2022/2555 du Parlement européen et du Conseil du 14 décembre 2022 concernant des mesures destinées à assu",
+        "derived_in_force": 1,
+        "derived_abrogated": 0,
+        "derived_total": 1
+      }
+    ],
+    "commission_deadlines_found": 58,
+    "commission_deadlines_past": 52,
+    "past_deadlines_with_zero_published_act": [],
+    "deadlines_sample": [
+      {
+        "celex": "32019R2088",
+        "short": "SFDR",
+        "art": "4",
+        "deadline": "2020-12-30",
+        "is_past": true,
+        "published_derived_in_force": 2,
+        "snippet": "de prendre en compte ces incidences négatives. 6. Au plus tard le 30 décembre 2020, les autorités européennes de surveillance élaborent, par l’intermédiaire du comité mixte, des projets de normes techniques de "
+      },
+      {
+        "celex": "32019R2088",
+        "short": "SFDR",
+        "art": "8",
+        "deadline": "2020-12-30",
+        "is_past": true,
+        "published_derived_in_force": 2,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 décembre 2020. Le pouvoir de compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier alinéa est "
+      },
+      {
+        "celex": "32019R2088",
+        "short": "SFDR",
+        "art": "9",
+        "deadline": "2020-12-30",
+        "is_past": true,
+        "published_derived_in_force": 2,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 décembre 2020. Le pouvoir de compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier alinéa est "
+      },
+      {
+        "celex": "32019R2088",
+        "short": "SFDR",
+        "art": "10",
+        "deadline": "2020-12-30",
+        "is_past": true,
+        "published_derived_in_force": 2,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 décembre 2020. Le pouvoir de compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier alinéa est "
+      },
+      {
+        "celex": "32019R2088",
+        "short": "SFDR",
+        "art": "11",
+        "deadline": "2020-12-30",
+        "is_past": true,
+        "published_derived_in_force": 2,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 décembre 2020. Le pouvoir de compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier alinéa est "
+      },
+      {
+        "celex": "32019R2088",
+        "short": "SFDR",
+        "art": "4",
+        "deadline": "2021-12-30",
+        "is_past": true,
+        "published_derived_in_force": 2,
+        "snippet": "010, (UE) n o 1094/2010 et (UE) n o 1095/2010. 7. Au plus tard le 30 décembre 2021, les autorités de surveillance élaborent, par l’intermédiaire du comité mixte, des projets de normes techniques de réglementati"
+      },
+      {
+        "celex": "32018L2001",
+        "short": "RED_II_III",
+        "art": "7",
+        "deadline": "2021-12-31",
+        "is_past": true,
+        "published_derived_in_force": 52,
+        "snippet": "x fins du paragraphe 1, premier alinéa, point b). Au plus tard le 31 décembre 2021, la Commission adopte des actes délégués conformément à l'article 35 afin de compléter la présente directive en établissant une"
+      },
+      {
+        "celex": "32022R2554",
+        "short": "DORA",
+        "art": "15",
+        "deadline": "2024-01-17",
+        "is_past": true,
+        "published_derived_in_force": 12,
+        "snippet": "rmes techniques de réglementation à la Commission au plus tard le 17 janvier 2024. Le pouvoir de compléter le présent règlement par l’adoption des normes techniques de réglementation visées au premier alinéa es"
+      },
+      {
+        "celex": "32022R2554",
+        "short": "DORA",
+        "art": "16",
+        "deadline": "2024-01-17",
+        "is_past": true,
+        "published_derived_in_force": 12,
+        "snippet": "rmes techniques de réglementation à la Commission au plus tard le 17 janvier 2024. Le pouvoir de compléter le présent règlement par l’adoption des normes techniques de réglementation visées au premier alinéa es"
+      },
+      {
+        "celex": "32022R2554",
+        "short": "DORA",
+        "art": "18",
+        "deadline": "2024-01-17",
+        "is_past": true,
+        "published_derived_in_force": 12,
+        "snippet": "rmes techniques de réglementation à la Commission au plus tard le 17 janvier 2024. Le pouvoir de compléter le présent règlement par l’adoption des normes techniques de réglementation visées au paragraphe 3 est "
+      },
+      {
+        "celex": "32022R2554",
+        "short": "DORA",
+        "art": "28",
+        "deadline": "2024-01-17",
+        "is_past": true,
+        "published_derived_in_force": 12,
+        "snippet": "de normes techniques d’exécution à la Commission au plus tard le 17 janvier 2024. Le pouvoir d’adopter les normes techniques d’exécution visées au premier alinéa est conféré à la Commission conformément à l’art"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "6",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "exécution visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à adopter les normes techniques d’exécution visées au premier alinéa conformément à l’article 15 du rè"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "17",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "18",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "19",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "exécution visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à adopter les normes techniques d’exécution visées au premier alinéa conformément à l’article 15 du rè"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "22",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "31",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "32",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "35",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "36",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "38",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "42",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "45",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "51",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "exécution visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à adopter les normes techniques d’exécution visées au premier alinéa du présent paragraphe conformémen"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "60",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "62",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "66",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "68",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mier alinéa du présent paragraphe à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "71",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "72",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "76",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "84",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "88",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "exécution visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à adopter les normes techniques d’exécution visées au premier alinéa du présent paragraphe conformémen"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "95",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "96",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "exécution visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à adopter les normes techniques d’exécution visées au premier alinéa du présent paragraphe conformémen"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "107",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "109",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "119",
+        "deadline": "2024-06-30",
+        "is_past": true,
+        "published_derived_in_force": 37,
+        "snippet": "mentation visés au premier alinéa à la Commission au plus tard le 30 juin 2024. La Commission est habilitée à compléter le présent règlement en adoptant les normes techniques de réglementation visées au premier"
+      },
+      {
+        "celex": "32023R1230",
+        "short": "Machines",
+        "art": "6",
+        "deadline": "2024-07-14",
+        "is_past": true,
+        "published_derived_in_force": 1,
+        "snippet": "3. Le premier de ces actes d’exécution est adopté au plus tard le 14 juillet 2024. 11. Si nécessaire à la suite du rapport de la Commission visé à l’article 53, paragraphe 3, la Commission adopte des actes délé"
+      },
+      {
+        "celex": "32022R2554",
+        "short": "DORA",
+        "art": "20",
+        "deadline": "2024-07-17",
+        "is_past": true,
+        "published_derived_in_force": 12,
+        "snippet": "es d’exécution visés au premier alinéa, point b), au plus tard le 17 juillet 2024. Le pouvoir de compléter le présent règlement par l’adoption des normes techniques de réglementation communes visées au premier "
+      },
+      {
+        "celex": "32022R2554",
+        "short": "DORA",
+        "art": "26",
+        "deadline": "2024-07-17",
+        "is_past": true,
+        "published_derived_in_force": 12,
+        "snippet": "rmes techniques de réglementation à la Commission au plus tard le 17 juillet 2024. Le pouvoir de compléter le présent règlement par l’adoption des normes techniques de réglementation visées au premier alinéa es"
+      },
+      {
+        "celex": "32022R2554",
+        "short": "DORA",
+        "art": "30",
+        "deadline": "2024-07-17",
+        "is_past": true,
+        "published_derived_in_force": 12,
+        "snippet": "rmes techniques de réglementation à la Commission au plus tard le 17 juillet 2024. Le pouvoir de compléter le présent règlement par l’adoption des normes techniques de réglementation visées au premier alinéa es"
+      },
+      {
+        "celex": "32022R2554",
+        "short": "DORA",
+        "art": "41",
+        "deadline": "2024-07-17",
+        "is_past": true,
+        "published_derived_in_force": 12,
+        "snippet": "rmes techniques de réglementation à la Commission au plus tard le 17 juillet 2024. Le pouvoir de compléter le présent règlement en adoptant les normes techniques de réglementation prévues au paragraphe 1 est dé"
+      },
+      {
+        "celex": "32022L2555",
+        "short": "NIS2",
+        "art": "21",
+        "deadline": "2024-10-17",
+        "is_past": true,
+        "published_derived_in_force": 1,
+        "snippet": "ves nécessaires appropriées et proportionnées. 5. Au plus tard le 17 octobre 2024, la Commission adopte des actes d’exécution établissant les exigences techniques et méthodologiques liées aux mesures visées au "
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "art": "76",
+        "deadline": "2025-08-18",
+        "is_past": true,
+        "published_derived_in_force": 3,
+        "snippet": "membres, et tous les quatre ans par la suite. 5. Au plus tard le 18 août 2025, la Commission adopte des actes d’exécution établissant le format des données et des informations à communiquer à la Commission, ain"
+      },
+      {
+        "celex": "32024R2847",
+        "short": "CRA",
+        "art": "7",
+        "deadline": "2025-12-11",
+        "is_past": true,
+        "published_derived_in_force": 3,
+        "snippet": "ustifient une période transitoire plus courte. 4. Au plus tard le 11 décembre 2025, la Commission adopte un acte d’exécution précisant la description technique des catégories de produits comportant des éléments"
+      },
+      {
+        "celex": "32024R2847",
+        "short": "CRA",
+        "art": "14",
+        "deadline": "2025-12-11",
+        "is_past": true,
+        "published_derived_in_force": 3,
+        "snippet": "ons de cette vulnérabilité ou de cet incident. 9. Au plus tard le 11 décembre 2025, la Commission adopte des actes délégués conformément à l’article 61 du présent règlement pour compléter le présent règlement e"
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "art": "10",
+        "deadline": "2026-02-18",
+        "is_past": true,
+        "published_derived_in_force": 3,
+        "snippet": "applicables conformément auxdits paragraphes. 5. Au plus tard le 18 février 2026, la Commission adopte un acte délégué conformément à l’article 89 afin de compléter le présent règlement en établissant les valeu"
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "12",
+        "deadline": "2026-08-12",
+        "is_past": true,
+        "published_derived_in_force": 2,
+        "snippet": "ormations peuvent être facilement distinguées. 6. Au plus tard le 12 août 2026, la Commission adopte des actes d’exécution afin d’établir une étiquette harmonisée et des spécifications pour les exigences et for"
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "13",
+        "deadline": "2026-08-12",
+        "is_past": true,
+        "published_derived_in_force": 2,
+        "snippet": "contenants soumis à des systèmes de consigne. 2. Au plus tard le 12 août 2026, la Commission adopte des actes d’exécution afin d’établir des étiquettes harmonisées et des spécifications pour les exigences et fo"
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "art": "8",
+        "deadline": "2026-08-18",
+        "is_past": true,
+        "published_derived_in_force": 3,
+        "snippet": "ent du cobalt, du plomb, du lithium ou du nickel. Au plus tard le 18 août 2026, la Commission adopte un acte délégué conformément à l’article 89 afin de compléter le présent règlement en établissant, pour les b"
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "art": "77",
+        "deadline": "2026-08-18",
+        "is_past": true,
+        "published_derived_in_force": 3,
+        "snippet": "’exister après que la batterie a été recyclée. 9. Au plus tard le 18 août 2026, la Commission adopte des actes d’exécution précisant les personnes qui doivent être considérées comme des personnes ayant un intér"
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "7",
+        "deadline": "2026-12-31",
+        "is_past": false,
+        "published_derived_in_force": 2,
+        "snippet": "environnementaux aux fins du contenu recyclé. 8. Au plus tard le 31 décembre 2026, la Commission adopte des actes d’exécution établissant la méthode de calcul et de vérification du pourcentage de contenu recycl"
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "11",
+        "deadline": "2027-02-12",
+        "is_past": false,
+        "published_derived_in_force": 2,
+        "snippet": "ecyclé lorsque ceux-ci deviennent des déchets. 2. Au plus tard le 12 février 2027, la Commission adopte un acte délégué conformément à l’article 64 afin de compléter le présent règlement en fixant un nombre min"
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "art": "10",
+        "deadline": "2027-02-18",
+        "is_past": false,
+        "published_derived_in_force": 3,
+        "snippet": "ption de celles à stockage exclusivement externe. Au plus tard le 18 février 2027, la Commission adopte un acte délégué conformément à l’article 89 afin de compléter le présent règlement en établissant les vale"
+      },
+      {
+        "celex": "32024L1760",
+        "short": "CSDDD",
+        "art": "16",
+        "deadline": "2027-03-31",
+        "is_past": false,
+        "published_derived_in_force": 0,
+        "snippet": "le 29 bis , paragraphe 8, de ladite directive. 3. Au plus tard le 31 mars 2027, la Commission adopte des actes délégués conformément à l’article 34 afin de compléter la présente directive en établissant le cont"
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "30",
+        "deadline": "2027-06-30",
+        "is_past": false,
+        "published_derived_in_force": 2,
+        "snippet": "visés au point a) au cours d’une année civile. 3. Au plus tard le 30 juin 2027, la Commission adopte des actes d’exécution établissant la méthode de calcul des objectifs de réemploi fixés à l’article 29. Ces ac"
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "art": "9",
+        "deadline": "2027-08-18",
+        "is_past": false,
+        "published_derived_in_force": 3,
+        "snippet": "’acte délégué adopté en vertu du paragraphe 2. 2. Au plus tard le 18 août 2027, la Commission adopte un acte délégué conformément à l’article 89 afin de compléter le présent règlement en établissant les valeurs"
+      }
+    ]
+  },
+  "module3_cjue_france": {
+    "manquements_fra_2015_2026_count": 7,
+    "interventions_fra_count": 2,
+    "manquements_top_eu_acts": [
+      {
+        "celex": "31991L0271",
+        "cases": 2,
+        "title_fr": "Directive 91/271/CEE du Conseil, du 21 mai 1991, relative au traitement des eaux urbaines résiduaires"
+      },
+      {
+        "celex": "32008L0050",
+        "cases": 2,
+        "title_fr": "Directive 2008/50/CE du Parlement européen et du Conseil du 21 mai 2008 concernant la qualité de l’air ambiant et un air pur pour "
+      },
+      {
+        "celex": "31999L0030",
+        "cases": 2,
+        "title_fr": ""
+      },
+      {
+        "celex": "31996L0062",
+        "cases": 2,
+        "title_fr": "Directive 96/62/CE du conseil du 27 septembre 1996 concernant l'évaluation et la gestion de la qualité de l'air ambiant"
+      },
+      {
+        "celex": "32007R0715",
+        "cases": 1,
+        "title_fr": "Règlement (CE) n o  715/2007 du Parlement européen et du Conseil du 20 juin 2007 relatif à la réception des véhicules à moteur au "
+      },
+      {
+        "celex": "31999R0659",
+        "cases": 1,
+        "title_fr": ""
+      }
+    ],
+    "manquements_recent": [
+      {
+        "celex": "62023CJ0268",
+        "date": "2024-10-04",
+        "title": "Arrêt de la Cour (neuvième chambre) du 4 octobre 2024.#Commission européenne contre République française.#Manquement d’État – Environnement – Directive 91/271/CEE – Traitement des eaux urbaines résidu",
+        "cited_eu": [
+          "31991L0271"
+        ]
+      },
+      {
+        "celex": "62021CJ0286",
+        "date": "2022-04-28",
+        "title": "Arrêt de la Cour (dixième chambre) du 28 avril 2022.#Commission européenne contre République française.#Manquement d’État – Environnement – Directive 2008/50/CE – Qualité de l’air ambiant – Article 13",
+        "cited_eu": [
+          "32008L0050",
+          "31999L0030",
+          "31996L0062"
+        ]
+      },
+      {
+        "celex": "62018CJ0636",
+        "date": "2019-10-24",
+        "title": "Arrêt de la Cour (septième chambre) du 24 octobre 2019.#Commission européenne contre République française.#Manquement d’État – Environnement – Directive 2008/50/CE – Qualité de l’air ambiant – Article",
+        "cited_eu": [
+          "32008L0050",
+          "31999L0030",
+          "31996L0062",
+          "32007R0715"
+        ]
+      },
+      {
+        "celex": "62017CJ0416",
+        "date": "2018-10-04",
+        "title": "Arrêt de la Cour (cinquième chambre) du 4 octobre 2018.#Commission européenne contre République française.#Manquement d’État – Articles 49 et 63 TFUE ainsi que article 267, troisième alinéa, TFUE – Im",
+        "cited_eu": []
+      },
+      {
+        "celex": "62016CJ0438",
+        "date": "2018-09-19",
+        "title": "Arrêt de la Cour (cinquième chambre) du 19 septembre 2018.#Commission européenne contre République française et IFP Énergies nouvelles.#Pourvoi – Aide d’État – Régime d’aides mis à exécution par la Fr",
+        "cited_eu": [
+          "31999R0659"
+        ]
+      },
+      {
+        "celex": "62015CJ0486",
+        "date": "2016-11-30",
+        "title": "Arrêt de la Cour (sixième chambre) du 30 novembre 2016.#Commission européenne contre République française et Orange.#Pourvoi – Aides d’État – Mesures financières en faveur de France Télécom – Offre d’",
+        "cited_eu": []
+      },
+      {
+        "celex": "62015CJ0314",
+        "date": "2016-11-23",
+        "title": "Arrêt de la Cour (sixième chambre) du 23 novembre 2016.#Commission européenne contre République française.#Manquement d’État – Directive 91/271/CEE – Traitement des eaux urbaines résiduaires – Article",
+        "cited_eu": [
+          "31991L0271"
+        ]
+      }
+    ],
+    "prejudicielles_fra_2020_2026_top_eu_acts": [
+      {
+        "celex": "32012R1215",
+        "fr_cjue_cases_2020_2026": 7,
+        "in_force": true,
+        "title_fr": "Règlement (UE) n° 1215/2012 du Parlement européen et du Conseil du 12 décembre 2012 concernant la compétence judiciaire, la reconnaissa"
+      },
+      {
+        "celex": "32008R1272",
+        "fr_cjue_cases_2020_2026": 5,
+        "in_force": true,
+        "title_fr": "Règlement (CE) n o 1272/2008 du Parlement européen et du Conseil du 16 décembre 2008 relatif à la classification, à l'étiquetage et à l"
+      },
+      {
+        "celex": "32001R0044",
+        "fr_cjue_cases_2020_2026": 5,
+        "in_force": false,
+        "title_fr": "Règlement (CE) n° 44/2001 du Conseil du 22 décembre 2000 concernant la compétence judiciaire, la reconnaissance et l'exécution des déci"
+      },
+      {
+        "celex": "32003R0001",
+        "fr_cjue_cases_2020_2026": 5,
+        "in_force": null,
+        "title_fr": "Règlement (CE) n° 1/2003 relatif à la mise en œuvre des règles de concurrence (art. 81 et 82 CE)"
+      },
+      {
+        "celex": "32014R0806",
+        "fr_cjue_cases_2020_2026": 4,
+        "in_force": true,
+        "title_fr": "Règlement (UE) n ° 806/2014 du Parlement européen et du Conseil du 15 juillet 2014 établissant des règles et une procédure uniformes po"
+      },
+      {
+        "celex": "32013R0952",
+        "fr_cjue_cases_2020_2026": 4,
+        "in_force": true,
+        "title_fr": "Règlement (UE) n ° 952/2013 du Parlement européen et du Conseil du 9 octobre 2013 établissant le code des douanes de l'Union (refonte)"
+      },
+      {
+        "celex": "32013R1308",
+        "fr_cjue_cases_2020_2026": 4,
+        "in_force": true,
+        "title_fr": "Règlement (UE) n ° 1308/2013 du Parlement européen et du Conseil du 17 décembre 2013 portant organisation commune des marchés des produ"
+      },
+      {
+        "celex": "32004R0726",
+        "fr_cjue_cases_2020_2026": 4,
+        "in_force": true,
+        "title_fr": "Règlement (CE) n° 726/2004 du Parlement européen et du Conseil du 31 mars 2004 établissant des procédures communautaires pour l'autoris"
+      },
+      {
+        "celex": "32006L0123",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Directive 2006/123/CE du Parlement européen et du Conseil du 12 décembre 2006 relative aux services dans le marché intérieur"
+      },
+      {
+        "celex": "32013L0036",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Directive 2013/36/UE du Parlement européen et du Conseil du 26 juin 2013 concernant l'accès à l'activité des établissements de crédit e"
+      },
+      {
+        "celex": "32013R0575",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Règlement (UE) n ° 575/2013 du Parlement européen et du Conseil du 26 juin 2013 concernant les exigences prudentielles applicables aux "
+      },
+      {
+        "celex": "32014L0049",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Directive 2014/49/UE du Parlement européen et du Conseil du 16 avril 2014 relative aux systèmes de garantie des dépôts (refonte)  Texte"
+      },
+      {
+        "celex": "32004R0773",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": null,
+        "title_fr": "Règlement (CE) n° 773/2004 relatif aux procédures mises en œuvre par la Commission (concurrence)"
+      },
+      {
+        "celex": "32001L0083",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Directive 2001/83/CE du Parlement européen et du Conseil du 6 novembre 2001 instituant un code communautaire relatif aux médicaments à "
+      },
+      {
+        "celex": "32006L0112",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Directive 2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de taxe sur la valeur ajoutée"
+      },
+      {
+        "celex": "32010R1093",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Règlement (UE) N o  1093/2010 du Parlement européen et du Conseil du 24 novembre 2010 instituant une Autorité européenne de surveillanc"
+      },
+      {
+        "celex": "32013R1024",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Règlement (UE) n ° 1024/2013 du Conseil du 15 octobre 2013 confiant à la Banque centrale européenne des missions spécifiques ayant trai"
+      },
+      {
+        "celex": "32004L0048",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Directive 2004/48/CE du parlement Européen et du Conseil du 29 avril 2004 relative au respect des droits de propriété intellectuelle (T"
+      },
+      {
+        "celex": "32002R1606",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Règlement (CE) n° 1606/2002 du Parlement européen et du Conseil du 19 juillet 2002 sur l'application des normes comptables internationa"
+      },
+      {
+        "celex": "32015R1589",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Règlement (UE) 2015/1589 du Conseil du 13 juillet 2015 portant modalités d'application de l'article 108 du traité sur le fonctionnement"
+      },
+      {
+        "celex": "32006R1907",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Règlement (CE) n o  1907/2006 du Parlement européen et du Conseil du 18 décembre 2006 concernant l'enregistrement, l'évaluation et l'au"
+      },
+      {
+        "celex": "32012R0528",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Règlement (UE) n ° 528/2012 du Parlement européen et du Conseil du 22 mai 2012 concernant la mise à disposition sur le marché et l’util"
+      },
+      {
+        "celex": "32014L0059",
+        "fr_cjue_cases_2020_2026": 3,
+        "in_force": true,
+        "title_fr": "Directive 2014/59/UE du Parlement europeen et du Conseil du 15 mai 2014 établissant un cadre pour le redressement et la résolution des "
+      },
+      {
+        "celex": "31995L0046",
+        "fr_cjue_cases_2020_2026": 2,
+        "in_force": false,
+        "title_fr": "Directive 95/46/CE du Parlement européen et du Conseil, du 24 octobre 1995, relative à la protection des personnes physiques à l'égard "
+      },
+      {
+        "celex": "32008R0440",
+        "fr_cjue_cases_2020_2026": 2,
+        "in_force": null,
+        "title_fr": "Règlement (CE) n° 440/2008 établissant des méthodes d'essai (REACH)"
+      }
+    ],
+    "services_directive_fra_cases_count": 5,
+    "services_directive_fra_cases": [
+      {
+        "celex": "62024CJ0366",
+        "date": "2025-12-18",
+        "title": "Arrêt de la Cour (troisième chambre) du 18 décembre 2025.#Amazon EU Sàrl contre Ministre de la Culture et Ministre de l’Économie, des Finances et de la Souveraineté industrielle et numérique.#Demande "
+      },
+      {
+        "celex": "62023CJ0368",
+        "date": "2024-09-26",
+        "title": "Arrêt de la Cour (première chambre) du 26 septembre 2024.#Haut Conseil du commissariat aux comptes contre MO.#Demande de décision préjudicielle, introduite par la formation restreinte du Haut Conseil "
+      },
+      {
+        "celex": "62020CJ0325",
+        "date": "2021-07-15",
+        "title": "Arrêt de la Cour (sixième chambre) du 15 juillet 2021.#BEMH et Conseil national des centres commerciaux (CNCC) contre Premier ministre e.a.#Demande de décision préjudicielle, introduite par le Conseil"
+      },
+      {
+        "celex": "62018CJ0724",
+        "date": "2020-09-22",
+        "title": "Arrêt de la Cour (grande chambre) du 22 septembre 2020.#Cali Apartments SCI et HX contre Procureur général près la cour d'appel de Paris et Ville de Paris.#Demandes de décision préjudicielle, introdui"
+      },
+      {
+        "celex": "62018CJ0390",
+        "date": "2019-12-19",
+        "title": "Arrêt de la Cour (grande chambre) du 19 décembre 2019.#Procédure pénale contre X.#Demande de décision préjudicielle, introduite par le juge d'instruction du tribunal de grande instance de Paris.#Renvo"
+      }
+    ]
+  },
+  "module4_review_calendar": {
+    "total_review_clauses_2026_2035": 42,
+    "upcoming_after_dec_2026": 38,
+    "upcoming_by_year": {
+      "2026": 1,
+      "2027": 8,
+      "2028": 12,
+      "2029": 3,
+      "2030": 4,
+      "2031": 3,
+      "2032": 5,
+      "2033": 1,
+      "2034": 1
+    },
+    "clauses": [
+      {
+        "celex": "32022R2554",
+        "short": "DORA",
+        "art": "58",
+        "review_date": "2026-01-17",
+        "year": 2026,
+        "is_upcoming": false,
+        "snippet": "Au plus tard le 17 janvier 2026, la Commission, après avoir consulté les AES et le comité des organes européens de supervision de l’audit, procède à un réexamen et remet au Parlement européen et au Conseil un rapport, ac"
+      },
+      {
+        "celex": "32022R1925",
+        "short": "DMA",
+        "art": "53",
+        "review_date": "2026-05-03",
+        "year": 2026,
+        "is_upcoming": false,
+        "snippet": "Au plus tard le 3 mai 2026, et tous les trois ans par la suite, la Commission évalue le présent règlement et fait rapport au Parlement européen, au Conseil et au Comité économique et social."
+      },
+      {
+        "celex": "32023R1230",
+        "short": "Machines",
+        "art": "53",
+        "review_date": "2026-07-14",
+        "year": 2026,
+        "is_upcoming": false,
+        "snippet": "Au plus tard le 14 juillet 2026 et tous les cinq ans par la suite, la Commission présente un rapport spécifique sur l’évaluation de l’article 6, paragraphes 4 et 5, du présent règlement au Parlement européen et au Consei"
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "art": "71",
+        "review_date": "2026-08-18",
+        "year": 2026,
+        "is_upcoming": false,
+        "snippet": "Au plus tard le 18 août 2026, et au moins tous les cinq ans par la suite, la Commission évalue si, en raison de l’évolution du marché, en particulier en ce qui concerne des technologies de batteries ayant une incidence s"
+      },
+      {
+        "celex": "32023L1791",
+        "short": "Efficacite_Energ",
+        "art": "4",
+        "review_date": "2026-12-31",
+        "year": 2026,
+        "is_upcoming": true,
+        "snippet": "La Commission évalue, au plus tard le 31 décembre 2026, toute modification méthodologique des données communiquées conformément au règlement (CE) n o 1099/2008, de la méthode de calcul du bilan énergétique et des modèles"
+      },
+      {
+        "celex": "32022R2065",
+        "short": "DSA",
+        "art": "91",
+        "review_date": "2027-02-18",
+        "year": 2027,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 18 février 2027, la Commission évalue l’effet potentiel du présent règlement sur le développement et la croissance économique des petites et moyennes entreprises et présente un rapport à cet égard au Parl"
+      },
+      {
+        "celex": "32024R1348",
+        "short": "Asile_APR",
+        "art": "77",
+        "review_date": "2027-06-12",
+        "year": 2027,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 12 juin 2027 et tous les trois ans par la suite, la Commission évalue si les nombres fixés à l’article 46 et à l’article 47, paragraphe 1, deuxième alinéa, et les exceptions à la procédure d’asile à la fr"
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "art": "140",
+        "review_date": "2027-06-30",
+        "year": 2027,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 30 juin 2027, la Commission, ayant consulté l’ABE et l’AEMF, présente un rapport au Parlement européen et au Conseil sur l’application du présent règlement, accompagné, le cas échéant, d’une proposition l"
+      },
+      {
+        "celex": "32023L1791",
+        "short": "Efficacite_Energ",
+        "art": "3",
+        "review_date": "2027-10-11",
+        "year": 2027,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 11 octobre 2027, la Commission procède à une évaluation des seuils fixés au paragraphe 1 en vue de leur révision à la baisse, en tenant compte des évolutions potentielles de l’économie et du marché de l’é"
+      },
+      {
+        "celex": "32022L2555",
+        "short": "NIS2",
+        "art": "40",
+        "review_date": "2027-10-17",
+        "year": 2027,
+        "is_upcoming": true,
+        "snippet": "Réexamen Au plus tard le 17 octobre 2027 et tous les 36 mois par la suite, la Commission réexamine le fonctionnement de la présente directive et en fait rapport au Parlement européen et au Conseil."
+      },
+      {
+        "celex": "32022R2065",
+        "short": "DSA",
+        "art": "91",
+        "review_date": "2027-11-17",
+        "year": 2027,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 17 novembre 2027, puis tous les cinq ans, la Commission évalue le présent règlement et fait rapport au Parlement européen, au Conseil et au Comité économique et social européen."
+      },
+      {
+        "celex": "32023R0988",
+        "short": "GPSR",
+        "art": "47",
+        "review_date": "2027-12-13",
+        "year": 2027,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 13 décembre 2027, la Commission évalue les modalités de mise en œuvre des dispositions relatives au retrait de contenus illicites des places de marché en ligne décrites à l’article 22, paragraphes 4, 5 et"
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "art": "63",
+        "review_date": "2027-12-31",
+        "year": 2027,
+        "is_upcoming": true,
+        "snippet": "Systèmes de consigne de batteries Au plus tard le 31 décembre 2027, la Commission évalue la faisabilité et les avantages potentiels de la mise en place de systèmes de consigne pour les batteries, en particulier pour les "
+      },
+      {
+        "celex": "32022R2554",
+        "short": "DORA",
+        "art": "58",
+        "review_date": "2028-01-17",
+        "year": 2028,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 17 janvier 2028, la Commission, après avoir consulté les AES et le CERS, selon le cas, procède à un réexamen et remet au Parlement européen et au Conseil un rapport, accompagné, le cas échéant, d’une prop"
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "8",
+        "review_date": "2028-02-12",
+        "year": 2028,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 12 février 2028, la Commission réexamine l’état du développement technologique et les performances environnementales des emballages plastiques biosourcés, compte tenu des critères de durabilité énoncés à "
+      },
+      {
+        "celex": "32024R1356",
+        "short": "Asile_Filtrage",
+        "art": "24",
+        "review_date": "2028-06-12",
+        "year": 2028,
+        "is_upcoming": true,
+        "snippet": "Évaluation Au plus tard le 12 juin 2028, la Commission établit un rapport sur la mise en œuvre des mesures qui y sont prévues."
+      },
+      {
+        "celex": "32024R1348",
+        "short": "Asile_APR",
+        "art": "77",
+        "review_date": "2028-06-13",
+        "year": 2028,
+        "is_upcoming": true,
+        "snippet": "Suivi et évaluation Au plus tard le 13 juin 2028 et tous les cinq ans par la suite, la Commission fait rapport au Parlement européen et au Conseil sur l’application du présent règlement dans les États membres et, le cas "
+      },
+      {
+        "celex": "32023R1115",
+        "short": "EUDR",
+        "art": "34",
+        "review_date": "2028-06-30",
+        "year": 2028,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 30 juin 2028 et au moins tous les cinq ans par la suite, la Commission effectue un réexamen général du présent règlement et présente un rapport au Parlement européen et au Conseil, accompagné, le cas éché"
+      },
+      {
+        "celex": "32023R1230",
+        "short": "Machines",
+        "art": "53",
+        "review_date": "2028-07-14",
+        "year": 2028,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 14 juillet 2028 et tous les quatre ans par la suite, la Commission présente un rapport sur l’évaluation et le réexamen du présent règlement au Parlement européen et au Conseil."
+      },
+      {
+        "celex": "32024R1689",
+        "short": "AI_Act",
+        "art": "112",
+        "review_date": "2028-08-02",
+        "year": 2028,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 2 août 2028 et tous les quatre ans par la suite, la Commission évalue le présent règlement et fait rapport au Parlement européen et au Conseil sur les éléments suivants: a) la nécessité de modifications p"
+      },
+      {
+        "celex": "32024R2847",
+        "short": "CRA",
+        "art": "70",
+        "review_date": "2028-09-11",
+        "year": 2028,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 11 septembre 2028, la Commission, après consultation de l’ENISA et du réseau des CSIRT, présente au Parlement européen et au Conseil un rapport pour évaluer l’efficacité de la plateforme unique de signale"
+      },
+      {
+        "celex": "32023R2854",
+        "short": "Data_Act",
+        "art": "49",
+        "review_date": "2028-09-12",
+        "year": 2028,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 12 septembre 2028, la Commission procède à une évaluation du présent règlement et présente ses principales conclusions dans un rapport au Parlement européen et au Conseil, ainsi qu'au Comité économique et"
+      },
+      {
+        "celex": "32023L1791",
+        "short": "Efficacite_Energ",
+        "art": "3",
+        "review_date": "2028-10-11",
+        "year": 2028,
+        "is_upcoming": true,
+        "snippet": "La Commission présente, au plus tard le 11 octobre 2028, un rapport au Parlement européen et au Conseil, suivi, le cas échéant, de propositions législatives."
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "art": "8",
+        "review_date": "2028-12-31",
+        "year": 2028,
+        "is_upcoming": true,
+        "snippet": "Après la date d’entrée en vigueur de l’acte délégué adopté au titre du paragraphe 1 et au plus tard le 31 décembre 2028, la Commission évalue si, en raison de la disponibilité existante, et de la disponibilité prévue pou"
+      },
+      {
+        "celex": "32022L2464",
+        "short": "CSRD",
+        "art": "6",
+        "review_date": "2028-12-31",
+        "year": 2028,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 31 décembre 2028, la Commission réexamine le degré de concentration du marché de l’assurance en matière de durabilité et établit un rapport à ce sujet."
+      },
+      {
+        "celex": "32022L2464",
+        "short": "CSRD",
+        "art": "6",
+        "review_date": "2029-04-30",
+        "year": 2029,
+        "is_upcoming": true,
+        "snippet": "Le rapport est publié au plus tard le 30 avril 2029, puis tous les trois ans, et est accompagné, s’il y a lieu, de propositions législatives."
+      },
+      {
+        "celex": "32024R1689",
+        "short": "AI_Act",
+        "art": "112",
+        "review_date": "2029-08-02",
+        "year": 2029,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 2 août 2029 et tous les quatre ans par la suite, la Commission présente au Parlement européen et au Conseil un rapport sur l’évaluation et le réexamen du présent règlement."
+      },
+      {
+        "celex": "32023R0988",
+        "short": "GPSR",
+        "art": "47",
+        "review_date": "2029-12-13",
+        "year": 2029,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 13 décembre 2029, la Commission procède à une évaluation du présent règlement."
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "5",
+        "review_date": "2030-08-12",
+        "year": 2030,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 12 août 2030, la Commission procède à une évaluation de la nécessité de modifier ou d’abroger le présent paragraphe afin d’éviter des chevauchements avec les restrictions ou interdictions d’utilisation de"
+      },
+      {
+        "celex": "32024R2847",
+        "short": "CRA",
+        "art": "70",
+        "review_date": "2030-12-11",
+        "year": 2030,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 11 décembre 2030 et tous les quatre ans par la suite, la Commission présente un rapport sur l’évaluation et le réexamen du présent règlement au Parlement européen et au Conseil."
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "art": "7",
+        "review_date": "2030-12-31",
+        "year": 2030,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 31 décembre 2030, la Commission évalue la possibilité d’étendre les exigences du présent article aux batteries portables et l’exigence prévue au paragraphe 3 aux batteries aux batteries industrielles rech"
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "art": "9",
+        "review_date": "2030-12-31",
+        "year": 2030,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 31 décembre 2030, la Commission évalue la faisabilité de mesures visant à éliminer progressivement les batteries portables non rechargeables d’utilisation courante afin de réduire au minimum leur incidenc"
+      },
+      {
+        "celex": "32024R1356",
+        "short": "Asile_Filtrage",
+        "art": "24",
+        "review_date": "2031-06-12",
+        "year": 2031,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 12 juin 2031, et tous les cinq ans par la suite, la Commission procède à une évaluation du présent règlement."
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "art": "94",
+        "review_date": "2031-06-30",
+        "year": 2031,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 30 juin 2031, la Commission procède à un réexamen de l’application du présent règlement et de son incidence sur l’environnement, la santé humaine et le fonctionnement du marché intérieur et rédige un rapp"
+      },
+      {
+        "celex": "32024R1689",
+        "short": "AI_Act",
+        "art": "112",
+        "review_date": "2031-08-02",
+        "year": 2031,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 2 août 2031, la Commission procède à une évaluation de sa mise en application dont elle fait rapport au Parlement européen, au Conseil et au Comité économique et social européen, en tenant compte des prem"
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "7",
+        "review_date": "2032-02-12",
+        "year": 2032,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 12 février 2032, compte tenu de l’évolution des technologies et de l’expérience pratique acquise par les opérateurs économiques et les États membres, la Commission présente un rapport examinant la mise en"
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "24",
+        "review_date": "2032-02-12",
+        "year": 2032,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 12 février 2032, la Commission réexamine le taux d’espace vide visé au paragraphe 1 ainsi que les exemptions visées au paragraphe 5 et évalue la possibilité d’établir des taux d’espace vide pour les embal"
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "25",
+        "review_date": "2032-02-12",
+        "year": 2032,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 12 février 2032, la Commission évalue l’incidence positive sur l’environnement des restrictions et des dérogations et exemptions à ces restrictions, et tient compte de la disponibilité d’autres solutions "
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "43",
+        "review_date": "2032-02-12",
+        "year": 2032,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 12 février 2032, la Commission réexamine les objectifs fixés au paragraphe 1 et évalue la nécessité d’inclure des objectifs spécifiques pour certains matériaux d’emballage."
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "52",
+        "review_date": "2032-02-12",
+        "year": 2032,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 12 février 2032, la Commission réexamine les objectifs fixés au paragraphe 1, points c) et d), afin d’en relever l’ambition ou de fixer de nouveaux objectifs."
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "5",
+        "review_date": "2033-08-12",
+        "year": 2033,
+        "is_upcoming": true,
+        "snippet": "Au plus tard le 12 août 2033, la Commission réalise une évaluation pour évaluer si le présent article et les critères de conception en vue du recyclage fixés conformément à l’article 6, paragraphe 4, ont apporté une cont"
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "art": "69",
+        "review_date": "2034-08-12",
+        "year": 2034,
+        "is_upcoming": true,
+        "snippet": "Évaluation Au plus tard le 12 août 2034, la Commission procède à une évaluation du présent règlement et de sa contribution au fonctionnement du marché intérieur et à l’amélioration de la durabilité environnementale des e"
+      }
+    ]
+  },
+  "module5_triangulation_fr_en_de": {
+    "acts_triangulated": 12,
+    "articles_triangulated": 976,
+    "total_words_fr": 433008,
+    "total_words_en": 388537,
+    "total_words_de": 355603,
+    "trilingual_outliers_count": 5,
+    "trilingual_outliers": [
+      {
+        "kind": "ARTICLE_REF_OUTLIER",
+        "outlier_lang": "FR (EN == DE ≠ FR)",
+        "act": "Marches_Pub",
+        "celex": "32014L0024",
+        "art": "60",
+        "outlier_vals": [
+          "55"
+        ],
+        "majority_vals": [],
+        "fr_ctx": "nt pas délivrés ou qu’ils ne couvrent pas tous les cas visés à l’article 55, paragraphes 1 et 2, et à l’article 57, paragraphe 4, point b). Ces déclarations officielles sont mises ",
+        "en_ctx": " specified in paragraphs 1 and 2 and point (b) of paragraph 4 of Article 57. Such official declarations shall be made available through the online repository of certificates (e-Cer",
+        "de_ctx": "oder Bescheinigungen nicht ausgestellt werden oder nicht alle in Artikel 57 Absätze 1 und 2 und Absatz 4 Buchstabe b genannten Fälle abdecken. Diese amtlichen Erklärungen werden in"
+      },
+      {
+        "kind": "ARTICLE_REF_OUTLIER",
+        "outlier_lang": "DE (FR == EN ≠ DE)",
+        "act": "Asile_APR",
+        "celex": "32024R1348",
+        "art": "9",
+        "outlier_vals": [
+          "9"
+        ],
+        "majority_vals": [
+          "13"
+        ],
+        "fr_ctx": " 1. Le demandeur présente sa demande dans l’État membre visé à l’article 17, paragraphes 1 et 2, du règlement (UE) 2024/1351. 2. Le demandeur coopère pleinement avec les autorités ",
+        "en_ctx": " make his or her application in the Member State provided for in Article 17(1) and (2) of Regulation (EU) 2024/1351. 2. The applicant shall fully cooperate with the competent autho",
+        "de_ctx": " Der Antragsteller stellt den Antrag in dem Mitgliedstaat gemäß [Artikel 9 Absätze 1 und 2 der Verordnung (EU) 2024/1351. (2) Der Antragsteller kooperiert in den unter diese Veror"
+      },
+      {
+        "kind": "ARTICLE_REF_OUTLIER",
+        "outlier_lang": "DE (FR == EN ≠ DE)",
+        "act": "Asile_APR",
+        "celex": "32024R1348",
+        "art": "23",
+        "outlier_vals": [
+          "35"
+        ],
+        "majority_vals": [],
+        "fr_ctx": "nde ou à introduire la demande au nom du mineur conformément à l’article 33. 8. Le représentant rencontre le mineur non accompagné et accomplit, entre autres, les tâches suivantes,",
+        "en_ctx": " lodge the application on behalf of the minor in accordance with Article 33. 8. The representative shall meet with the unaccompanied minor and shall carry out, inter alia, the foll",
+        "de_ctx": "nd Einreichung des Antrags zu unterstützen oder den Antrag gemäß Artikel 35 im Namen des Minderjährigen einzureichen. (8) Der Vertreter trifft sich mit dem unbegleiteten Minderjähr"
+      },
+      {
+        "kind": "ARTICLE_REF_OUTLIER",
+        "outlier_lang": "DE (FR == EN ≠ DE)",
+        "act": "RGPD",
+        "celex": "32016R0679",
+        "art": "28",
+        "outlier_vals": [
+          "87"
+        ],
+        "majority_vals": [
+          "93"
+        ],
+        "fr_ctx": "résent article et conformément à la procédure d'examen visée à l'article 93, paragraphe 2. 8. Une autorité de contrôle peut adopter des clauses contractuelles types pour les questi",
+        "en_ctx": " and in accordance with the examination procedure referred to in Article 93(2). 8. A supervisory authority may adopt standard contractual clauses for the matters referred to in par",
+        "de_ctx": " (7) Die Kommission kann im Einklang mit dem Prüfverfahren gemäß Artikel 87 Absatz 2 Standardvertragsklauseln zur Regelung der in den Absätzen 3 und 4 des vorliegenden Artikels gen"
+      },
+      {
+        "kind": "ARTICLE_REF_OUTLIER",
+        "outlier_lang": "DE (FR == EN ≠ DE)",
+        "act": "RGPD",
+        "celex": "32016R0679",
+        "art": "33",
+        "outlier_vals": [
+          "51"
+        ],
+        "majority_vals": [
+          "55"
+        ],
+        "fr_ctx": "en question à l'autorité de contrôle compétente conformément à l'article 55, dans les meilleurs délais et, si possible, 72 heures au plus tard après en avoir pris connaissance, à m",
+        "en_ctx": "breach to the supervisory authority competent in accordance with Article 55, unless the personal data breach is unlikely to result in a risk to the rights and freedoms of natural p",
+        "de_ctx": "unden, nachdem ihm die Verletzung bekannt wurde, diese der gemäß Artikel 51 zuständigen Aufsichtsbehörde, es sei denn, dass die Verletzung des Schutzes personenbezogener Daten vora"
+      }
+    ],
+    "marches_publics_art60_triangulated_proof": {
+      "celex": "32014L0024",
+      "art": "60 § 3",
+      "verdict": "ERREUR CERTIFIÉE EN FRANÇAIS : EN ('Article 57') == DE ('Artikel 57') ≠ FR ('article 55')",
+      "de_extract": "ls Beleg für das Nichtvorliegen von Ausschlussgründen gemäß Artikel 57 und für die Erfüllung der Eignungskriterien gemäß Artikel 58 anfordern. Die öffentlichen Auftraggeber verlangen keine weiteren Nachweise als die in diesem Artikel und in Artikel 62"
+    },
+    "per_act": [
+      {
+        "celex": "32014L0024",
+        "short": "Marches_Pub",
+        "articles_triangulated": 94,
+        "words_fr": 36727,
+        "words_en": 35126,
+        "words_de": 31795,
+        "ratio_fr_vs_de": 1.155
+      },
+      {
+        "celex": "32023R2854",
+        "short": "Data_Act",
+        "articles_triangulated": 50,
+        "words_fr": 24371,
+        "words_en": 21341,
+        "words_de": 19924,
+        "ratio_fr_vs_de": 1.223
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "articles_triangulated": 149,
+        "words_fr": 78006,
+        "words_en": 67959,
+        "words_de": 62437,
+        "ratio_fr_vs_de": 1.249
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "articles_triangulated": 71,
+        "words_fr": 38700,
+        "words_en": 35146,
+        "words_de": 32213,
+        "ratio_fr_vs_de": 1.201
+      },
+      {
+        "celex": "32024R1348",
+        "short": "Asile_APR",
+        "articles_triangulated": 79,
+        "words_fr": 29079,
+        "words_en": 27627,
+        "words_de": 24942,
+        "ratio_fr_vs_de": 1.166
+      },
+      {
+        "celex": "32024R1689",
+        "short": "AI_Act",
+        "articles_triangulated": 113,
+        "words_fr": 49926,
+        "words_en": 44830,
+        "words_de": 40563,
+        "ratio_fr_vs_de": 1.231
+      },
+      {
+        "celex": "32022R2065",
+        "short": "DSA",
+        "articles_triangulated": 93,
+        "words_fr": 35924,
+        "words_en": 32693,
+        "words_de": 29508,
+        "ratio_fr_vs_de": 1.217
+      },
+      {
+        "celex": "32022R1925",
+        "short": "DMA",
+        "articles_triangulated": 54,
+        "words_fr": 20280,
+        "words_en": 18271,
+        "words_de": 16897,
+        "ratio_fr_vs_de": 1.2
+      },
+      {
+        "celex": "32016R0679",
+        "short": "RGPD",
+        "articles_triangulated": 99,
+        "words_fr": 33394,
+        "words_en": 29608,
+        "words_de": 27179,
+        "ratio_fr_vs_de": 1.229
+      },
+      {
+        "celex": "32024L1760",
+        "short": "CSDDD",
+        "articles_triangulated": 39,
+        "words_fr": 18364,
+        "words_en": 16507,
+        "words_de": 15490,
+        "ratio_fr_vs_de": 1.186
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "articles_triangulated": 96,
+        "words_fr": 40696,
+        "words_en": 35642,
+        "words_de": 32624,
+        "ratio_fr_vs_de": 1.247
+      },
+      {
+        "celex": "32018L2001",
+        "short": "RED_II_III",
+        "articles_triangulated": 39,
+        "words_fr": 27541,
+        "words_en": 23787,
+        "words_de": 22031,
+        "ratio_fr_vs_de": 1.25
+      }
+    ]
+  }
+}
