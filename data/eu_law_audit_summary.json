@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-10 17:17:33",
-  "elapsed_s": 0.75,
-  "method": "100% deterministe (CELLAR SPARQL + parseur XHTML FR + Tarjan SCC, 0 EUR, sans Lean)",
+  "generated_at": "2026-12-10 18:13:03",
+  "elapsed_s": 3.14,
+  "method": "100% deterministe V2.0 (CELLAR SPARQL + 29 textes phares UE FR + Tarjan SCC + RegData UE, 0 EUR, sans Lean)",
   "macro_eu_inforce": {
     "all_inforce_direct_2cycles": 216,
     "graph_2014_2026_nodes": 5683,
@@ -11,159 +11,293 @@
     "graph_2014_2026_2cycles": 182,
     "graph_2014_2026_strict_3cycles": 1,
     "dangling_2020_2026_to_abrogated": 3151,
+    "dangling_mean_age_years": 6.98,
+    "dangling_median_age_years": 5.64,
     "top_abrogated_eu_acts_still_cited": [
-      [
-        "32018R1046",
-        210
-      ],
-      [
-        "32014R0668",
-        209
-      ],
-      [
-        "32012R0844",
-        129
-      ],
-      [
-        "31991L0414",
-        120
-      ],
-      [
-        "31970L0524",
-        114
-      ],
-      [
-        "32012R1151",
-        89
-      ],
-      [
-        "31997R0258",
-        39
-      ],
-      [
-        "31998L0008",
-        38
-      ],
-      [
-        "32019R0159",
-        30
-      ],
-      [
-        "32008R0110",
-        28
-      ]
+      {
+        "celex": "32018R1046",
+        "citations": 210,
+        "end_date": "2020-12-31",
+        "title_fr": "Règlement (UE, Euratom) 2018/1046 du Parlement européen et du Conseil du 18 juillet 2018 relatif aux règles financières applicable"
+      },
+      {
+        "celex": "32014R0668",
+        "citations": 209,
+        "end_date": "2025-01-17",
+        "title_fr": "Règlement d'exécution (UE) n ° 668/2014 de la Commission du 13 juin 2014 portant modalités d'application du règlement (UE) n ° 115"
+      },
+      {
+        "celex": "32012R0844",
+        "citations": 129,
+        "end_date": "2021-03-26",
+        "title_fr": "Règlement d’exécution (UE) n ° 844/2012 de la Commission du 18 septembre 2012 établissant les dispositions nécessaires à la mise e"
+      },
+      {
+        "celex": "31991L0414",
+        "citations": 120,
+        "end_date": "2011-06-13",
+        "title_fr": "Directive 91/414/CEE du Conseil, du 15 juillet 1991, concernant la mise sur le marché des produits phytopharmaceutiques"
+      },
+      {
+        "celex": "31970L0524",
+        "citations": 114,
+        "end_date": "2010-08-31",
+        "title_fr": "Directive 70/524/CEE du Conseil, du 23 novembre 1970, concernant les additifs dans l'alimentation des animaux"
+      },
+      {
+        "celex": "32012R1151",
+        "citations": 89,
+        "end_date": "2024-05-12",
+        "title_fr": "Règlement (UE) n ° 1151/2012 du Parlement européen et du Conseil du 21 novembre 2012 relatif aux systèmes de qualité applicables a"
+      },
+      {
+        "celex": "31997R0258",
+        "citations": 39,
+        "end_date": "",
+        "title_fr": ""
+      },
+      {
+        "celex": "31998L0008",
+        "citations": 38,
+        "end_date": "",
+        "title_fr": ""
+      },
+      {
+        "celex": "32019R0159",
+        "citations": 30,
+        "end_date": "",
+        "title_fr": ""
+      },
+      {
+        "celex": "32008R0110",
+        "citations": 28,
+        "end_date": "2021-07-31",
+        "title_fr": "Règlement (CE) n°  110/2008 du Parlement européen et du Conseil du 15 janvier 2008 concernant la définition, la désignation, la pr"
+      },
+      {
+        "celex": "32013R1307",
+        "citations": 26,
+        "end_date": "2022-12-31",
+        "title_fr": "Règlement (UE) n ° 1307/2013 du Parlement européen et du Conseil du 17 décembre 2013 établissant les règles relatives aux paiement"
+      },
+      {
+        "celex": "32017R0969",
+        "citations": 26,
+        "end_date": "2023-06-08",
+        "title_fr": "Règlement d'exécution (UE) 2017/969 de la Commission du 8 juin 2017 instituant un droit compensateur définitif sur les importation"
+      }
     ]
   },
-  "micro_11_flagship_acts": {
-    "acts_parsed": 11,
-    "total_articles_parsed": 829,
-    "total_article_edges": 1521,
-    "article_sccs_count": 37,
-    "article_largest_scc": 42,
-    "article_2cycles_total": 97,
-    "article_strict_def_2cycles_total": 10,
-    "article_strict_3cycles_total": 19,
-    "inter_act_2cycles_macro": [
+  "micro_flagship_acts": {
+    "acts_parsed": 28,
+    "total_articles_parsed": 1655,
+    "total_words": 710455,
+    "total_restrictions_regdata": 1402,
+    "total_delegated_act_mentions": 430,
+    "total_implementing_act_mentions": 736,
+    "total_article_edges": 3013,
+    "article_sccs_count": 60,
+    "article_largest_scc": 62,
+    "article_2cycles_total": 212,
+    "article_strict_def_2cycles_total": 20,
+    "article_strict_3cycles_total": 25,
+    "inter_act_sccs_macro": [
+      [
+        "Asile_AMMR",
+        "Asile_APR",
+        "Asile_Crise",
+        "Asile_Filtrage"
+      ],
       [
         "DORA",
         "NIS2"
       ]
     ],
+    "inter_act_2cycles_macro": [
+      [
+        "Asile_AMMR",
+        "Asile_APR"
+      ],
+      [
+        "Asile_AMMR",
+        "Asile_Crise"
+      ],
+      [
+        "Asile_AMMR",
+        "Asile_Filtrage"
+      ],
+      [
+        "Asile_APR",
+        "Asile_Filtrage"
+      ],
+      [
+        "DORA",
+        "NIS2"
+      ]
+    ],
+    "inter_act_3cycles_macro": [],
     "top_inter_act_links": [
+      {
+        "from": "Asile_Crise",
+        "to": "Asile_AMMR",
+        "refs": 46
+      },
+      {
+        "from": "Asile_APR",
+        "to": "Asile_AMMR",
+        "refs": 24
+      },
+      {
+        "from": "Asile_Crise",
+        "to": "Asile_APR",
+        "refs": 21
+      },
       {
         "from": "CRA",
         "to": "NIS2",
-        "refs": 8
-      },
-      {
-        "from": "DMA",
-        "to": "RGPD",
-        "refs": 5
-      },
-      {
-        "from": "AI_Act",
-        "to": "RGPD",
-        "refs": 4
-      },
-      {
-        "from": "DSA",
-        "to": "RGPD",
-        "refs": 4
-      },
-      {
-        "from": "Data_Act",
-        "to": "RGPD",
-        "refs": 4
-      },
-      {
-        "from": "Data_Act",
-        "to": "DGA",
-        "refs": 4
-      },
-      {
-        "from": "DGA",
-        "to": "RGPD",
-        "refs": 4
-      },
-      {
-        "from": "NIS2",
-        "to": "DORA",
-        "refs": 2
-      },
-      {
-        "from": "NIS2",
-        "to": "RGPD",
-        "refs": 2
+        "refs": 19
       },
       {
         "from": "DORA",
         "to": "NIS2",
-        "refs": 2
+        "refs": 19
+      },
+      {
+        "from": "Data_Act",
+        "to": "RGPD",
+        "refs": 15
+      },
+      {
+        "from": "Asile_AMMR",
+        "to": "Asile_APR",
+        "refs": 14
+      },
+      {
+        "from": "AI_Act",
+        "to": "RGPD",
+        "refs": 12
+      },
+      {
+        "from": "DGA",
+        "to": "RGPD",
+        "refs": 11
       },
       {
         "from": "CRA",
-        "to": "RGPD",
-        "refs": 1
+        "to": "AI_Act",
+        "refs": 11
       },
       {
-        "from": "MiCA",
+        "from": "NIS2",
+        "to": "DORA",
+        "refs": 10
+      },
+      {
+        "from": "DMA",
         "to": "RGPD",
-        "refs": 1
+        "refs": 9
+      },
+      {
+        "from": "Taxonomie",
+        "to": "SFDR",
+        "refs": 9
+      },
+      {
+        "from": "DSA",
+        "to": "RGPD",
+        "refs": 8
+      },
+      {
+        "from": "GPSR",
+        "to": "DSA",
+        "refs": 8
       }
     ],
     "per_act_stats": [
       {
         "celex": "32016R0679",
         "short": "RGPD",
+        "pillar": "Numérique & Cyber",
         "label": "Règlement (UE) 2016/679 (Protection des données)",
         "articles_parsed": 99,
-        "outgoing_edges": 205,
+        "words": 32786,
+        "must": 29,
+        "must_not": 12,
+        "prior_auth": 2,
+        "may": 109,
+        "delegated_acts_mentions": 7,
+        "implementing_acts_mentions": 17,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 43,
+        "restrictions_per_1000_words": 1.31,
+        "restrictiveness_pct": 28.3,
+        "secondary_acts_total": 24,
+        "outgoing_edges": 204,
         "intra_2cycles": 14,
         "strict_def_2cycles": 2
       },
       {
         "celex": "32024R1689",
         "short": "AI_Act",
+        "pillar": "Numérique & Cyber",
         "label": "Règlement (UE) 2024/1689 (Intelligence artificielle)",
         "articles_parsed": 113,
-        "outgoing_edges": 194,
+        "words": 52912,
+        "must": 36,
+        "must_not": 7,
+        "prior_auth": 103,
+        "may": 143,
+        "delegated_acts_mentions": 30,
+        "implementing_acts_mentions": 37,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 146,
+        "restrictions_per_1000_words": 2.76,
+        "restrictiveness_pct": 50.5,
+        "secondary_acts_total": 67,
+        "outgoing_edges": 192,
         "intra_2cycles": 5,
-        "strict_def_2cycles": 2
+        "strict_def_2cycles": 3
       },
       {
         "celex": "32022R2065",
         "short": "DSA",
+        "pillar": "Numérique & Cyber",
         "label": "Règlement (UE) 2022/2065 (Services numériques)",
         "articles_parsed": 93,
-        "outgoing_edges": 165,
+        "words": 37478,
+        "must": 38,
+        "must_not": 1,
+        "prior_auth": 0,
+        "may": 95,
+        "delegated_acts_mentions": 21,
+        "implementing_acts_mentions": 13,
+        "abrogated_refs_count": 1,
+        "restrictions_total": 39,
+        "restrictions_per_1000_words": 1.04,
+        "restrictiveness_pct": 29.1,
+        "secondary_acts_total": 34,
+        "outgoing_edges": 164,
         "intra_2cycles": 12,
         "strict_def_2cycles": 1
       },
       {
         "celex": "32022R1925",
         "short": "DMA",
+        "pillar": "Numérique & Cyber",
         "label": "Règlement (UE) 2022/1925 (Marchés numériques)",
         "articles_parsed": 54,
+        "words": 21458,
+        "must": 23,
+        "must_not": 2,
+        "prior_auth": 0,
+        "may": 103,
+        "delegated_acts_mentions": 17,
+        "implementing_acts_mentions": 30,
+        "abrogated_refs_count": 1,
+        "restrictions_total": 25,
+        "restrictions_per_1000_words": 1.17,
+        "restrictiveness_pct": 19.5,
+        "secondary_acts_total": 47,
         "outgoing_edges": 142,
         "intra_2cycles": 12,
         "strict_def_2cycles": 0
@@ -171,8 +305,21 @@
       {
         "celex": "32023R2854",
         "short": "Data_Act",
+        "pillar": "Numérique & Cyber",
         "label": "Règlement (UE) 2023/2854 (Accès aux données)",
         "articles_parsed": 50,
+        "words": 23992,
+        "must": 21,
+        "must_not": 8,
+        "prior_auth": 3,
+        "may": 59,
+        "delegated_acts_mentions": 11,
+        "implementing_acts_mentions": 21,
+        "abrogated_refs_count": 1,
+        "restrictions_total": 32,
+        "restrictions_per_1000_words": 1.33,
+        "restrictiveness_pct": 35.2,
+        "secondary_acts_total": 32,
         "outgoing_edges": 82,
         "intra_2cycles": 10,
         "strict_def_2cycles": 0
@@ -180,8 +327,21 @@
       {
         "celex": "32022R0868",
         "short": "DGA",
+        "pillar": "Numérique & Cyber",
         "label": "Règlement (UE) 2022/868 (Gouvernance des données)",
         "articles_parsed": 38,
+        "words": 17429,
+        "must": 12,
+        "must_not": 6,
+        "prior_auth": 0,
+        "may": 51,
+        "delegated_acts_mentions": 9,
+        "implementing_acts_mentions": 11,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 18,
+        "restrictions_per_1000_words": 1.03,
+        "restrictiveness_pct": 26.1,
+        "secondary_acts_total": 20,
         "outgoing_edges": 38,
         "intra_2cycles": 1,
         "strict_def_2cycles": 0
@@ -189,8 +349,21 @@
       {
         "celex": "32022L2555",
         "short": "NIS2",
+        "pillar": "Numérique & Cyber",
         "label": "Directive (UE) 2022/2555 (Cybersécurité NIS2)",
         "articles_parsed": 46,
+        "words": 21047,
+        "must": 56,
+        "must_not": 2,
+        "prior_auth": 0,
+        "may": 58,
+        "delegated_acts_mentions": 11,
+        "implementing_acts_mentions": 15,
+        "abrogated_refs_count": 1,
+        "restrictions_total": 58,
+        "restrictions_per_1000_words": 2.76,
+        "restrictiveness_pct": 50.0,
+        "secondary_acts_total": 26,
         "outgoing_edges": 57,
         "intra_2cycles": 4,
         "strict_def_2cycles": 0
@@ -198,17 +371,43 @@
       {
         "celex": "32024R2847",
         "short": "CRA",
+        "pillar": "Numérique & Cyber",
         "label": "Règlement (UE) 2024/2847 (Cyber Résilience)",
         "articles_parsed": 71,
-        "outgoing_edges": 92,
+        "words": 26488,
+        "must": 28,
+        "must_not": 2,
+        "prior_auth": 126,
+        "may": 74,
+        "delegated_acts_mentions": 26,
+        "implementing_acts_mentions": 32,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 156,
+        "restrictions_per_1000_words": 5.89,
+        "restrictiveness_pct": 67.8,
+        "secondary_acts_total": 58,
+        "outgoing_edges": 94,
         "intra_2cycles": 5,
         "strict_def_2cycles": 1
       },
       {
         "celex": "32022R2554",
         "short": "DORA",
+        "pillar": "Numérique & Cyber",
         "label": "Règlement (UE) 2022/2554 (Résilience opérationnelle numérique)",
         "articles_parsed": 64,
+        "words": 34341,
+        "must": 26,
+        "must_not": 2,
+        "prior_auth": 0,
+        "may": 72,
+        "delegated_acts_mentions": 11,
+        "implementing_acts_mentions": 40,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 28,
+        "restrictions_per_1000_words": 0.82,
+        "restrictiveness_pct": 28.0,
+        "secondary_acts_total": 51,
         "outgoing_edges": 106,
         "intra_2cycles": 9,
         "strict_def_2cycles": 2
@@ -216,24 +415,424 @@
       {
         "celex": "32023R1114",
         "short": "MiCA",
+        "pillar": "Numérique & Cyber",
         "label": "Règlement (UE) 2023/1114 (Marchés de crypto-actifs)",
         "articles_parsed": 149,
+        "words": 82301,
+        "must": 67,
+        "must_not": 21,
+        "prior_auth": 0,
+        "may": 149,
+        "delegated_acts_mentions": 17,
+        "implementing_acts_mentions": 122,
+        "abrogated_refs_count": 1,
+        "restrictions_total": 88,
+        "restrictions_per_1000_words": 1.07,
+        "restrictiveness_pct": 37.1,
+        "secondary_acts_total": 139,
         "outgoing_edges": 350,
         "intra_2cycles": 19,
-        "strict_def_2cycles": 2
+        "strict_def_2cycles": 0
       },
       {
         "celex": "32014R0910",
         "short": "eIDAS",
+        "pillar": "Numérique & Cyber",
         "label": "Règlement (UE) n° 910/2014 (Identification électronique)",
         "articles_parsed": 52,
-        "outgoing_edges": 90,
+        "words": 12703,
+        "must": 5,
+        "must_not": 8,
+        "prior_auth": 20,
+        "may": 42,
+        "delegated_acts_mentions": 6,
+        "implementing_acts_mentions": 64,
+        "abrogated_refs_count": 1,
+        "restrictions_total": 33,
+        "restrictions_per_1000_words": 2.6,
+        "restrictiveness_pct": 44.0,
+        "secondary_acts_total": 70,
+        "outgoing_edges": 91,
+        "intra_2cycles": 6,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32022L2464",
+        "short": "CSRD",
+        "pillar": "Pacte Vert & ESG",
+        "label": "Directive (UE) 2022/2464 (Reporting durabilité CSRD)",
+        "articles_parsed": 16,
+        "words": 8816,
+        "must": 9,
+        "must_not": 0,
+        "prior_auth": 2,
+        "may": 13,
+        "delegated_acts_mentions": 6,
+        "implementing_acts_mentions": 2,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 11,
+        "restrictions_per_1000_words": 1.25,
+        "restrictiveness_pct": 45.8,
+        "secondary_acts_total": 8,
+        "outgoing_edges": 11,
+        "intra_2cycles": 1,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32024L1760",
+        "short": "CSDDD",
+        "pillar": "Pacte Vert & ESG",
+        "label": "Directive (UE) 2024/1760 (Devoir de vigilance CSDDD)",
+        "articles_parsed": 39,
+        "words": 19443,
+        "must": 58,
+        "must_not": 2,
+        "prior_auth": 0,
+        "may": 54,
+        "delegated_acts_mentions": 11,
+        "implementing_acts_mentions": 0,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 60,
+        "restrictions_per_1000_words": 3.09,
+        "restrictiveness_pct": 52.6,
+        "secondary_acts_total": 11,
+        "outgoing_edges": 85,
+        "intra_2cycles": 5,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32020R0852",
+        "short": "Taxonomie",
+        "pillar": "Pacte Vert & ESG",
+        "label": "Règlement (UE) 2020/852 (Taxonomie durable)",
+        "articles_parsed": 27,
+        "words": 8918,
+        "must": 2,
+        "must_not": 0,
+        "prior_auth": 0,
+        "may": 4,
+        "delegated_acts_mentions": 36,
+        "implementing_acts_mentions": 0,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 2,
+        "restrictions_per_1000_words": 0.22,
+        "restrictiveness_pct": 33.3,
+        "secondary_acts_total": 36,
+        "outgoing_edges": 63,
+        "intra_2cycles": 8,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32023R0956",
+        "short": "CBAM",
+        "pillar": "Pacte Vert & ESG",
+        "label": "Règlement (UE) 2023/956 (Ajustement carbone aux frontières MACF)",
+        "articles_parsed": 36,
+        "words": 15031,
+        "must": 12,
+        "must_not": 4,
+        "prior_auth": 0,
+        "may": 21,
+        "delegated_acts_mentions": 12,
+        "implementing_acts_mentions": 34,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 16,
+        "restrictions_per_1000_words": 1.06,
+        "restrictiveness_pct": 43.2,
+        "secondary_acts_total": 46,
+        "outgoing_edges": 70,
+        "intra_2cycles": 8,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32023R1115",
+        "short": "EUDR",
+        "pillar": "Pacte Vert & ESG",
+        "label": "Règlement (UE) 2023/1115 (Déforestation importée EUDR)",
+        "articles_parsed": 38,
+        "words": 16271,
+        "must": 10,
+        "must_not": 1,
+        "prior_auth": 0,
+        "may": 25,
+        "delegated_acts_mentions": 7,
+        "implementing_acts_mentions": 7,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 11,
+        "restrictions_per_1000_words": 0.68,
+        "restrictiveness_pct": 30.6,
+        "secondary_acts_total": 14,
+        "outgoing_edges": 78,
+        "intra_2cycles": 6,
+        "strict_def_2cycles": 2
+      },
+      {
+        "celex": "32025R0040",
+        "short": "PPWR",
+        "pillar": "Pacte Vert & ESG",
+        "label": "Règlement (UE) 2025/40 (Emballages et déchets d'emballages)",
+        "articles_parsed": 71,
+        "words": 40786,
+        "must": 54,
+        "must_not": 4,
+        "prior_auth": 22,
+        "may": 127,
+        "delegated_acts_mentions": 38,
+        "implementing_acts_mentions": 73,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 80,
+        "restrictions_per_1000_words": 1.96,
+        "restrictiveness_pct": 38.6,
+        "secondary_acts_total": 111,
+        "outgoing_edges": 144,
+        "intra_2cycles": 11,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32018L2001",
+        "short": "RED_II_III",
+        "pillar": "Pacte Vert & ESG",
+        "label": "Directive (UE) 2018/2001 (Énergies renouvelables)",
+        "articles_parsed": 39,
+        "words": 27271,
+        "must": 44,
+        "must_not": 5,
+        "prior_auth": 0,
+        "may": 118,
+        "delegated_acts_mentions": 20,
+        "implementing_acts_mentions": 19,
+        "abrogated_refs_count": 13,
+        "restrictions_total": 49,
+        "restrictions_per_1000_words": 1.8,
+        "restrictiveness_pct": 29.3,
+        "secondary_acts_total": 39,
+        "outgoing_edges": 55,
+        "intra_2cycles": 3,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32014L0024",
+        "short": "Marches_Pub",
+        "pillar": "Marché intérieur",
+        "label": "Directive 2014/24/UE (Marchés publics)",
+        "articles_parsed": 94,
+        "words": 38564,
+        "must": 36,
+        "must_not": 10,
+        "prior_auth": 5,
+        "may": 238,
+        "delegated_acts_mentions": 19,
+        "implementing_acts_mentions": 5,
+        "abrogated_refs_count": 4,
+        "restrictions_total": 51,
+        "restrictions_per_1000_words": 1.32,
+        "restrictiveness_pct": 17.6,
+        "secondary_acts_total": 24,
+        "outgoing_edges": 180,
+        "intra_2cycles": 13,
+        "strict_def_2cycles": 1
+      },
+      {
+        "celex": "32011L0083",
+        "short": "Droits_Conso",
+        "pillar": "Marché intérieur",
+        "label": "Directive 2011/83/UE (Droits des consommateurs)",
+        "articles_parsed": 35,
+        "words": 7970,
+        "must": 11,
+        "must_not": 3,
+        "prior_auth": 0,
+        "may": 20,
+        "delegated_acts_mentions": 0,
+        "implementing_acts_mentions": 0,
+        "abrogated_refs_count": 1,
+        "restrictions_total": 14,
+        "restrictions_per_1000_words": 1.76,
+        "restrictiveness_pct": 41.2,
+        "secondary_acts_total": 0,
+        "outgoing_edges": 35,
+        "intra_2cycles": 5,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32023R0988",
+        "short": "GPSR",
+        "pillar": "Marché intérieur",
+        "label": "Règlement (UE) 2023/988 (Sécurité générale des produits)",
+        "articles_parsed": 52,
+        "words": 17390,
+        "must": 34,
+        "must_not": 5,
+        "prior_auth": 2,
+        "may": 50,
+        "delegated_acts_mentions": 10,
+        "implementing_acts_mentions": 20,
+        "abrogated_refs_count": 1,
+        "restrictions_total": 41,
+        "restrictions_per_1000_words": 2.36,
+        "restrictiveness_pct": 45.1,
+        "secondary_acts_total": 30,
+        "outgoing_edges": 66,
+        "intra_2cycles": 1,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32023R1230",
+        "short": "Machines",
+        "pillar": "Marché intérieur",
+        "label": "Règlement (UE) 2023/1230 (Machines)",
+        "articles_parsed": 54,
+        "words": 17875,
+        "must": 28,
+        "must_not": 3,
+        "prior_auth": 102,
+        "may": 26,
+        "delegated_acts_mentions": 10,
+        "implementing_acts_mentions": 19,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 133,
+        "restrictions_per_1000_words": 7.44,
+        "restrictiveness_pct": 83.6,
+        "secondary_acts_total": 29,
+        "outgoing_edges": 50,
+        "intra_2cycles": 3,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32023R1542",
+        "short": "Batteries",
+        "pillar": "Marché intérieur",
+        "label": "Règlement (UE) 2023/1542 (Batteries et déchets de batteries)",
+        "articles_parsed": 96,
+        "words": 42554,
+        "must": 53,
+        "must_not": 5,
+        "prior_auth": 102,
+        "may": 63,
+        "delegated_acts_mentions": 71,
+        "implementing_acts_mentions": 54,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 160,
+        "restrictions_per_1000_words": 3.76,
+        "restrictiveness_pct": 71.7,
+        "secondary_acts_total": 125,
+        "outgoing_edges": 228,
+        "intra_2cycles": 16,
+        "strict_def_2cycles": 3
+      },
+      {
+        "celex": "32019R2088",
+        "short": "SFDR",
+        "pillar": "Marché intérieur",
+        "label": "Règlement (UE) 2019/2088 (Finance durable SFDR)",
+        "articles_parsed": 20,
+        "words": 5956,
+        "must": 7,
+        "must_not": 0,
+        "prior_auth": 0,
+        "may": 5,
+        "delegated_acts_mentions": 0,
+        "implementing_acts_mentions": 25,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 7,
+        "restrictions_per_1000_words": 1.18,
+        "restrictiveness_pct": 58.3,
+        "secondary_acts_total": 25,
+        "outgoing_edges": 29,
+        "intra_2cycles": 3,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32024R1351",
+        "short": "Asile_AMMR",
+        "pillar": "Pacte Asile 2024",
+        "label": "Règlement (UE) 2024/1351 (Gestion asile et migration)",
+        "articles_parsed": 85,
+        "words": 32078,
+        "must": 39,
+        "must_not": 2,
+        "prior_auth": 0,
+        "may": 93,
+        "delegated_acts_mentions": 9,
+        "implementing_acts_mentions": 56,
+        "abrogated_refs_count": 1,
+        "restrictions_total": 41,
+        "restrictions_per_1000_words": 1.28,
+        "restrictiveness_pct": 30.6,
+        "secondary_acts_total": 65,
+        "outgoing_edges": 181,
+        "intra_2cycles": 19,
+        "strict_def_2cycles": 4
+      },
+      {
+        "celex": "32024R1348",
+        "short": "Asile_APR",
+        "pillar": "Pacte Asile 2024",
+        "label": "Règlement (UE) 2024/1348 (Procédure commune d'asile)",
+        "articles_parsed": 79,
+        "words": 30758,
+        "must": 25,
+        "must_not": 18,
+        "prior_auth": 0,
+        "may": 136,
+        "delegated_acts_mentions": 15,
+        "implementing_acts_mentions": 13,
+        "abrogated_refs_count": 1,
+        "restrictions_total": 43,
+        "restrictions_per_1000_words": 1.4,
+        "restrictiveness_pct": 24.0,
+        "secondary_acts_total": 28,
+        "outgoing_edges": 133,
+        "intra_2cycles": 6,
+        "strict_def_2cycles": 1
+      },
+      {
+        "celex": "32024R1356",
+        "short": "Asile_Filtrage",
+        "pillar": "Pacte Asile 2024",
+        "label": "Règlement (UE) 2024/1356 (Filtrage aux frontières)",
+        "articles_parsed": 25,
+        "words": 9267,
+        "must": 6,
+        "must_not": 2,
+        "prior_auth": 0,
+        "may": 20,
+        "delegated_acts_mentions": 0,
+        "implementing_acts_mentions": 5,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 8,
+        "restrictions_per_1000_words": 0.86,
+        "restrictiveness_pct": 28.6,
+        "secondary_acts_total": 5,
+        "outgoing_edges": 21,
+        "intra_2cycles": 1,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32024R1359",
+        "short": "Asile_Crise",
+        "pillar": "Pacte Asile 2024",
+        "label": "Règlement (UE) 2024/1359 (Situations de crise et force majeure)",
+        "articles_parsed": 20,
+        "words": 8572,
+        "must": 5,
+        "must_not": 4,
+        "prior_auth": 0,
+        "may": 33,
+        "delegated_acts_mentions": 0,
+        "implementing_acts_mentions": 2,
+        "abrogated_refs_count": 0,
+        "restrictions_total": 9,
+        "restrictions_per_1000_words": 1.05,
+        "restrictiveness_pct": 21.4,
+        "secondary_acts_total": 2,
+        "outgoing_edges": 64,
         "intra_2cycles": 6,
         "strict_def_2cycles": 0
       }
     ],
-    "broken_art_refs_candidates": 0,
-    "abrogated_directive_refs": 9,
-    "dup_words": 2
+    "abrogated_eu_refs_total": 27,
+    "abrogated_eu_refs_recent_2020plus": 8,
+    "dup_words": 3
   }
 }
