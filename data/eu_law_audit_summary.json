@@ -1,0 +1,239 @@
+{
+  "generated_at": "2026-12-10 17:17:33",
+  "elapsed_s": 0.75,
+  "method": "100% deterministe (CELLAR SPARQL + parseur XHTML FR + Tarjan SCC, 0 EUR, sans Lean)",
+  "macro_eu_inforce": {
+    "all_inforce_direct_2cycles": 216,
+    "graph_2014_2026_nodes": 5683,
+    "graph_2014_2026_edges": 13489,
+    "graph_2014_2026_sccs": 116,
+    "graph_2014_2026_largest_scc": 10,
+    "graph_2014_2026_2cycles": 182,
+    "graph_2014_2026_strict_3cycles": 1,
+    "dangling_2020_2026_to_abrogated": 3151,
+    "top_abrogated_eu_acts_still_cited": [
+      [
+        "32018R1046",
+        210
+      ],
+      [
+        "32014R0668",
+        209
+      ],
+      [
+        "32012R0844",
+        129
+      ],
+      [
+        "31991L0414",
+        120
+      ],
+      [
+        "31970L0524",
+        114
+      ],
+      [
+        "32012R1151",
+        89
+      ],
+      [
+        "31997R0258",
+        39
+      ],
+      [
+        "31998L0008",
+        38
+      ],
+      [
+        "32019R0159",
+        30
+      ],
+      [
+        "32008R0110",
+        28
+      ]
+    ]
+  },
+  "micro_11_flagship_acts": {
+    "acts_parsed": 11,
+    "total_articles_parsed": 829,
+    "total_article_edges": 1521,
+    "article_sccs_count": 37,
+    "article_largest_scc": 42,
+    "article_2cycles_total": 97,
+    "article_strict_def_2cycles_total": 10,
+    "article_strict_3cycles_total": 19,
+    "inter_act_2cycles_macro": [
+      [
+        "DORA",
+        "NIS2"
+      ]
+    ],
+    "top_inter_act_links": [
+      {
+        "from": "CRA",
+        "to": "NIS2",
+        "refs": 8
+      },
+      {
+        "from": "DMA",
+        "to": "RGPD",
+        "refs": 5
+      },
+      {
+        "from": "AI_Act",
+        "to": "RGPD",
+        "refs": 4
+      },
+      {
+        "from": "DSA",
+        "to": "RGPD",
+        "refs": 4
+      },
+      {
+        "from": "Data_Act",
+        "to": "RGPD",
+        "refs": 4
+      },
+      {
+        "from": "Data_Act",
+        "to": "DGA",
+        "refs": 4
+      },
+      {
+        "from": "DGA",
+        "to": "RGPD",
+        "refs": 4
+      },
+      {
+        "from": "NIS2",
+        "to": "DORA",
+        "refs": 2
+      },
+      {
+        "from": "NIS2",
+        "to": "RGPD",
+        "refs": 2
+      },
+      {
+        "from": "DORA",
+        "to": "NIS2",
+        "refs": 2
+      },
+      {
+        "from": "CRA",
+        "to": "RGPD",
+        "refs": 1
+      },
+      {
+        "from": "MiCA",
+        "to": "RGPD",
+        "refs": 1
+      }
+    ],
+    "per_act_stats": [
+      {
+        "celex": "32016R0679",
+        "short": "RGPD",
+        "label": "Règlement (UE) 2016/679 (Protection des données)",
+        "articles_parsed": 99,
+        "outgoing_edges": 205,
+        "intra_2cycles": 14,
+        "strict_def_2cycles": 2
+      },
+      {
+        "celex": "32024R1689",
+        "short": "AI_Act",
+        "label": "Règlement (UE) 2024/1689 (Intelligence artificielle)",
+        "articles_parsed": 113,
+        "outgoing_edges": 194,
+        "intra_2cycles": 5,
+        "strict_def_2cycles": 2
+      },
+      {
+        "celex": "32022R2065",
+        "short": "DSA",
+        "label": "Règlement (UE) 2022/2065 (Services numériques)",
+        "articles_parsed": 93,
+        "outgoing_edges": 165,
+        "intra_2cycles": 12,
+        "strict_def_2cycles": 1
+      },
+      {
+        "celex": "32022R1925",
+        "short": "DMA",
+        "label": "Règlement (UE) 2022/1925 (Marchés numériques)",
+        "articles_parsed": 54,
+        "outgoing_edges": 142,
+        "intra_2cycles": 12,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32023R2854",
+        "short": "Data_Act",
+        "label": "Règlement (UE) 2023/2854 (Accès aux données)",
+        "articles_parsed": 50,
+        "outgoing_edges": 82,
+        "intra_2cycles": 10,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32022R0868",
+        "short": "DGA",
+        "label": "Règlement (UE) 2022/868 (Gouvernance des données)",
+        "articles_parsed": 38,
+        "outgoing_edges": 38,
+        "intra_2cycles": 1,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32022L2555",
+        "short": "NIS2",
+        "label": "Directive (UE) 2022/2555 (Cybersécurité NIS2)",
+        "articles_parsed": 46,
+        "outgoing_edges": 57,
+        "intra_2cycles": 4,
+        "strict_def_2cycles": 0
+      },
+      {
+        "celex": "32024R2847",
+        "short": "CRA",
+        "label": "Règlement (UE) 2024/2847 (Cyber Résilience)",
+        "articles_parsed": 71,
+        "outgoing_edges": 92,
+        "intra_2cycles": 5,
+        "strict_def_2cycles": 1
+      },
+      {
+        "celex": "32022R2554",
+        "short": "DORA",
+        "label": "Règlement (UE) 2022/2554 (Résilience opérationnelle numérique)",
+        "articles_parsed": 64,
+        "outgoing_edges": 106,
+        "intra_2cycles": 9,
+        "strict_def_2cycles": 2
+      },
+      {
+        "celex": "32023R1114",
+        "short": "MiCA",
+        "label": "Règlement (UE) 2023/1114 (Marchés de crypto-actifs)",
+        "articles_parsed": 149,
+        "outgoing_edges": 350,
+        "intra_2cycles": 19,
+        "strict_def_2cycles": 2
+      },
+      {
+        "celex": "32014R0910",
+        "short": "eIDAS",
+        "label": "Règlement (UE) n° 910/2014 (Identification électronique)",
+        "articles_parsed": 52,
+        "outgoing_edges": 90,
+        "intra_2cycles": 6,
+        "strict_def_2cycles": 0
+      }
+    ],
+    "broken_art_refs_candidates": 0,
+    "abrogated_directive_refs": 9,
+    "dup_words": 2
+  }
+}
