@@ -242,7 +242,11 @@ def parse_eu_xhtml_articles(xhtml_path: Path) -> list[dict]:
         return []
 
     end_dispositif = len(raw)
-    m_end = re.search(r'<div[^>]+id="anx_|\bFait\s+[àa]\s+(?:Bruxelles|Strasbourg)\b', raw[matches[0].start():], re.I)
+    m_end = re.search(
+        r'<div[^>]+id="anx_|\bFait\s+[àa]\s+(?:Bruxelles|Strasbourg)\b|\bDone\s+at\s+(?:Brussels|Strasbourg)\b',
+        raw[matches[0].start():],
+        re.I,
+    )
     if m_end:
         end_dispositif = matches[0].start() + m_end.start()
 

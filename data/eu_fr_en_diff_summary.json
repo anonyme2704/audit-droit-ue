@@ -1,0 +1,296 @@
+{
+  "generated_at": "2026-12-10 18:32:50",
+  "elapsed_s": 3.68,
+  "acts_compared": 28,
+  "articles_aligned": 1647,
+  "total_words_fr": 705930,
+  "total_words_en": 615737,
+  "global_fr_en_ratio": 1.146,
+  "divergences_total": 4,
+  "by_kind": {
+    "DURATION_MISMATCH": 3,
+    "ARTICLE_REF_MISMATCH": 1
+  },
+  "per_act": [
+    {
+      "celex": "32016R0679",
+      "short": "RGPD",
+      "pillar": "Numérique & Cyber",
+      "articles_aligned": 99,
+      "words_fr": 32786,
+      "words_en": 29772,
+      "fr_en_expansion_ratio": 1.101,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32024R1689",
+      "short": "AI_Act",
+      "pillar": "Numérique & Cyber",
+      "articles_aligned": 113,
+      "words_fr": 52912,
+      "words_en": 45082,
+      "fr_en_expansion_ratio": 1.174,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32022R2065",
+      "short": "DSA",
+      "pillar": "Numérique & Cyber",
+      "articles_aligned": 93,
+      "words_fr": 37478,
+      "words_en": 32854,
+      "fr_en_expansion_ratio": 1.141,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32022R1925",
+      "short": "DMA",
+      "pillar": "Numérique & Cyber",
+      "articles_aligned": 54,
+      "words_fr": 21458,
+      "words_en": 18441,
+      "fr_en_expansion_ratio": 1.164,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32023R2854",
+      "short": "Data_Act",
+      "pillar": "Numérique & Cyber",
+      "articles_aligned": 50,
+      "words_fr": 23992,
+      "words_en": 21553,
+      "fr_en_expansion_ratio": 1.113,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32022R0868",
+      "short": "DGA",
+      "pillar": "Numérique & Cyber",
+      "articles_aligned": 38,
+      "words_fr": 17429,
+      "words_en": 14354,
+      "fr_en_expansion_ratio": 1.214,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32022L2555",
+      "short": "NIS2",
+      "pillar": "Numérique & Cyber",
+      "articles_aligned": 46,
+      "words_fr": 21047,
+      "words_en": 17798,
+      "fr_en_expansion_ratio": 1.183,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32024R2847",
+      "short": "CRA",
+      "pillar": "Numérique & Cyber",
+      "articles_aligned": 71,
+      "words_fr": 26488,
+      "words_en": 23395,
+      "fr_en_expansion_ratio": 1.132,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32022R2554",
+      "short": "DORA",
+      "pillar": "Numérique & Cyber",
+      "articles_aligned": 64,
+      "words_fr": 34341,
+      "words_en": 29077,
+      "fr_en_expansion_ratio": 1.181,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32023R1114",
+      "short": "MiCA",
+      "pillar": "Numérique & Cyber",
+      "articles_aligned": 149,
+      "words_fr": 82301,
+      "words_en": 68544,
+      "fr_en_expansion_ratio": 1.201,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32014R0910",
+      "short": "eIDAS",
+      "pillar": "Numérique & Cyber",
+      "articles_aligned": 52,
+      "words_fr": 12703,
+      "words_en": 11176,
+      "fr_en_expansion_ratio": 1.137,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32022L2464",
+      "short": "CSRD",
+      "pillar": "Pacte Vert & ESG",
+      "articles_aligned": 8,
+      "words_fr": 4287,
+      "words_en": 3619,
+      "fr_en_expansion_ratio": 1.185,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32024L1760",
+      "short": "CSDDD",
+      "pillar": "Pacte Vert & ESG",
+      "articles_aligned": 39,
+      "words_fr": 19443,
+      "words_en": 16692,
+      "fr_en_expansion_ratio": 1.165,
+      "divergences_count": 1
+    },
+    {
+      "celex": "32020R0852",
+      "short": "Taxonomie",
+      "pillar": "Pacte Vert & ESG",
+      "articles_aligned": 27,
+      "words_fr": 8918,
+      "words_en": 7290,
+      "fr_en_expansion_ratio": 1.223,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32023R0956",
+      "short": "CBAM",
+      "pillar": "Pacte Vert & ESG",
+      "articles_aligned": 36,
+      "words_fr": 15031,
+      "words_en": 13738,
+      "fr_en_expansion_ratio": 1.094,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32023R1115",
+      "short": "EUDR",
+      "pillar": "Pacte Vert & ESG",
+      "articles_aligned": 38,
+      "words_fr": 16271,
+      "words_en": 13504,
+      "fr_en_expansion_ratio": 1.205,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32025R0040",
+      "short": "PPWR",
+      "pillar": "Pacte Vert & ESG",
+      "articles_aligned": 71,
+      "words_fr": 40786,
+      "words_en": 35522,
+      "fr_en_expansion_ratio": 1.148,
+      "divergences_count": 1
+    },
+    {
+      "celex": "32018L2001",
+      "short": "RED_II_III",
+      "pillar": "Pacte Vert & ESG",
+      "articles_aligned": 39,
+      "words_fr": 27271,
+      "words_en": 23933,
+      "fr_en_expansion_ratio": 1.139,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32014L0024",
+      "short": "Marches_Pub",
+      "pillar": "Marché intérieur",
+      "articles_aligned": 94,
+      "words_fr": 38564,
+      "words_en": 35254,
+      "fr_en_expansion_ratio": 1.094,
+      "divergences_count": 1
+    },
+    {
+      "celex": "32011L0083",
+      "short": "Droits_Conso",
+      "pillar": "Marché intérieur",
+      "articles_aligned": 35,
+      "words_fr": 7970,
+      "words_en": 7336,
+      "fr_en_expansion_ratio": 1.086,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32023R0988",
+      "short": "GPSR",
+      "pillar": "Marché intérieur",
+      "articles_aligned": 52,
+      "words_fr": 17390,
+      "words_en": 15080,
+      "fr_en_expansion_ratio": 1.153,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32023R1230",
+      "short": "Machines",
+      "pillar": "Marché intérieur",
+      "articles_aligned": 54,
+      "words_fr": 17875,
+      "words_en": 16278,
+      "fr_en_expansion_ratio": 1.098,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32023R1542",
+      "short": "Batteries",
+      "pillar": "Marché intérieur",
+      "articles_aligned": 96,
+      "words_fr": 42558,
+      "words_en": 36003,
+      "fr_en_expansion_ratio": 1.182,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32019R2088",
+      "short": "SFDR",
+      "pillar": "Marché intérieur",
+      "articles_aligned": 20,
+      "words_fr": 5956,
+      "words_en": 5082,
+      "fr_en_expansion_ratio": 1.172,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32024R1351",
+      "short": "Asile_AMMR",
+      "pillar": "Pacte Asile 2024",
+      "articles_aligned": 85,
+      "words_fr": 32078,
+      "words_en": 30282,
+      "fr_en_expansion_ratio": 1.059,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32024R1348",
+      "short": "Asile_APR",
+      "pillar": "Pacte Asile 2024",
+      "articles_aligned": 79,
+      "words_fr": 30758,
+      "words_en": 27933,
+      "fr_en_expansion_ratio": 1.101,
+      "divergences_count": 1
+    },
+    {
+      "celex": "32024R1356",
+      "short": "Asile_Filtrage",
+      "pillar": "Pacte Asile 2024",
+      "articles_aligned": 25,
+      "words_fr": 9267,
+      "words_en": 8144,
+      "fr_en_expansion_ratio": 1.138,
+      "divergences_count": 0
+    },
+    {
+      "celex": "32024R1359",
+      "short": "Asile_Crise",
+      "pillar": "Pacte Asile 2024",
+      "articles_aligned": 20,
+      "words_fr": 8572,
+      "words_en": 8001,
+      "fr_en_expansion_ratio": 1.071,
+      "divergences_count": 0
+    }
+  ]
+}

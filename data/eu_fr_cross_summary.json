@@ -1,0 +1,817 @@
+{
+  "generated_at": "2026-12-10 18:29:00",
+  "elapsed_s": 5.59,
+  "fr_articles_scanned": 159113,
+  "fr_articles_citing_eu": 4005,
+  "fr_eu_footprint_pct": 2.52,
+  "distinct_eu_acts_cited_in_fr": 799,
+  "distinct_abrogated_eu_acts_cited_in_fr": 169,
+  "total_fr_to_abrogated_eu_refs": 435,
+  "fr_articles_citing_abrogated_eu": 359,
+  "dead_eu_mean_age_years": 8.38,
+  "dead_eu_median_age_years": 8.0,
+  "top_fr_codes_by_eu_footprint": [
+    {
+      "code_slug": "code_monetaire",
+      "code_label": "Code monétaire et financier",
+      "total_articles": 5171,
+      "eu_citing_articles": 620,
+      "eu_footprint_pct": 11.99,
+      "dead_eu_articles": 22
+    },
+    {
+      "code_slug": "code_rural",
+      "code_label": "Code rural et de la pêche maritime",
+      "total_articles": 9736,
+      "eu_citing_articles": 608,
+      "eu_footprint_pct": 6.24,
+      "dead_eu_articles": 92
+    },
+    {
+      "code_slug": "code_transports",
+      "code_label": "Code des transports",
+      "total_articles": 9178,
+      "eu_citing_articles": 442,
+      "eu_footprint_pct": 4.82,
+      "dead_eu_articles": 40
+    },
+    {
+      "code_slug": "code_sante_publique",
+      "code_label": "Code de la santé publique",
+      "total_articles": 13551,
+      "eu_citing_articles": 425,
+      "eu_footprint_pct": 3.14,
+      "dead_eu_articles": 6
+    },
+    {
+      "code_slug": "code_environnement",
+      "code_label": "Code de l'environnement",
+      "total_articles": 7232,
+      "eu_citing_articles": 384,
+      "eu_footprint_pct": 5.31,
+      "dead_eu_articles": 48
+    },
+    {
+      "code_slug": "code_commerce",
+      "code_label": "Code de commerce",
+      "total_articles": 7245,
+      "eu_citing_articles": 181,
+      "eu_footprint_pct": 2.5,
+      "dead_eu_articles": 11
+    },
+    {
+      "code_slug": "code_impots",
+      "code_label": "Code général des impôts",
+      "total_articles": 2030,
+      "eu_citing_articles": 147,
+      "eu_footprint_pct": 7.24,
+      "dead_eu_articles": 11
+    },
+    {
+      "code_slug": "code_ceseda",
+      "code_label": "Code de l'entrée et du séjour des étrangers et du droit d'asile",
+      "total_articles": 2466,
+      "eu_citing_articles": 143,
+      "eu_footprint_pct": 5.8,
+      "dead_eu_articles": 30
+    },
+    {
+      "code_slug": "code_consommation",
+      "code_label": "Code de la consommation",
+      "total_articles": 1928,
+      "eu_citing_articles": 118,
+      "eu_footprint_pct": 6.12,
+      "dead_eu_articles": 17
+    },
+    {
+      "code_slug": "code_douanes",
+      "code_label": "Code des douanes",
+      "total_articles": 1354,
+      "eu_citing_articles": 92,
+      "eu_footprint_pct": 6.79,
+      "dead_eu_articles": 0
+    },
+    {
+      "code_slug": "code_energie",
+      "code_label": "Code de l'énergie",
+      "total_articles": 3219,
+      "eu_citing_articles": 87,
+      "eu_footprint_pct": 2.7,
+      "dead_eu_articles": 17
+    },
+    {
+      "code_slug": "code_assurances",
+      "code_label": "Code des assurances",
+      "total_articles": 2370,
+      "eu_citing_articles": 70,
+      "eu_footprint_pct": 2.95,
+      "dead_eu_articles": 1
+    },
+    {
+      "code_slug": "code_securite_interieure",
+      "code_label": "Code de la sécurité intérieure",
+      "total_articles": 2888,
+      "eu_citing_articles": 62,
+      "eu_footprint_pct": 2.15,
+      "dead_eu_articles": 1
+    },
+    {
+      "code_slug": "code_cinema",
+      "code_label": "Code du cinéma et de l'image animée",
+      "total_articles": 2057,
+      "eu_citing_articles": 59,
+      "eu_footprint_pct": 2.87,
+      "dead_eu_articles": 0
+    },
+    {
+      "code_slug": "code_travail",
+      "code_label": "Code du travail",
+      "total_articles": 11479,
+      "eu_citing_articles": 58,
+      "eu_footprint_pct": 0.51,
+      "dead_eu_articles": 3
+    },
+    {
+      "code_slug": "code_postes",
+      "code_label": "Code des postes et des communications électroniques",
+      "total_articles": 733,
+      "eu_citing_articles": 49,
+      "eu_footprint_pct": 6.68,
+      "dead_eu_articles": 5
+    },
+    {
+      "code_slug": "code_propriete_intel",
+      "code_label": "Code de la propriété intellectuelle",
+      "total_articles": 1891,
+      "eu_citing_articles": 41,
+      "eu_footprint_pct": 2.17,
+      "dead_eu_articles": 3
+    },
+    {
+      "code_slug": "code_secu_sociale",
+      "code_label": "Code de la sécurité sociale",
+      "total_articles": 7338,
+      "eu_citing_articles": 36,
+      "eu_footprint_pct": 0.49,
+      "dead_eu_articles": 6
+    },
+    {
+      "code_slug": "code_commande_publique",
+      "code_label": "Code de la commande publique",
+      "total_articles": 1790,
+      "eu_citing_articles": 30,
+      "eu_footprint_pct": 1.68,
+      "dead_eu_articles": 5
+    },
+    {
+      "code_slug": "code_construction",
+      "code_label": "Code de la construction et de l'habitation",
+      "total_articles": 4056,
+      "eu_citing_articles": 29,
+      "eu_footprint_pct": 0.71,
+      "dead_eu_articles": 1
+    }
+  ],
+  "top_fr_codes_by_eu_pct": [
+    {
+      "code_slug": "code_monetaire",
+      "code_label": "Code monétaire et financier",
+      "total_articles": 5171,
+      "eu_citing_articles": 620,
+      "eu_footprint_pct": 11.99,
+      "dead_eu_articles": 22
+    },
+    {
+      "code_slug": "code_impots",
+      "code_label": "Code général des impôts",
+      "total_articles": 2030,
+      "eu_citing_articles": 147,
+      "eu_footprint_pct": 7.24,
+      "dead_eu_articles": 11
+    },
+    {
+      "code_slug": "code_douanes",
+      "code_label": "Code des douanes",
+      "total_articles": 1354,
+      "eu_citing_articles": 92,
+      "eu_footprint_pct": 6.79,
+      "dead_eu_articles": 0
+    },
+    {
+      "code_slug": "code_postes",
+      "code_label": "Code des postes et des communications électroniques",
+      "total_articles": 733,
+      "eu_citing_articles": 49,
+      "eu_footprint_pct": 6.68,
+      "dead_eu_articles": 5
+    },
+    {
+      "code_slug": "code_rural",
+      "code_label": "Code rural et de la pêche maritime",
+      "total_articles": 9736,
+      "eu_citing_articles": 608,
+      "eu_footprint_pct": 6.24,
+      "dead_eu_articles": 92
+    },
+    {
+      "code_slug": "code_consommation",
+      "code_label": "Code de la consommation",
+      "total_articles": 1928,
+      "eu_citing_articles": 118,
+      "eu_footprint_pct": 6.12,
+      "dead_eu_articles": 17
+    },
+    {
+      "code_slug": "code_ceseda",
+      "code_label": "Code de l'entrée et du séjour des étrangers et du droit d'asile",
+      "total_articles": 2466,
+      "eu_citing_articles": 143,
+      "eu_footprint_pct": 5.8,
+      "dead_eu_articles": 30
+    },
+    {
+      "code_slug": "code_environnement",
+      "code_label": "Code de l'environnement",
+      "total_articles": 7232,
+      "eu_citing_articles": 384,
+      "eu_footprint_pct": 5.31,
+      "dead_eu_articles": 48
+    },
+    {
+      "code_slug": "code_transports",
+      "code_label": "Code des transports",
+      "total_articles": 9178,
+      "eu_citing_articles": 442,
+      "eu_footprint_pct": 4.82,
+      "dead_eu_articles": 40
+    },
+    {
+      "code_slug": "code_voirie_routiere",
+      "code_label": "Code de la voirie routière",
+      "total_articles": 444,
+      "eu_citing_articles": 16,
+      "eu_footprint_pct": 3.6,
+      "dead_eu_articles": 2
+    },
+    {
+      "code_slug": "code_sante_publique",
+      "code_label": "Code de la santé publique",
+      "total_articles": 13551,
+      "eu_citing_articles": 425,
+      "eu_footprint_pct": 3.14,
+      "dead_eu_articles": 6
+    },
+    {
+      "code_slug": "code_assurances",
+      "code_label": "Code des assurances",
+      "total_articles": 2370,
+      "eu_citing_articles": 70,
+      "eu_footprint_pct": 2.95,
+      "dead_eu_articles": 1
+    },
+    {
+      "code_slug": "code_cinema",
+      "code_label": "Code du cinéma et de l'image animée",
+      "total_articles": 2057,
+      "eu_citing_articles": 59,
+      "eu_footprint_pct": 2.87,
+      "dead_eu_articles": 0
+    },
+    {
+      "code_slug": "code_energie",
+      "code_label": "Code de l'énergie",
+      "total_articles": 3219,
+      "eu_citing_articles": 87,
+      "eu_footprint_pct": 2.7,
+      "dead_eu_articles": 17
+    },
+    {
+      "code_slug": "cgi_annexe_4",
+      "code_label": "Code général des impôts, annexe IV",
+      "total_articles": 477,
+      "eu_citing_articles": 12,
+      "eu_footprint_pct": 2.52,
+      "dead_eu_articles": 6
+    }
+  ],
+  "top_abrogated_eu_acts_in_fr_codes": [
+    {
+      "celex": "32013R1307",
+      "fr_hits": 31,
+      "end_date": "2022-12-31",
+      "title_fr": "Règlement (UE) n ° 1307/2013 du Parlement européen et du Conseil du 17 décembre 2013 établissant les règles relatives aux paiements directs "
+    },
+    {
+      "celex": "32013R0604",
+      "fr_hits": 22,
+      "end_date": "2026-06-11",
+      "title_fr": "Règlement (UE) n ° 604/2013 du Parlement européen et du Conseil du 26 juin 2013 établissant les critères et mécanismes de détermination de l"
+    },
+    {
+      "celex": "32007R1234",
+      "fr_hits": 19,
+      "end_date": "2015-03-31",
+      "title_fr": "Règlement (CE) n°  1234/2007 du Conseil du 22 octobre 2007 portant organisation commune des marchés dans le secteur agricole et dispositions"
+    },
+    {
+      "celex": "32014R0517",
+      "fr_hits": 13,
+      "end_date": "2024-12-31",
+      "title_fr": "Règlement (UE) n ° 517/2014 du Parlement européen et du Conseil du 16 avril 2014 relatif aux gaz à effet de serre fluorés et abrogeant le rè"
+    },
+    {
+      "celex": "32012R1151",
+      "fr_hits": 11,
+      "end_date": "2024-05-12",
+      "title_fr": "Règlement (UE) n ° 1151/2012 du Parlement européen et du Conseil du 21 novembre 2012 relatif aux systèmes de qualité applicables aux produit"
+    },
+    {
+      "celex": "32004R0550",
+      "fr_hits": 9,
+      "end_date": "2026-12-02",
+      "title_fr": "Règlement (CE) n° 550/2004 du Parlement Européen et du Conseil du 10 mars 2004 relatif à la fourniture de services de navigation aérienne da"
+    },
+    {
+      "celex": "32004R0882",
+      "fr_hits": 8,
+      "end_date": "2019-12-13",
+      "title_fr": "Règlement (CE) n° 882/2004 du Parlement européen et du Conseil du 29 avril 2004 relatif aux contrôles officiels effectués pour s'assurer de "
+    },
+    {
+      "celex": "32009R0436",
+      "fr_hits": 7,
+      "end_date": "2018-03-02",
+      "title_fr": "Règlement (CE) n o  436/2009 de la Commission du 26 mai 2009 portant modalités d'application du règlement (CE) n o  479/2008 du Conseil en c"
+    },
+    {
+      "celex": "32008R0110",
+      "fr_hits": 7,
+      "end_date": "2021-07-31",
+      "title_fr": "Règlement (CE) n°  110/2008 du Parlement européen et du Conseil du 15 janvier 2008 concernant la définition, la désignation, la présentation"
+    },
+    {
+      "celex": "32004L0039",
+      "fr_hits": 6,
+      "end_date": "2018-01-02",
+      "title_fr": "Directive 2004/39/CE du Parlement européen et du Conseil du 21 avril 2004 concernant les marchés d'instruments financiers, modifiant les dir"
+    },
+    {
+      "celex": "32008R0800",
+      "fr_hits": 6,
+      "end_date": "2014-06-30",
+      "title_fr": "Règlement (CE) n o  800/2008 de la Commission du 6 août 2008 déclarant certaines catégories d'aide compatibles avec le marché commun en appl"
+    },
+    {
+      "celex": "32014L0094",
+      "fr_hits": 6,
+      "end_date": "2024-04-12",
+      "title_fr": "Directive 2014/94/UE du Parlement européen et du Conseil du 22 octobre 2014 sur le déploiement d'une infrastructure pour carburants alternat"
+    },
+    {
+      "celex": "31999L0010",
+      "fr_hits": 6,
+      "end_date": "2014-12-12",
+      "title_fr": "Directive 1999/10/CE de la Commission du 8 mars 1999 prévoyant des dérogations aux dispositions de l'article 7 de la directive 79/112/CEE du"
+    },
+    {
+      "celex": "32000L0013",
+      "fr_hits": 6,
+      "end_date": "2014-12-12",
+      "title_fr": "Directive 2000/13/CE du Parlement européen et du Conseil du 20 mars 2000 relative au rapprochement des législations des États membres concer"
+    },
+    {
+      "celex": "32004R0608",
+      "fr_hits": 6,
+      "end_date": "2014-12-12",
+      "title_fr": "Règlement (CE) n° 608/2004 de la Commission du 31 mars 2004 concernant l'étiquetage des aliments et ingrédients alimentaires avec adjonction"
+    },
+    {
+      "celex": "32013R1407",
+      "fr_hits": 6,
+      "end_date": "2023-12-31",
+      "title_fr": "Règlement (UE) n ° 1407/2013 de la Commission du 18 décembre 2013 relatif à l’application des articles 107 et 108 du traité sur le fonctionn"
+    },
+    {
+      "celex": "32010R0185",
+      "fr_hits": 6,
+      "end_date": "2015-11-14",
+      "title_fr": "Règlement (UE) n o  185/2010 de la Commission du 4 mars 2010 fixant des mesures détaillées pour la mise en œuvre des normes de base communes"
+    },
+    {
+      "celex": "32008R0479",
+      "fr_hits": 5,
+      "end_date": "2009-07-31",
+      "title_fr": "Règlement (CE) n o  479/2008 du Conseil du 29 avril 2008 portant organisation commune du marché vitivinicole, modifiant les règlements (CE) "
+    },
+    {
+      "celex": "32013R0524",
+      "fr_hits": 5,
+      "end_date": "2020-01-16",
+      "title_fr": "Règlement (UE) n o  524/2013 du Parlement européen et du Conseil du 21 mai 2013 relatif au règlement en ligne des litiges de consommation et"
+    },
+    {
+      "celex": "31983L0349",
+      "fr_hits": 5,
+      "end_date": "2013-07-18",
+      "title_fr": "Septième directive 83/349/CEE du Conseil du 13 juin 1983 fondée sur l'article 54 paragraphe 3 point g) du traité, concernant les comptes con"
+    }
+  ],
+  "flagship_eu_footprint_in_fr_codes": [
+    {
+      "celex": "32016R0679",
+      "short": "RGPD",
+      "pillar": "Numérique & Cyber",
+      "label": "Règlement (UE) 2016/679 (Protection des données)",
+      "fr_articles_citing": 270,
+      "fr_words_in_citing_articles": 88224,
+      "top_fr_codes": [
+        [
+          "code_sante_publique",
+          48
+        ],
+        [
+          "code_ceseda",
+          33
+        ],
+        [
+          "code_travail",
+          23
+        ],
+        [
+          "code_action_sociale",
+          23
+        ]
+      ]
+    },
+    {
+      "celex": "32023R1114",
+      "short": "MiCA",
+      "pillar": "Numérique & Cyber",
+      "label": "Règlement (UE) 2023/1114 (Marchés de crypto-actifs)",
+      "fr_articles_citing": 52,
+      "fr_words_in_citing_articles": 30363,
+      "top_fr_codes": [
+        [
+          "code_monetaire",
+          43
+        ],
+        [
+          "code_impots",
+          5
+        ],
+        [
+          "code_consommation",
+          4
+        ]
+      ]
+    },
+    {
+      "celex": "32014R0910",
+      "short": "eIDAS",
+      "pillar": "Numérique & Cyber",
+      "label": "Règlement (UE) n° 910/2014 (Identification électronique)",
+      "fr_articles_citing": 46,
+      "fr_words_in_citing_articles": 15335,
+      "top_fr_codes": [
+        [
+          "code_commerce",
+          19
+        ],
+        [
+          "code_postes",
+          7
+        ],
+        [
+          "code_monetaire",
+          6
+        ],
+        [
+          "cgi_annexe_3",
+          4
+        ]
+      ]
+    },
+    {
+      "celex": "32006R1907",
+      "short": "REACH",
+      "pillar": "Pacte Vert & ESG",
+      "label": "Règlement (CE) n° 1907/2006 (Substances chimiques REACH)",
+      "fr_articles_citing": 34,
+      "fr_words_in_citing_articles": 17203,
+      "top_fr_codes": [
+        [
+          "code_environnement",
+          22
+        ],
+        [
+          "code_sante_publique",
+          8
+        ],
+        [
+          "code_travail",
+          2
+        ],
+        [
+          "code_defense",
+          2
+        ]
+      ]
+    },
+    {
+      "celex": "32020R0852",
+      "short": "Taxonomie",
+      "pillar": "Pacte Vert & ESG",
+      "label": "Règlement (UE) 2020/852 (Taxonomie durable)",
+      "fr_articles_citing": 20,
+      "fr_words_in_citing_articles": 13456,
+      "top_fr_codes": [
+        [
+          "code_monetaire",
+          12
+        ],
+        [
+          "code_commerce",
+          7
+        ],
+        [
+          "code_assurances",
+          1
+        ]
+      ]
+    },
+    {
+      "celex": "32024R1348",
+      "short": "Asile_APR",
+      "pillar": "Pacte Asile 2024",
+      "label": "Règlement (UE) 2024/1348 (Procédure commune d'asile)",
+      "fr_articles_citing": 16,
+      "fr_words_in_citing_articles": 1554,
+      "top_fr_codes": [
+        [
+          "code_ceseda",
+          16
+        ]
+      ]
+    },
+    {
+      "celex": "32022R2065",
+      "short": "DSA",
+      "pillar": "Numérique & Cyber",
+      "label": "Règlement (UE) 2022/2065 (Services numériques)",
+      "fr_articles_citing": 14,
+      "fr_words_in_citing_articles": 4876,
+      "top_fr_codes": [
+        [
+          "code_consommation",
+          5
+        ],
+        [
+          "code_propriete_intel",
+          2
+        ],
+        [
+          "livre_proc_fiscales",
+          1
+        ],
+        [
+          "code_postes",
+          1
+        ]
+      ]
+    },
+    {
+      "celex": "32018L2001",
+      "short": "RED_II_III",
+      "pillar": "Pacte Vert & ESG",
+      "label": "Directive (UE) 2018/2001 (Énergies renouvelables)",
+      "fr_articles_citing": 13,
+      "fr_words_in_citing_articles": 3970,
+      "top_fr_codes": [
+        [
+          "code_energie",
+          8
+        ],
+        [
+          "code_environnement",
+          5
+        ]
+      ]
+    },
+    {
+      "celex": "32023R1542",
+      "short": "Batteries",
+      "pillar": "Marché intérieur",
+      "label": "Règlement (UE) 2023/1542 (Batteries et déchets de batteries)",
+      "fr_articles_citing": 10,
+      "fr_words_in_citing_articles": 3908,
+      "top_fr_codes": [
+        [
+          "code_environnement",
+          9
+        ],
+        [
+          "code_consommation",
+          1
+        ]
+      ]
+    },
+    {
+      "celex": "32019R2088",
+      "short": "SFDR",
+      "pillar": "Marché intérieur",
+      "label": "Règlement (UE) 2019/2088 (Finance durable SFDR)",
+      "fr_articles_citing": 8,
+      "fr_words_in_citing_articles": 6783,
+      "top_fr_codes": [
+        [
+          "code_monetaire",
+          5
+        ],
+        [
+          "code_commerce",
+          2
+        ],
+        [
+          "code_assurances",
+          1
+        ]
+      ]
+    },
+    {
+      "celex": "32023R0988",
+      "short": "GPSR",
+      "pillar": "Marché intérieur",
+      "label": "Règlement (UE) 2023/988 (Sécurité générale des produits)",
+      "fr_articles_citing": 6,
+      "fr_words_in_citing_articles": 700,
+      "top_fr_codes": [
+        [
+          "code_consommation",
+          6
+        ]
+      ]
+    },
+    {
+      "celex": "32022R1925",
+      "short": "DMA",
+      "pillar": "Numérique & Cyber",
+      "label": "Règlement (UE) 2022/1925 (Marchés numériques)",
+      "fr_articles_citing": 5,
+      "fr_words_in_citing_articles": 666,
+      "top_fr_codes": [
+        [
+          "code_commerce",
+          5
+        ]
+      ]
+    },
+    {
+      "celex": "32023R0956",
+      "short": "CBAM",
+      "pillar": "Pacte Vert & ESG",
+      "label": "Règlement (UE) 2023/956 (Ajustement carbone aux frontières MACF)",
+      "fr_articles_citing": 4,
+      "fr_words_in_citing_articles": 2672,
+      "top_fr_codes": [
+        [
+          "code_environnement",
+          3
+        ],
+        [
+          "code_douanes",
+          1
+        ]
+      ]
+    },
+    {
+      "celex": "32022L2555",
+      "short": "NIS2",
+      "pillar": "Numérique & Cyber",
+      "label": "Directive (UE) 2022/2555 (Cybersécurité NIS2)",
+      "fr_articles_citing": 2,
+      "fr_words_in_citing_articles": 2470,
+      "top_fr_codes": [
+        [
+          "code_douanes",
+          1
+        ],
+        [
+          "code_transports",
+          1
+        ]
+      ]
+    },
+    {
+      "celex": "32011L0083",
+      "short": "Droits_Conso",
+      "pillar": "Marché intérieur",
+      "label": "Directive 2011/83/UE (Droits des consommateurs)",
+      "fr_articles_citing": 2,
+      "fr_words_in_citing_articles": 329,
+      "top_fr_codes": [
+        [
+          "code_consommation",
+          2
+        ]
+      ]
+    },
+    {
+      "celex": "32024R1351",
+      "short": "Asile_AMMR",
+      "pillar": "Pacte Asile 2024",
+      "label": "Règlement (UE) 2024/1351 (Gestion asile et migration)",
+      "fr_articles_citing": 2,
+      "fr_words_in_citing_articles": 205,
+      "top_fr_codes": [
+        [
+          "code_ceseda",
+          2
+        ]
+      ]
+    },
+    {
+      "celex": "32022R2554",
+      "short": "DORA",
+      "pillar": "Numérique & Cyber",
+      "label": "Règlement (UE) 2022/2554 (Résilience opérationnelle numérique)",
+      "fr_articles_citing": 1,
+      "fr_words_in_citing_articles": 237,
+      "top_fr_codes": [
+        [
+          "code_monetaire",
+          1
+        ]
+      ]
+    },
+    {
+      "celex": "32022L2464",
+      "short": "CSRD",
+      "pillar": "Pacte Vert & ESG",
+      "label": "Directive (UE) 2022/2464 (Reporting durabilité CSRD)",
+      "fr_articles_citing": 1,
+      "fr_words_in_citing_articles": 1830,
+      "top_fr_codes": [
+        [
+          "code_commerce",
+          1
+        ]
+      ]
+    },
+    {
+      "celex": "32024L1760",
+      "short": "CSDDD",
+      "pillar": "Pacte Vert & ESG",
+      "label": "Directive (UE) 2024/1760 (Devoir de vigilance CSDDD)",
+      "fr_articles_citing": 1,
+      "fr_words_in_citing_articles": 1830,
+      "top_fr_codes": [
+        [
+          "code_commerce",
+          1
+        ]
+      ]
+    },
+    {
+      "celex": "32025R0040",
+      "short": "PPWR",
+      "pillar": "Pacte Vert & ESG",
+      "label": "Règlement (UE) 2025/40 (Emballages et déchets d'emballages)",
+      "fr_articles_citing": 1,
+      "fr_words_in_citing_articles": 311,
+      "top_fr_codes": [
+        [
+          "code_environnement",
+          1
+        ]
+      ]
+    },
+    {
+      "celex": "32014L0024",
+      "short": "Marches_Pub",
+      "pillar": "Marché intérieur",
+      "label": "Directive 2014/24/UE (Marchés publics)",
+      "fr_articles_citing": 1,
+      "fr_words_in_citing_articles": 1445,
+      "top_fr_codes": [
+        [
+          "code_rural",
+          1
+        ]
+      ]
+    },
+    {
+      "celex": "32024R1356",
+      "short": "Asile_Filtrage",
+      "pillar": "Pacte Asile 2024",
+      "label": "Règlement (UE) 2024/1356 (Filtrage aux frontières)",
+      "fr_articles_citing": 1,
+      "fr_words_in_citing_articles": 54,
+      "top_fr_codes": [
+        [
+          "code_ceseda",
+          1
+        ]
+      ]
+    }
+  ]
+}

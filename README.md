@@ -1,36 +1,34 @@
-# Audit déterministe du droit européen (EUR-Lex / CELLAR — V2.0)
+# Audit déterministe du droit européen (EUR-Lex / CELLAR — V3.0)
 
 **Site interactif (GitHub Pages)** : https://anonyme2704.github.io/audit-droit-ue/
 
-Analyse technique, **strictement apolitique**, **0 €** et **100 % déterministe** (théorie des graphes Tarjan + croisement CELLAR `in-force` + compteur RegData & actes délégués — **sans Lean ni LLM**) de la cohérence formelle du droit de l'Union européenne à partir des API Open Data officielles de l'Office des publications de l'UE (**CELLAR SPARQL** & **CELLAR REST XHTML**).
+Analyse technique, **strictement apolitique**, **0 €** et **100 % déterministe** (**sans Lean ni LLM**) de la cohérence formelle du droit de l'Union européenne et de son articulation avec les 69 codes français en vigueur, à partir des API Open Data officielles (**CELLAR SPARQL**, **CELLAR REST XHTML FR/EN** et **DILA LEGI**).
 
 ---
 
-## Principaux résultats (V2.0 — vérifiables sur EUR-Lex)
+## Principaux résultats (V3.0 — 100 % vérifiables sur EUR-Lex & Légifrance)
 
-### 1. Graphe macro de tout le droit UE en vigueur (CELLAR SPARQL + Tarjan)
-- **216 cycles mutuels directs (`A ↔ B`)** entre règlements et directives UE officiellement en vigueur.
-- Sur le graphe **2014–2026 en vigueur** (`5 683` actes, `13 489` arêtes) : **116 composantes fortement connexes** (`182` 2-cycles, `1` triangle strict `32019R2016 → 32019R2024 → 32019R2018`). Plus grosse boucle fermée : **10 règlements/directives** (Pacte Asile & Migration 2024).
-- **3 151 citations** par des actes UE **2020–2026 en vigueur** vers des actes officiellement **abrogés** (`in-force = false`, hors abrogation/modification directe) — **âge moyen : `6,98 ans` (médiane `5,64 ans`)**.
+### 1. Cross-check UE × France (69 codes français `VIGUEUR` × CELLAR `in-force`)
+- **4 005 articles de codes français en vigueur** (`2,52 %` des `159 113` articles) citent explicitement **`799` règlements/directives UE** (en tête : **Code monétaire et financier** `11,99 %` / `620` art., **Code rural** `608`, **Transports** `442`, **Santé publique** `425`, **Environnement** `384`, **CGI** `7,24 %`, **Douanes** `6,79 %`, **CPCE** `6,68 %`).
+- **435 renvois actifs** dans **`359` articles de codes français en vigueur** pointent vers **`169` règlements ou directives UE officiellement ABROGÉS** dans CELLAR — **âge moyen : `8,38 ans` (médiane `8,0 ans`)** :
+  - **CGCT art. L. 2213-5** → directive Seveso I `82/501/CEE` (**abrogée en février 1999 — 27,8 ans**).
+  - **Code rural art. L. 667-1** → règlement `(CEE) n° 2262/84` (abrogé oct. 2005 — **21,1 ans**).
+  - **Code de la sécurité sociale art. L. 162-17-4** → règlement `(CEE) n° 2309/93` (abrogé nov. 2005 — **21,1 ans**).
+  - **Code de l'environnement art. R. 541-7** → directive `75/442/CEE` (abrogée mai 2006 — **20,6 ans**).
+  - Top actes UE abrogés encore cités dans nos codes : **Règlement PAC `1307/2013`** (`31×`), **Dublin III `604/2013`** (`22×`), **OCM `1234/2007`** (`19×`), **F-Gas `517/2014`** (`13×`), **IGP/AOP `1151/2012`** (`11×`).
 
-### 2. Audit multi-axes sur 28 grands textes UE (4 piliers · `1 655` articles · `710 455` mots)
-*(Numérique & Cyber · Pacte Vert & ESG · Marché intérieur & Industrie · Pacte Asile 2024)*
+### 2. Audit multilingue FR vs EN au Journal officiel de l'UE (`1 647` articles alignés sur 28 textes)
+- **`705 930` mots FR** vs **`615 737` mots EN** (expansion linguistique française moyenne : **`×1,146`**, soit `+14,6 %`).
+- Concordance > 99,9 % sur les seuils monétaires, pourcentages et délais, mais **3 défauts officiels certifiés au JOUE** :
+  1. **Directive Marchés publics (`2014/24/UE`), Art. 60 § 3** : la version française renvoie à **`« l’article 55, paragraphes 1 et 2 »`** (information des candidats) alors que la version anglaise renvoie correctement à **`« paragraphs 1 and 2 … of Article 57 »`** (motifs d'exclusion !).
+  2. **Règlement Procédure d'asile (`2024/1348`), Art. 28 § 1** : faute grammaticale au JOUE FR (`« peuvent communique une heure »`).
+  3. **Règlement Emballages PPWR (`2025/40`), Art. 58 § 8 & § 9** : coquille typographique au JOUE EN (`« 3months »` deux fois).
 
-- **1 166 délégations à la Commission européenne** dans seulement 28 textes (**`430` mentions d'actes délégués + `736` mentions d'actes d'exécution / RTS** — l'équivalent européen des décrets d'application). En tête : **MiCA**, **Batteries**, **Asile AMMR**, **DORA**, **PPWR Emballages 2025**, **Taxonomie** (`36` actes délégués pour 27 articles !), **AI Act**, **CRA**.
-- **1 402 restrictions déontiques RegData UE** (densité record : **CRA** `5,89 / 1 000 mots`, **Batteries** `3,74`, **AI Act** `2,76`, **NIS2** `2,71`).
-- **Cycles d'articles & inter-textes** : **`212` 2-cycles d'articles**, **`25` triangles**, **`60` SCC** (max `62` articles) ; cycles inter-textes complets sur le **Pacte Asile 2024** (`AMMR ↔ APR ↔ Filtrage ↔ Crise`) et **`DORA ↔ NIS2`**.
-- **27 renvois actifs vérifiés vers des actes UE officiellement abrogés dans CELLAR** (ex. **Data Act art. 1** → `2015/847` abrogé fin 2024 ; **DMA art. 2** → `NIS1 2016/1148` abrogée oct. 2024 ; **DSA art. 43 / GPSR art. 41 / Asile AMMR art. 64** → Règlement financier `2018/1046` abrogé ; **RED II/III** → `2010/31/UE`, `2012/27/UE`, `2014/94/UE` ; **Marchés publics** → `2002/21/CE`, `2004/39/CE`, `2005/60/CE`, `1999/93/CE`).
-- **3 coquilles mécaniques officielles dans le JOUE français (`de de`)** : **Data Act art. 1**, **MiCA art. 55**, **RED II/III art. 2**.
+### 3. Graphe Tarjan, Délégations à la Commission & Anomalies UE → UE
+- **Macro CELLAR** : **216 cycles directs `A ↔ B`**, **116 SCC** (2014–2026, max `10` actes sur le Pacte Asile 2024), **3 151 citations** vers actes UE abrogés (âge moyen `6,98 ans`).
+- **28 grands textes UE (4 piliers)** : **1 166 délégations** à la Commission (`430` actes délégués + `736` actes d'exécution), **1 402 restrictions RegData UE**, **212 2-cycles d'articles**, cycles inter-textes **Pacte Asile (4 en boucle)** & **`DORA ↔ NIS2`**, **27 renvois actifs → actes UE abrogés** (ex. DMA art. 2 → NIS1, Data Act art. 1 → `2015/847`), et **3 coquilles `de de` JOUE FR** (Data Act art. 1, MiCA art. 55, RED II/III art. 2).
 
 ---
-
-## Reproduire localement (0 €, Python 3.10+)
-
-```bash
-python scripts/fetch_eu_opendata.py     # Télécharge SPARQL + 29 XHTML FR + 958 statuts CELLAR
-python scripts/audit_eu_law.py          # Tarjan + croisement CELLAR + RegData UE (3,1 s)
-python scripts/build_eu_dashboard.py    # Régénère docs/index.html
-```
 
 ## Projet frère (apolitique)
 - **Compilateur du droit français (69 codes + 118 531 TNC + 308 IDCC KALI + IG 2.0)** : https://anonyme2704.github.io/compilateur-droit-fr/
